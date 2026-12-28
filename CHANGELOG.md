@@ -16,7 +16,7 @@
   - 新增后端受控更新服务 `AppUpdaterService` 与鉴权端点 `/api/updates/{state,check,config,download,cancel,install,cleanup}`（保持 `RPC_V2_METHODS === 253` 不变）；支持代理跟随、ETag 防限流、下载镜像前缀、流式 SHA-256 完整性校验、篡改包拦截、一键拉起安装并优雅退出，以及升级后自动清理旧安装包；
   - 设置页新增「版本与更新（Updates）」三分区工作区：在线检查更新、多版本发行版与更新日志浏览、实时进度条下载安装，以及本地安装包空间统计与一键清理（清理旧包与临时文件 / 单文件删除 / 清空全部）。
 - **开源合规与双许可体系（AGPL-3.0 + 商业双许可）**：
-  - 彻底清理历史遗留第三方版权素材、商业字体、闭源驱动二进制与本机个人路径，新增 `LICENSE`（AGPL-3.0）、`COMMERCIAL-LICENSE.md`、`THIRD_PARTY_NOTICES.md`、`SECURITY.md` 与 `CONTRIBUTING.md`。
+  - 彻底清理历史遗留第三方版权素材、商业字体、闭源驱动二进制与本机个人路径，新增 `LICENSE`（AGPL-3.0）、`COMMERCIAL.md`、`THIRD_PARTY_NOTICES.md`、`SECURITY.md` 与 `CONTRIBUTING.md`。
 - **HTML5 实时沙箱预览与内置浏览器一键联动**：
   - Daemon 新增只读路径内联票据预览端点（`/api/mounts/:alias/preview/:ticket/*`）与未保存草稿缓存（`/api/mounts/:alias/preview-draft`），完整支持相对 JS/CSS、ES Modules、Canvas/WebGL、Audio、WASM、`fetch()`、`localStorage` 沙箱兜底、顶层 `.calcite/apps/*` 预览及运行时脚本错误捕获抽屉；
   - HTML 预览工具栏新增「实时运行 / 静态预览」切换、刷新、一键交接至「内置浏览器」与「系统浏览器」。

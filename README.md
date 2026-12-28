@@ -5,7 +5,7 @@
 
 [![CI Gates](https://github.com/leleou209/calcite/actions/workflows/ci.yml/badge.svg)](https://github.com/leleou209/calcite/actions/workflows/ci.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
-[![Commercial License](https://img.shields.io/badge/Commercial-Dual_License-amber.svg)](./COMMERCIAL-LICENSE.md)
+[![Commercial License](https://img.shields.io/badge/Commercial-Dual_License-amber.svg)](./COMMERCIAL.md)
 [![Release Cadence](https://img.shields.io/badge/release%20cadence-every%203%20days-blue)](./docs/MAINTENANCE_AND_RELEASE_PLAYBOOK.md)
 
 ---
@@ -118,5 +118,5 @@ docs/           维护发布手册、上游台账、工程标准与架构详设
 ## 许可协议与商业授权（License）
 
 - **开源协议**：本项目采用 **[GNU Affero General Public License v3.0 (AGPL-3.0)](./LICENSE)** 开源发布。个人或组织可免费学习、使用、修改与分发；若分发修改版本或基于修改版本对外提供网络/云托管服务（SaaS），须遵守 AGPL-3.0 完整开源修改源码。
-- **商业双许可与商标保留**：如需闭源集成、闭源商业 SaaS 部署或 OEM/白标授权，请参阅 **[COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)**。
+- **商业双许可与商标保留**：如需闭源集成、闭源商业 SaaS 部署或 OEM/白标授权，请参阅 **[COMMERCIAL.md](./COMMERCIAL.md)**。
 - **第三方致谢**：内置免费商用字体与开源依赖授权清单见 **[THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)**。

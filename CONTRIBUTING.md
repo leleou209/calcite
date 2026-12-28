@@ -23,7 +23,7 @@
 
 ## 2. 版权与双许可贡献协议（Contributor License Terms）
 
-由于 Calcite 采用 **AGPL-3.0 + 商业双许可**（详见 [LICENSE](./LICENSE) 与 [COMMERCIAL-LICENSE.md](./COMMERCIAL-LICENSE.md)）：
+由于 Calcite 采用 **AGPL-3.0 + 商业双许可**（详见 [LICENSE](./LICENSE) 与 [COMMERCIAL.md](./COMMERCIAL.md)）：
 
 - 向本仓库提交 Pull Request、补丁或其他贡献即表示你确认：
   1. 你对所提交的代码或文档拥有完整合法权利，且不包含未经授权的第三方专有代码、商业字体、付费素材或闭源二进制；
