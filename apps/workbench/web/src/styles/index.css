@@ -1,0 +1,25 @@
+/* Layered CSS entry — exact cascade order preserved from legacy monolith styles.css */
+@import "./00-tokens.css";
+@import "./01-base-and-cursor.css";
+@import "./04a-canvas-layout.css";
+@import "./04b-node-cards.css";
+@import "./03-shell-and-navigation.css";
+@import "./04c-ports-and-wiring.css";
+@import "./04d-node-v2-geometry.css";
+@import "./05-features/assistant-and-modals.css";
+@import "./05-features/runs-and-console.css";
+@import "./02-ui-kit.css";
+@import "./02b-motion-and-micro-ui.css";
+@import "./05-features/knowledge-and-resources.css";
+@import "./05-features/editors-and-focus.css";
+@import "./05-features/inspector.css";
+@import "./05-features/prefab-factory.css";
+@import "./05-features/models-and-settings.css";
+@import "./05-features/browser-and-env.css";
+@import "./05-features/governance-and-misc.css";
+@import "./05-features/workbench-ux-v2.css";
+@import "./05-features/assistant-studio.css";
+@import "./05-features/assistant-studio-modals.css";
+@import "./05-features/editor-kernels.css";
+@import "./05-features/graph-health-drawer.css";
+@import "./04e-selection-ring.css";

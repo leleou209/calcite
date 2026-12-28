@@ -1,0 +1,604 @@
+/* 助手侧子智能体配置台、上下文管理与 Trae 式前台 Agent 切换器样式（100% 语义 Token，零裸 hex） */
+
+.assistant-control-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  background: var(--surface, var(--paper));
+  color: var(--ink);
+}
+
+.assistant-ctrl-subtabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.assistant-ctrl-subtab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2, var(--ink-muted));
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.assistant-ctrl-subtab:hover {
+  background: var(--surface-hover);
+  color: var(--ink);
+}
+
+.assistant-ctrl-subtab.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.assistant-ctrl-count {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-muted);
+}
+
+.assistant-ctrl-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.subagent-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subagent-search-box {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink-muted);
+}
+
+.subagent-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.subagent-empty-hint {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.subagent-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.subagent-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  transition: border-color 150ms ease, opacity 150ms ease;
+}
+
+.subagent-card:hover {
+  border-color: var(--border-strong, var(--accent));
+}
+
+.subagent-card.is-disabled {
+  opacity: 0.58;
+}
+
+.subagent-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--primary-fg);
+  background: var(--accent);
+}
+
+.subagent-avatar.accent-amber { background: var(--warn, var(--accent)); }
+.subagent-avatar.accent-blue { background: var(--info, var(--accent)); }
+.subagent-avatar.accent-teal { background: var(--ok, var(--accent)); }
+.subagent-avatar.accent-violet { background: var(--accent); }
+.subagent-avatar.accent-rose { background: var(--danger, var(--accent)); }
+.subagent-avatar.is-cli {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.subagent-card-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.subagent-card-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.subagent-card-title-row strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.subagent-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.subagent-card-desc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  word-break: break-word;
+}
+
+.subagent-card-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.subagent-builtin-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.subagent-switch {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.subagent-switch.is-on {
+  background: var(--accent-solid, var(--accent));
+  border-color: transparent;
+}
+
+.subagent-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.subagent-switch.is-on .subagent-switch-knob {
+  transform: translateX(15px);
+  background: var(--accent-on-solid, var(--primary-fg));
+}
+
+.subagent-editor-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.subagent-accent-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.subagent-accent-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.subagent-accent-dot.accent-amber { background: var(--warn, var(--accent)); }
+.subagent-accent-dot.accent-blue { background: var(--info, var(--accent)); }
+.subagent-accent-dot.accent-teal { background: var(--ok, var(--accent)); }
+.subagent-accent-dot.accent-violet { background: var(--accent); }
+.subagent-accent-dot.accent-rose { background: var(--danger, var(--accent)); }
+.subagent-accent-dot.is-selected {
+  border-color: var(--ink);
+  transform: scale(1.12);
+}
+
+.subagent-inline-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.subagent-cli-status {
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.subagent-cli-status.is-ready {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 40%, transparent);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+.subagent-cli-status.is-missing {
+  color: var(--ink-muted);
+  background: var(--surface);
+}
+
+.subagent-cli-path-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.subagent-cli-path-row .input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  font-size: 11px;
+  padding: 0 8px;
+}
+
+.subagent-cli-install-hint {
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.subagent-run-row {
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.subagent-run-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.subagent-run-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+.subagent-run-dot.status-running { background: var(--accent); }
+.subagent-run-dot.status-completed { background: var(--ok); }
+.subagent-run-dot.status-failed { background: var(--danger); }
+.subagent-run-dot.status-aborted { background: var(--warn); }
+
+.subagent-run-task {
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subagent-run-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.subagent-file-chip {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+}
+.subagent-file-chip:hover {
+  border-color: var(--accent);
+}
+
+/* ── 上下文管理台 ── */
+.ctx-studio {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ctx-pinned-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ctx-pinned-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.ctx-pinned-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ctx-pinned-copy strong { font-size: 12px; }
+.ctx-pinned-copy small { font-size: 11px; color: var(--ink-muted); word-break: break-word; }
+
+/* ── Trae 式前台主 Agent 切换胶囊与弹出层 ── */
+.assistant-fg-agent-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  max-width: 132px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.assistant-fg-agent-btn.is-external {
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
+  background: color-mix(in srgb, var(--ok) 10%, var(--surface-2));
+}
+.assistant-fg-agent-btn .assistant-fg-agent-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fg-agent-popover {
+  left: 0;
+  right: auto;
+  width: min(330px, calc(100% - 8px));
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fg-agent-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 4px;
+}
+
+.fg-agent-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fg-agent-group-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 2px 6px;
+}
+
+.fg-agent-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+.fg-agent-option:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.fg-agent-option.is-active {
+  background: var(--surface-2);
+  border-color: var(--accent);
+}
+.fg-agent-option.is-unavailable {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.fg-agent-opt-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.fg-agent-opt-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.fg-agent-opt-copy strong { font-size: 12px; }
+.fg-agent-opt-copy small { font-size: 10.5px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.fg-agent-opt-title-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fg-cli-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.fg-cli-dot.is-ready { background: var(--ok); }
+.fg-cli-dot.is-missing { background: var(--ink-muted); }
+
+.fg-cli-ver {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.fg-agent-empty {
+  padding: 6px 8px;
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.fg-agent-popover-foot {
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+
+.fg-agent-manage-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fg-agent-manage-btn:hover {
+  background: var(--surface-2);
+}
+
+/* ── AI 助手顶部实时子智能体 / 蜂群活动条 ── */
+.assistant-swarm-strip {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 11px;
+  color: var(--ink-muted);
+  overflow-x: auto;
+}
+.assistant-swarm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ── 主助手 / 子智能体 / 外置 CLI 提示词编辑增强（100% 语义 Token，零裸 hex） ── */
+.subagent-card.is-main-hero {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.subagent-pill.is-accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.prompt-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}

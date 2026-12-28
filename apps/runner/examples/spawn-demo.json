@@ -1,0 +1,30 @@
+{
+  "id": "spawn-demo",
+  "name": "动态孕育：父节点孕育子代理完成子任务",
+  "version": "1",
+  "maxLoopCount": 2,
+  "nodes": {
+    "source": {
+      "id": "source",
+      "kind": "white",
+      "persona": "输入源",
+      "white": { "defaultContent": "主题：为「雨夜」写一首中文短诗。" }
+    },
+    "engineer": {
+      "id": "engineer",
+      "kind": "engineer",
+      "persona": "你是工程师。你必须先用 spawn_agent 孕育一个子代理，让它列出 5 个与主题相关的具体意象（每行一个）；拿到后据此写一首中文短诗（≤6 行）。只输出最终短诗。",
+      "tools": ["read", "spawn_agent"]
+    },
+    "sink": {
+      "id": "sink",
+      "kind": "black",
+      "persona": "输出",
+      "black": { "outputPath": "outputs/poem.md" }
+    }
+  },
+  "edges": {
+    "e1": { "id": "e1", "from": "source", "to": "engineer", "required": true },
+    "e2": { "id": "e2", "from": "engineer", "to": "sink", "required": true }
+  }
+}

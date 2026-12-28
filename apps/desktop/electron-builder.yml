@@ -1,0 +1,71 @@
+appId: com.calcite.workbench
+productName: 方解石
+copyright: Copyright © Calcite
+electronLanguages:
+  - en-US
+  - zh-CN
+directories:
+  output: release
+
+files:
+  - dist/**/*
+  - "!dist/pty-runtime{,/**/*}"
+  - "!dist/typescript-runtime{,/**/*}"
+  - package.json
+
+# Wave 17 去 daemon 化 + 冷启动双包拆分：薄壳 main.mjs 惰性加载同目录 daemon-bundle.mjs；
+# 前端 Vite 产物、桌面图标、@lydell/node-pty（避开 files !**/node_modules 过滤，直接解包到 resources/node_modules）
+# 与精简 TypeScript（供 Open LSP 诊断）作为额外资源随包分发（可选第三方虚拟屏驱动由用户按需自行下载，不随包再分发）。
+extraResources:
+  - from: ../workbench/dist
+    to: workbench
+    filter: ["**/*"]
+  - from: build
+    to: build
+    filter: ["icon.ico", "icon.png", "tray-icon.png"]
+  - from: dist/pty-runtime
+    to: node_modules
+    filter: ["**/*"]
+  - from: dist/typescript-runtime
+    to: typescript
+    filter: ["**/*"]
+
+asar: true
+# 保险：原生 .node、@lydell/node-pty（含 Worker 与 ConPTY 二进制）、image-resize-worker.js、photon WASM 与随包 ffmpeg 解包到磁盘。
+asarUnpack:
+  - "**/*.node"
+  - "dist/node_modules/@lydell/**/*"
+  - "**/conpty.dll"
+  - "**/OpenConsole.exe"
+  - "**/image-resize-worker.js"
+  - "**/photon_rs_bg.wasm"
+  - "dist/ffmpeg.exe"
+  - "dist/ffmpeg"
+  - "**/ffmpeg.exe"
+  - "**/ffmpeg"
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: calcite-desktop-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 方解石
+
+portable:
+  artifactName: calcite-desktop-${version}-portable.exe
+
+publish:
+  - provider: github
+    owner: leleou209
+    repo: calcite
+    releaseType: release

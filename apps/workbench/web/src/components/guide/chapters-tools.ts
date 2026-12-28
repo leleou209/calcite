@@ -1,0 +1,247 @@
+/**
+ * 使用手册 · 第四大类（六大内置工作台工具：编辑器 / 数据知识库 / 终端网格 / 浏览器 / 应用专员 / 桌面操控）。
+ */
+import type { GuideManualChapter } from "./types.ts";
+
+export const TOOLS_MANUAL_CHAPTERS: readonly GuideManualChapter[] = [
+  {
+    id: "tool-editor",
+    categoryId: "workbench-tools",
+    icon: "code",
+    navZh: "编辑器",
+    navEn: "Editor",
+    entryZh: "空页签中心 / 顶栏「工具」/ 左侧栏 → 编辑器 · 快捷键 Ctrl+E",
+    entryEn: "Empty hub / Tools menu / Left sidebar -> Editor · Ctrl+E",
+    titleZh: "多标签代码、文档、媒体工作室与脚本试跑沙箱",
+    titleEn: "Multi-Tab Code, Media Studio & Script Dry-Run Sandbox",
+    summaryZh: "不只是一个文本编辑器：一站式处理代码与 Markdown 编辑、图片裁剪旋转、音视频预览、白板及节点脚本单步试跑。",
+    summaryEn: "Edit code and Markdown with variable autocomplete, crop/rotate images, preview audio/video, draw on whiteboards, and dry-run node scripts in one multi-tab studio.",
+    steps: [
+      {
+        titleZh: "打开文件或新建落盘到任意可写目录",
+        titleEn: "Open Workspace Files or Create New Ones",
+        detailZh: "在左侧「资源」书签点击任意文件即可在编辑器多标签中打开；点编辑器顶部「新建文件」，可选择文件类型模板、目标挂载目录（`@workspace` 或外部读写目录）与子路径，原子落盘并按 Ctrl+S 保存。",
+        detailEn: "Click any file in the Resources bookmark to open it in a tab, or click New File to create files inside `@workspace` or any writable mount and save with Ctrl+S.",
+      },
+      {
+        titleZh: "代码 / Markdown 编辑与模板变量自动补全",
+        titleEn: "Code & Markdown Editing with Variable Autocomplete",
+        detailZh: "支持行号、代码折叠、语法高亮与 `{{nodeUid.portId}}` 产线端口变量自动补全；也兼容从画布节点一键打开该节点的脚本或长提示词进行大窗专注编辑，保存后直接回写产线。",
+        detailEn: "Enjoy syntax highlighting, folding, and `{{nodeUid.portId}}` autocomplete. Open any node's script or system prompt in full-tab focus mode and save straight back to the pipeline.",
+      },
+      {
+        titleZh: "图片工作室、音视频预览与白板",
+        titleEn: "Image Studio, Audio/Video Preview & Whiteboard",
+        detailZh: "打开图片自动进入图片工作室（支持缩放、左右 90° 旋转、水平翻转、自由/16:9/1:1/4:3 框选裁剪并另存到工作区）；音视频支持倍速播放与参数信息查看；`.excalidraw` 文件自动进入可视化白板编辑。",
+        detailEn: "Images open with zoom, 90° rotate, flip, and aspect-locked crop/save; audio/video supports speed playback; `.excalidraw` files render in an interactive whiteboard.",
+      },
+      {
+        titleZh: "节点脚本假数据沙箱 & 划词发 AI 批注",
+        titleEn: "Script Dry-Run Sandbox & Selection Annotations",
+        detailZh: "编辑自定义脚本节点时，点顶部「单步试跑」可喂入测试文本或 JSON 端口数据直接验证输出与耗时，不必跑整图。阅读代码/文档时划选任意片段即可创建「选区批注」精准交给 AI 助手修改。",
+        detailEn: "Use Dry Run on script nodes with mock inputs to test outputs without running the full pipeline, and highlight any lines to attach Selection Annotations to the AI Assistant.",
+      },
+    ],
+    actions: [
+      { target: "tool:editor", labelZh: "打开编辑器", labelEn: "Open Editor", primary: true },
+    ],
+  },
+  {
+    id: "tool-knowledge",
+    categoryId: "workbench-tools",
+    icon: "database",
+    navZh: "数据知识库",
+    navEn: "Data & Knowledge",
+    entryZh: "空页签中心 / 顶栏「工具」/ 左侧栏 → 数据知识库",
+    entryEn: "Empty hub / Tools menu / Left sidebar -> Data & Knowledge",
+    titleZh: "文件柜、结构化数据、知识专著与项目协同表",
+    titleEn: "Vault Files, Structured Data, Playbooks & Collab Tables",
+    summaryZh: "把项目规范、结构化表格、KV 配置、知识专著与多人/多 Agent 协同表沉淀在一起，供产线节点与指挥官随时读写。",
+    summaryEn: "Store project docs, CSV/KV tables, playbooks, and collaborative tables in one unified knowledge hub accessible to nodes and commanders.",
+    steps: [
+      {
+        titleZh: "四大内容区一屏管理",
+        titleEn: "Four Knowledge Domains in One Workspace",
+        detailZh: "左侧目录汇总「全局文件柜」、「项目文档」、「知识专著 / 操机指南（Playbook）」与「项目协同表（Collab Table）」，支持关键词检索、按格式过滤（Markdown / CSV / KV / 专著）、标签筛选与星标收藏。",
+        detailEn: "Browse Global Vault, Project Files, Playbooks, and Collab Tables from one sidebar with search, format/tag filtering, and favorites.",
+      },
+      {
+        titleZh: "多格式原生视图：Markdown / CSV 表格 / KV 键值对",
+        titleEn: "Native Views for Markdown, CSV Grids & KV Stores",
+        detailZh: "Markdown 文档支持「分屏 / 预览 / 源码」三模式切换；CSV 支持可视化「电子表格 / 源码」切换编辑；KV 文件支持「表格检索与新增条目 / 源码」双模式，非常适合维护词汇表、渠道参数与规则清单。",
+        detailEn: "Switch Markdown between Split/Preview/Source, edit CSV files in a grid, and manage key-value datasets with instant filtering and inline add forms.",
+      },
+      {
+        titleZh: "大纲、修订历史与分层归档（Active / Archive）",
+        titleEn: "Outline, Revision History & Tiering",
+        detailZh: "右侧信息栏自动解析文档大纲并保存历史修订版本，误改可回看；新建文件时可指定活跃层级，方便区分高频查阅文档与长期归档资料。",
+        detailEn: "Inspect auto-extracted outlines and past revisions in the right inspector, and organize vault entries across active or archived tiers.",
+      },
+      {
+        titleZh: "协同表与节点挂载联动",
+        titleEn: "Collab Tables & Node Mounting",
+        detailZh: "「项目协同表」提供结构化行列数据表，可作为多条产线或多名 Agent 共享的任务清单、采集台账或评测打分表；产线节点与作战室成员按读写权限挂载文件柜后即可自动读写。",
+        detailEn: "Use Collab Tables as shared structured ledgers for pipelines and agents, and mount vault scopes on nodes or swarm workers with read-only or read-write access.",
+      },
+    ],
+    actions: [
+      { target: "tool:collab-table", labelZh: "打开数据知识库", labelEn: "Open Data & Knowledge", primary: true },
+    ],
+  },
+  {
+    id: "tool-terminal",
+    categoryId: "workbench-tools",
+    icon: "terminal",
+    navZh: "终端网格",
+    navEn: "Terminal Grid",
+    entryZh: "空页签中心 / 顶栏「工具」/ 左侧栏 → 终端 · 快捷键 Ctrl+`",
+    entryEn: "Empty hub / Tools menu / Left sidebar -> Terminal · Ctrl+`",
+    titleZh: "多页签终端网格编排、分格布局与一键群发广播",
+    titleEn: "Multi-Tab Terminal Grids, Split Presets & Command Broadcast",
+    summaryZh: "专为并行开发与多 CLI Agent 协同打造的网格终端：支持自定义行列分格、多页签切换、单格放大与向全网格同步群发命令。",
+    summaryEn: "Run parallel shells and external CLI agents in configurable multi-row/column terminal grids with tabs, focus zoom, and multi-cell command broadcast.",
+    steps: [
+      {
+        titleZh: "多页签 + 快捷分格预设与自定义蓝图",
+        titleEn: "Multiple Grid Tabs & Layout Blueprints",
+        detailZh: "按 Ctrl+` 打开终端页签。顶栏支持创建多个独立的网格标签，点击「网格面板」可挑选常用行列预设（单格、双屏、四宫格等）或按需编排每个格子的工作目录与初始命令，每格都是独立的本机 PTY 会话。",
+        detailEn: "Press Ctrl+` to open Terminal. Create multiple grid tabs, toggle the Grid Designer to apply presets or custom rows/cols, and run independent native PTY shells in each cell.",
+      },
+      {
+        titleZh: "群发广播条：一次向多格同步下发指令",
+        titleEn: "Broadcast Bar: Send Commands to Multiple Cells",
+        detailZh: "打开顶栏「群发广播」输入框，输入一条命令（例如同时拉取日志、跑测试或给多个外部 CLI Agent 下达同步指令）回车即可批量发送到当前网格中的活跃终端格。",
+        detailEn: "Toggle the top Broadcast bar to send a single command simultaneously across active terminal cells—ideal for parallel dev servers, log tailing, or multi-CLI workflows.",
+      },
+      {
+        titleZh: "单格最大化、中断与清屏控制",
+        titleEn: "Cell Maximize, Interrupt & Clear",
+        detailZh: "点击任意格子的放大按钮可将它临时全屏聚焦排查输出，再次点击恢复原网格；顶栏与格头提供快捷中断（Ctrl+C）与清屏按钮，无需来回切外部命令行窗口。",
+        detailEn: "Maximize any single cell to inspect verbose logs cleanly, then restore the grid, with quick interrupt (Ctrl+C) and clear actions right in the toolbar.",
+      },
+    ],
+    actions: [
+      { target: "tool:terminal", labelZh: "打开终端网格", labelEn: "Open Terminal Grid", primary: true },
+    ],
+  },
+  {
+    id: "tool-browser",
+    categoryId: "workbench-tools",
+    icon: "browser",
+    navZh: "内嵌浏览器",
+    navEn: "Browser",
+    entryZh: "空页签中心 / 顶栏「工具」/ 左侧栏 → 浏览器",
+    entryEn: "Empty hub / Tools menu / Left sidebar -> Browser",
+    titleZh: "多标签实时浏览器、书签历史与一键转网页源节点",
+    titleEn: "Multi-Tab Live Browser, Bookmarks & Save-as-Web-Source",
+    summaryZh: "无需跳出工作台即可预览本地服务、查资料与留存登录态，并能把当前页面一键保存为画布网页源节点。",
+    summaryEn: "Browse docs and local dev servers inside Calcite with persistent sessions, bookmarks, history, and one-click conversion into canvas web-source nodes.",
+    steps: [
+      {
+        titleZh: "多标签浏览与地址栏自动补全",
+        titleEn: "Multi-Tab Browsing & Smart URL Normalization",
+        detailZh: "内置多标签实时网页视口，支持新标签页导航、新窗口链接自动在工作台新标签打开；输入 `localhost:3000` 自动补全 `http://`，输入域名自动补全 `https://`，方便随时预览你刚开发的本地前端页面。",
+        detailEn: "Browse multiple pages in tabs with `target=_blank` capture. Bare `localhost` addresses default to `http://` and public domains to `https://` for fast local previews.",
+      },
+      {
+        titleZh: "书签栏、历史记录检索与独立会话分区",
+        titleEn: "Bookmarks Bar, History Search & Session Partition",
+        detailZh: "支持收藏常用站点、置顶到书签栏，以及在弹窗中按标题/网址即时搜索书签和浏览历史；在工作台设置中可选择持久化分区以保留登录态，或随时隔离会话。",
+        detailEn: "Pin favorite sites to the bookmarks bar, filter bookmarks and history inline, and configure session partitions in Settings to persist or isolate logins.",
+      },
+      {
+        titleZh: "一键将当前网页放入画布作为网页源节点",
+        titleEn: "One-Click Save Current Page as Canvas Web Source",
+        detailZh: "在浏览目标网页（如文档页、情报页、监控看板）时，点击地址栏旁的保存按钮，即可直接把该网址生成为当前产线的「网页源节点」，接入下游总结或提取流水线。",
+        detailEn: "Click the save-to-canvas action on any HTTP(S) page to insert a Web Source node directly into your active pipeline for downstream summarization or extraction.",
+      },
+    ],
+    actions: [
+      { target: "tool:browser", labelZh: "打开内嵌浏览器", labelEn: "Open Browser", primary: true },
+    ],
+  },
+  {
+    id: "tool-specialists",
+    categoryId: "workbench-tools",
+    icon: "robot",
+    navZh: "应用专员",
+    navEn: "App Specialists",
+    entryZh: "空页签中心 / 顶栏「工具」/ 左侧栏 → 应用专员",
+    entryEn: "Empty hub / Tools menu / Left sidebar -> App Specialists",
+    titleZh: "面向第三方桌面应用的专属中控台、画布标注与工单派发",
+    titleEn: "Dedicated Desktop App Console, Visual Annotations & Ticket Dispatch",
+    summaryZh: "把常用桌面软件（如微信、办公客户端等）接入为独立「应用专员」，支持实时观察、手动接管、框选标注派单与虚拟显示器隔离。",
+    summaryEn: "Connect native desktop apps as managed specialists with live observation, direct takeover, visual box annotations, ticket dispatch, and virtual display staging.",
+    steps: [
+      {
+        titleZh: "接入与配置应用专员档案",
+        titleEn: "Onboard & Configure App Specialist Profiles",
+        detailZh: "在应用专员中控台可查看全部已登记的应用专员状态（在线/待命/运行中），点击「+」引导接入新软件，并为其配置专属操作手册（关联数据知识库）、窗口匹配规则与读写安全策略。",
+        detailEn: "Inspect registered app specialists, onboard new desktop applications, bind dedicated playbooks from Data & Knowledge, and configure window matching and safety policies.",
+      },
+      {
+        titleZh: "三种舞台模式：观察（Watch）/ 接管（Takeover）/ 标注（Annotate）",
+        titleEn: "Three Stage Modes: Watch, Takeover & Annotate",
+        detailZh: "①「观察模式」：按需截帧或开启实时画面流监控应用当前状态；②「画布接管」：直接在舞台画面里点击、拖拽或快速输入文字遥控目标软件；③「框选标注」：在应用截图上拖拽画框并写明标注说明，精确定位界面控件。",
+        detailEn: "Use Watch mode for snapshots or live streams, Takeover mode to click/drag/type directly on the app surface, and Annotate mode to draw labeled target boxes on the UI.",
+      },
+      {
+        titleZh: "带坐标标注派发任务工单 & 虚拟显示器（VDD）隔离",
+        titleEn: "Annotated Ticket Dispatch & Virtual Display Staging",
+        detailZh: "在底部输入任务说明、选择「只读 / 写入」模式与优先级，系统会自动把你画的标注框坐标打包成结构化工单派发给专员执行；支持挂载独立虚拟显示器（VDD），让专员在副屏干活不抢占你的主屏鼠标。",
+        detailEn: "Dispatch read or write tickets with priority and packaged annotation coordinates, and optionally stage apps on a Virtual Display Driver (VDD) so automation never steals your main monitor.",
+      },
+      {
+        titleZh: "一键放上画布参与产线协作",
+        titleEn: "Place Specialist Cards onto Pipelines",
+        detailZh: "调顺后的应用专员可一键放置为画布节点，与上游大模型分析、下游文件归档或定时触发器串联成端到端自动化流程。",
+        detailEn: "Drop any configured App Specialist straight onto your pipeline canvas to chain it with LLM reasoning, vault storage, or scheduled triggers.",
+      },
+    ],
+    actions: [
+      { target: "tool:app-specialists", labelZh: "打开应用专员", labelEn: "Open App Specialists", primary: true },
+    ],
+  },
+  {
+    id: "tool-desktop",
+    categoryId: "workbench-tools",
+    icon: "monitor",
+    navZh: "桌面操控",
+    navEn: "Desktop Control",
+    entryZh: "空页签中心 / 顶栏「工具」/ 底部「操机就绪」· 急停 Ctrl+Shift+Alt+X",
+    entryEn: "Empty hub / Tools menu / Bottom status pill · Stop Ctrl+Shift+Alt+X",
+    titleZh: "高权限本机键鼠自动化、安全护栏与全局急停",
+    titleEn: "Local Mouse/Keyboard Automation, Guardrails & Emergency Stop",
+    summaryZh: "让经过显式授权的 AI 节点安全操控本机窗口与键鼠，默认关闭、按窗锁定、每步留痕，并支持毫秒级全局急停。",
+    summaryEn: "Safely enable local desktop automation with a default-off master switch, per-node opt-in, window scope locks, step screenshots, and instant global emergency stop.",
+    steps: [
+      {
+        titleZh: "默认关闭总开关与按节点显式授权",
+        titleEn: "Default-Off Master Switch & Explicit Node Opt-In",
+        detailZh: "出于安全考虑，「本机桌面操控总开关」默认处于关闭锁定状态。即使开启总开关，也只有你在画布检查器里明确授予了 `desktop_*` 工具的节点才能发起键鼠动作，其他普通节点绝无法触碰桌面。",
+        detailEn: "The master switch is disabled by default. Even when enabled, only AI nodes explicitly granted `desktop_*` tools may perform mouse or keyboard actions.",
+      },
+      {
+        titleZh: "窗口作用域锁与每步截屏留痕",
+        titleEn: "Window Scope Locks & Per-Step Audit Trail",
+        detailZh: "强烈建议在安全护栏面板里配置「允许操控的窗口标题/进程作用域锁」，并开启「每步截屏留痕」与动作限速，确保自动化不会点错到无关系统弹窗或聊天窗口。",
+        detailEn: "Configure window/process scope locks, action pacing, and per-step screenshot capture in the guardrails card to prevent stray clicks outside target windows.",
+      },
+      {
+        titleZh: "底部状态灯与全球热键急停（Ctrl+Shift+Alt+X）",
+        titleEn: "Bottom Status Pill & Instant Global Stop (Ctrl+Shift+Alt+X)",
+        detailZh: "底部全局常驻栏右侧会实时显示「操机就绪」或「已急停」状态灯，点击可直达护栏页。任何时候觉得操控行为异常，直接按全局快捷键 `Ctrl+Shift+Alt+X`（或点急停按钮），立刻拦截全部键鼠调用，直到你人工复位才恢复。",
+        detailEn: "Monitor live readiness on the bottom dock pill. Press `Ctrl+Shift+Alt+X` anytime (or click Emergency Stop) to block all mouse/keyboard actions immediately until manually reset.",
+      },
+    ],
+    tipsZh: [
+      "记牢唯一保命快捷键：Ctrl+Shift+Alt+X —— 无论当前焦点在哪个软件窗口，都能瞬间熔断全部桌面键鼠操控。",
+    ],
+    tipsEn: [
+      "Remember the global kill switch: Ctrl+Shift+Alt+X halts all desktop automation immediately from any active window.",
+    ],
+    actions: [
+      { target: "tool:desktop", labelZh: "打开桌面操控护栏", labelEn: "Open Desktop Control", primary: true },
+    ],
+  },
+];

@@ -1,0 +1,75 @@
+name: 缺陷反馈（Bug Report）
+description: 报告方解石（Calcite）中的异常、报错、黑屏或安装运行问题
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！方解石每 **3 天** 为一个稳定修复与发布周期，请尽量提供以下信息以便在当期快速复现并补齐回归测试。
+  - type: input
+    id: version
+    attributes:
+      label: 方解石版本
+      description: 可在安装包文件名、应用标题或「设置 → 关于」查看
+      placeholder: 例如：1.2.2
+    validations:
+      required: true
+  - type: dropdown
+    id: distribution
+    attributes:
+      label: 运行方式
+      options:
+        - Windows NSIS 安装包 (calcite-desktop-*-x64.exe)
+        - Windows 便携版 (calcite-desktop-*-portable.exe)
+        - 源码运行 (pnpm start / apps/desktop dev)
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 所属模块
+      options:
+        - 编辑器 / HTML5 实时预览 / Office
+        - 编排画布 / 节点 / 预制件
+        - AI 助手 / 技能 / Goal / 子智能体
+        - 内置浏览器 / 浏览器节点 / CUA 桌面操控
+        - 模型配置 / 账号登录 / 网络代理
+        - 终端 / Git / 搜索 / App Studio
+        - 安装包 / 启动 / 性能 / 其它
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 严重程度自评
+      options:
+        - P0 - 崩溃 / 安装失败 / 数据丢失 / 主流程完全阻断
+        - P1 - 核心功能异常，有明显阻塞
+        - P2 - 体验瑕疵 / 样式微调
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 请按 1、2、3 写清楚操作顺序
+      placeholder: |
+        1. 打开工作区中的 xxx 文件 / 画布
+        2. 点击 xxx 按钮
+        3. 观察到 xxx 现象
+    validations:
+      required: true
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: 预期行为 vs 实际结果
+      placeholder: 预期看到...，实际出现...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 截图或日志片段（可选）
+      description: 桌面端日志位于 `~/.calcite/agent/logs/`；请勿粘贴任何 API Key / Token 凭据。
+      render: text

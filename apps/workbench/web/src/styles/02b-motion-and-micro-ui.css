@@ -1,0 +1,559 @@
+/* Calcite Motion UI-Kit & Global Micro-Interaction Layer (AffectUI MIT paradigms).
+ * Respects --fx-motion-scale, prefers-reduced-motion, and [data-fx-motion="reduced"].
+ * Zero layout shift on .topbar, .wb-tab, .console-bar, or .modal. */
+
+@property --calcite-seg-min { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --calcite-seg-fade-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --calcite-seg-fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+:root {
+  --calcite-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --calcite-motion-fast: calc(160ms * var(--fx-motion-scale, 1));
+  --calcite-motion-base: calc(260ms * var(--fx-motion-scale, 1));
+  --calcite-motion-slow: calc(400ms * var(--fx-motion-scale, 1));
+}
+
+/* 1. NumberTicker (.calcite-nt*) */
+.calcite-nt {
+  --calcite-nt-lh: 1.15em;
+  position: relative;
+  display: inline-flex;
+  line-height: var(--calcite-nt-lh);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.calcite-nt__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.calcite-nt__settled { display: inline-flex; align-items: center; line-height: var(--calcite-nt-lh); }
+.calcite-nt__value { display: inline-block; line-height: var(--calcite-nt-lh); }
+.calcite-nt__track { display: inline-flex; align-items: flex-start; height: var(--calcite-nt-lh); line-height: var(--calcite-nt-lh); user-select: none; }
+.calcite-nt__col {
+  display: inline-block;
+  height: var(--calcite-nt-lh);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, black 14%, black 86%, transparent);
+  mask-image: linear-gradient(transparent, black 14%, black 86%, transparent);
+}
+.calcite-nt__col[data-enter] { animation: calcite-nt-in calc(450ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) both; }
+.calcite-nt__stack { display: flex; flex-direction: column; will-change: transform; }
+.calcite-nt__cell {
+  flex: 0 0 var(--calcite-nt-lh);
+  height: var(--calcite-nt-lh);
+  line-height: var(--calcite-nt-lh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.calcite-nt__static { display: inline-flex; align-items: center; height: var(--calcite-nt-lh); line-height: var(--calcite-nt-lh); white-space: pre; }
+.calcite-nt__affix { opacity: 0.82; }
+@keyframes calcite-nt-in { from { opacity: 0; transform: translateY(-35%); } }
+
+/* 2. ThinkingLoader (.calcite-tl*) */
+.calcite-tl {
+  --calcite-tl-ink: var(--text-1, var(--ink));
+  --calcite-tl-text: var(--text-2, var(--gray-3));
+  --calcite-tl-ray: var(--text-1, var(--ink));
+  --calcite-tl-bg: var(--surface-1, var(--paper-2));
+  --calcite-tl-line: var(--border, var(--line));
+  --calcite-tl-shine: color-mix(in srgb, var(--surface-1) 88%, var(--text-1) 12%);
+  --calcite-tl-done: var(--green);
+  --calcite-tl-h: 32px;
+  --calcite-tl-font: 13px;
+  --calcite-tl-icon: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: var(--calcite-tl-h);
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  background: var(--calcite-tl-bg);
+  box-shadow: inset 0 0 0 1px var(--calcite-tl-line), 0 1px 2px rgba(23, 23, 26, 0.05);
+  color: var(--calcite-tl-text);
+  font-family: var(--sans);
+  font-size: var(--calcite-tl-font);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.006em;
+  max-width: 100%;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+}
+.calcite-tl[data-size="sm"] { --calcite-tl-h: 26px; --calcite-tl-font: 12px; --calcite-tl-icon: 13px; gap: 6px; padding: 0 11px 0 9px; }
+.calcite-tl[data-variant="plain"] { height: auto; padding: 0; background: none; box-shadow: none; }
+.calcite-tl__icon { position: relative; flex: none; width: var(--calcite-tl-icon); height: var(--calcite-tl-icon); }
+.calcite-tl__icon svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: opacity calc(240ms * var(--fx-motion-scale, 1)) ease, transform calc(420ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease);
+}
+.calcite-tl__spinner line {
+  stroke: var(--calcite-tl-ray);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.18;
+  animation: calcite-tl-ray calc(800ms * var(--fx-motion-scale, 1)) linear infinite;
+}
+.calcite-tl__check {
+  opacity: 0;
+  transform: scale(0.6);
+  fill: none;
+  stroke: var(--calcite-tl-done);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.calcite-tl__check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.calcite-tl[data-done] .calcite-tl__spinner { opacity: 0; transform: scale(0.6) rotate(-45deg); }
+.calcite-tl[data-done] .calcite-tl__check { opacity: 1; transform: none; }
+.calcite-tl[data-done] .calcite-tl__check path {
+  animation: calcite-tl-draw calc(360ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) calc(120ms * var(--fx-motion-scale, 1)) forwards;
+}
+.calcite-tl__text {
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: 1.3em;
+  overflow: hidden;
+  transition: width calc(460ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease);
+}
+.calcite-tl__label { position: absolute; top: 0; left: 0; line-height: 1.3em; white-space: nowrap; }
+.calcite-tl[data-still] .calcite-tl__text { width: auto; transition: none; }
+.calcite-tl[data-still] .calcite-tl__label { position: static; display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.calcite-tl[data-cut] .calcite-tl__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.calcite-tl[data-done] .calcite-tl__label { color: var(--calcite-tl-ink); }
+.calcite-tl__label--in { animation: calcite-tl-in calc(460ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) both; }
+.calcite-tl__label--out { animation: calcite-tl-out calc(320ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) both; }
+.calcite-tl__shine::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(90deg, transparent 38%, var(--calcite-tl-shine) 50%, transparent 62%) 100% 0 / 300% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: calcite-tl-sweep calc(1800ms * var(--fx-motion-scale, 1)) linear infinite;
+  pointer-events: none;
+}
+[data-color-scheme="dark"] .calcite-tl {
+  --calcite-tl-bg: var(--surface-2);
+  --calcite-tl-line: var(--border-strong);
+  --calcite-tl-shine: rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 0 0 1px var(--calcite-tl-line), 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+@keyframes calcite-tl-ray { 0% { opacity: 1; } 100% { opacity: 0.18; } }
+@keyframes calcite-tl-in { from { opacity: 0; transform: translateY(70%); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes calcite-tl-out { from { opacity: 1; transform: none; filter: none; } to { opacity: 0; transform: translateY(-70%); filter: blur(3px); } }
+@keyframes calcite-tl-draw { to { stroke-dashoffset: 0; } }
+@keyframes calcite-tl-sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+/* 3. ShimmerLoader (.calcite-shm*) */
+.calcite-shm, .calcite-shm-text {
+  --calcite-shm-base: color-mix(in srgb, var(--surface-2) 82%, var(--border) 18%);
+  --calcite-shm-glow: color-mix(in srgb, var(--surface-1) 92%, transparent);
+  --calcite-shm-text: var(--text-3, var(--gray-1));
+  --calcite-shm-text-glow: var(--text-1, var(--ink));
+  --calcite-shm-dur: calc(2200ms * var(--fx-motion-scale, 1));
+}
+.calcite-shm {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 12px;
+  max-width: 100%;
+  border-radius: 6px;
+  background-color: var(--calcite-shm-base);
+  background-image: linear-gradient(100deg, transparent 0%, transparent 30%, var(--calcite-shm-glow) 50%, transparent 70%, transparent 100%);
+  background-size: 150vw 100%;
+  background-repeat: repeat-x;
+  background-attachment: fixed;
+  animation: calcite-shm-sweep var(--calcite-shm-dur) linear infinite;
+}
+.calcite-shm-text {
+  display: inline-block;
+  color: var(--calcite-shm-text);
+  background-image: linear-gradient(90deg, var(--calcite-shm-text) 0%, var(--calcite-shm-text) 40%, var(--calcite-shm-text-glow) 50%, var(--calcite-shm-text) 60%, var(--calcite-shm-text) 100%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: calcite-shm-text calc(var(--calcite-shm-text-dur, 2s) * var(--fx-motion-scale, 1)) linear infinite;
+}
+[data-color-scheme="dark"] .calcite-shm, [data-color-scheme="dark"] .calcite-shm-text {
+  --calcite-shm-base: color-mix(in srgb, var(--surface-2) 86%, white 6%);
+  --calcite-shm-glow: rgba(255, 255, 255, 0.09);
+  --calcite-shm-text: color-mix(in srgb, var(--text-3) 80%, transparent);
+  --calcite-shm-text-glow: var(--text-1);
+}
+@keyframes calcite-shm-sweep { from { background-position: -50vw 0; } to { background-position: 100vw 0; } }
+@keyframes calcite-shm-text { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+/* 4. StatusBadge (.calcite-bdg*) */
+.calcite-bdg {
+  --bdg-bg: var(--surface-2);
+  --bdg-fg: var(--text-2);
+  --bdg-dot: var(--text-3);
+  --bdg-h: 20px;
+  --bdg-pad: 8px;
+  --bdg-lead: 6px;
+  --bdg-mark: 12px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  max-width: 100%;
+  height: var(--bdg-h);
+  padding: 0 var(--bdg-pad);
+  border-radius: 999px;
+  background: var(--bdg-bg);
+  color: var(--bdg-fg);
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.calcite-bdg[data-size="md"] { --bdg-h: 22px; --bdg-pad: 9px; --bdg-lead: 7px; --bdg-mark: 13px; gap: 5px; font-size: 12px; }
+.calcite-bdg[data-lead] { padding-inline-start: var(--bdg-lead); }
+.calcite-bdg[data-tone="info"] { --bdg-bg: color-mix(in srgb, var(--blue) 12%, var(--surface-1)); --bdg-fg: color-mix(in srgb, var(--blue) 88%, var(--text-1)); --bdg-dot: var(--blue); }
+.calcite-bdg[data-tone="success"] { --bdg-bg: color-mix(in srgb, var(--green) 13%, var(--surface-1)); --bdg-fg: color-mix(in srgb, var(--green) 86%, var(--text-1)); --bdg-dot: var(--green); }
+.calcite-bdg[data-tone="warning"] { --bdg-bg: color-mix(in srgb, var(--accent-solid) 18%, var(--surface-1)); --bdg-fg: var(--accent-ink); --bdg-dot: var(--accent-solid); }
+.calcite-bdg[data-tone="danger"] { --bdg-bg: color-mix(in srgb, var(--red) 12%, var(--surface-1)); --bdg-fg: color-mix(in srgb, var(--red) 88%, var(--text-1)); --bdg-dot: var(--red); }
+.calcite-bdg[data-tone="purple"] { --bdg-bg: color-mix(in srgb, var(--violet) 12%, var(--surface-1)); --bdg-fg: color-mix(in srgb, var(--violet) 86%, var(--text-1)); --bdg-dot: var(--violet); }
+[data-color-scheme="dark"] .calcite-bdg[data-tone="info"] { --bdg-bg: color-mix(in srgb, var(--blue) 22%, var(--surface-1)); --bdg-fg: color-mix(in srgb, var(--blue) 45%, white); }
+[data-color-scheme="dark"] .calcite-bdg[data-tone="success"] { --bdg-bg: color-mix(in srgb, var(--green) 22%, var(--surface-1)); --bdg-fg: color-mix(in srgb, var(--green) 48%, white); }
+[data-color-scheme="dark"] .calcite-bdg[data-tone="warning"] { --bdg-bg: color-mix(in srgb, var(--accent-solid) 24%, var(--surface-1)); --bdg-fg: color-mix(in srgb, var(--accent-solid) 55%, white); }
+[data-color-scheme="dark"] .calcite-bdg[data-tone="danger"] { --bdg-bg: color-mix(in srgb, var(--red) 24%, var(--surface-1)); --bdg-fg: color-mix(in srgb, var(--red) 48%, white); }
+[data-color-scheme="dark"] .calcite-bdg[data-tone="purple"] { --bdg-bg: color-mix(in srgb, var(--violet) 24%, var(--surface-1)); --bdg-fg: color-mix(in srgb, var(--violet) 48%, white); }
+.calcite-bdg__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.calcite-bdg__dot { position: relative; flex: none; width: 6px; height: 6px; margin: 0 1px; border-radius: 50%; background: var(--bdg-dot); }
+.calcite-bdg__dot[data-live]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--bdg-dot);
+  pointer-events: none;
+  animation: calcite-bdg-live calc(1800ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) infinite;
+}
+.calcite-bdg__icon { display: grid; flex: none; place-items: center; width: var(--bdg-mark); height: var(--bdg-mark); }
+.calcite-bdg__icon > svg, .calcite-bdg__icon > img { display: block; width: 100%; height: 100%; }
+.calcite-bdg[data-count] { justify-content: center; min-width: var(--bdg-h); padding: 0 6px; }
+@keyframes calcite-bdg-live { 0% { transform: scale(1); opacity: 0.5; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+
+/* 5. LiquidSegmentedControl (.calcite-seg*) */
+.calcite-seg {
+  --calcite-seg-tray: color-mix(in srgb, var(--surface-2) 92%, var(--border) 8%);
+  --calcite-seg-pill: var(--surface-1);
+  --calcite-seg-line: var(--border);
+  --calcite-seg-ink: var(--text-1);
+  --calcite-seg-text: var(--text-2);
+  --calcite-seg-soft: var(--text-3);
+  --calcite-seg-count: color-mix(in srgb, var(--text-1) 7%, transparent);
+  --calcite-seg-accent: var(--theme-accent, var(--blue));
+  --calcite-seg-accent-soft: color-mix(in srgb, var(--theme-accent, var(--blue)) 12%, transparent);
+  --calcite-seg-pill-shadow: 0 0 0 0.5px color-mix(in srgb, var(--text-1) 9%, transparent), 0 1px 2px rgba(23, 23, 26, 0.08), 0 2px 8px -2px rgba(23, 23, 26, 0.06);
+  --calcite-seg-focus: color-mix(in srgb, var(--theme-accent, var(--blue)) 70%, transparent);
+  --calcite-seg-h: 28px;
+  --calcite-seg-px: 11px;
+  --calcite-seg-fs: 12.5px;
+  --calcite-seg-r: calc(var(--ui-radius-control, 8px) + 1px);
+  --calcite-seg-pad: 3px;
+  --calcite-seg-icon: 14px;
+  --calcite-seg-gap: 18px;
+  box-sizing: border-box;
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: middle;
+  border-radius: var(--calcite-seg-r);
+  background: var(--calcite-seg-tray);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 60%, transparent);
+  font-family: var(--sans);
+  font-size: var(--calcite-seg-fs);
+  line-height: 1;
+  color: var(--calcite-seg-soft);
+  -webkit-font-smoothing: antialiased;
+}
+.calcite-seg[data-size="sm"] { --calcite-seg-h: 24px; --calcite-seg-px: 9px; --calcite-seg-fs: 11.5px; --calcite-seg-r: calc(var(--ui-radius-control, 8px) - 1px); --calcite-seg-pad: 2px; --calcite-seg-icon: 13px; --calcite-seg-gap: 14px; }
+.calcite-seg[data-size="lg"] { --calcite-seg-h: 34px; --calcite-seg-px: 15px; --calcite-seg-fs: 13.5px; --calcite-seg-r: calc(var(--ui-radius-control, 8px) + 3px); --calcite-seg-pad: 3px; --calcite-seg-icon: 15px; --calcite-seg-gap: 22px; }
+.calcite-seg[data-full] { display: flex; width: 100%; }
+.calcite-seg[data-disabled] { opacity: 0.5; pointer-events: none; }
+.calcite-seg *, .calcite-seg *::before, .calcite-seg *::after { box-sizing: border-box; }
+:where(.calcite-seg) button { margin: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+:where(.calcite-seg) svg { display: block; flex: none; }
+.calcite-seg__scroller {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--calcite-seg-pad);
+  border-radius: inherit;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--calcite-seg-fade-l), black calc(100% - var(--calcite-seg-fade-r)), transparent);
+  mask-image: linear-gradient(to right, transparent, black var(--calcite-seg-fade-l), black calc(100% - var(--calcite-seg-fade-r)), transparent);
+  transition: --calcite-seg-fade-l calc(200ms * var(--fx-motion-scale, 1)) ease, --calcite-seg-fade-r calc(200ms * var(--fx-motion-scale, 1)) ease;
+}
+.calcite-seg__scroller::-webkit-scrollbar { display: none; }
+.calcite-seg__track { position: relative; display: flex; width: max-content; min-width: 100%; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.calcite-seg[data-overflow] .calcite-seg__track { touch-action: pan-x pan-y; }
+.calcite-seg[data-full] .calcite-seg__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--calcite-seg-min), 1fr); }
+.calcite-seg[data-ready] .calcite-seg__track { transition: --calcite-seg-min calc(320ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease); }
+.calcite-seg__opt {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: var(--calcite-seg-h);
+  padding: 0 var(--calcite-seg-px);
+  overflow: clip;
+  border-radius: calc(var(--calcite-seg-r) - var(--calcite-seg-pad));
+  white-space: nowrap;
+  transition: color calc(200ms * var(--fx-motion-scale, 1)) ease;
+}
+.calcite-seg[data-ready]:not([data-full]) .calcite-seg__opt { transition: color calc(200ms * var(--fx-motion-scale, 1)) ease, width calc(320ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease); }
+.calcite-seg__opt[data-active] { color: var(--calcite-seg-ink); }
+.calcite-seg__opt:disabled { opacity: 0.4; cursor: not-allowed; }
+.calcite-seg__opt:focus-visible { outline: 2px solid var(--calcite-seg-focus); outline-offset: -2px; }
+@media (hover: hover) { .calcite-seg__opt:not([data-active]):not(:disabled):hover { color: var(--calcite-seg-text); } }
+.calcite-seg__content { display: inline-flex; flex: none; align-items: center; gap: 5px; }
+.calcite-seg__icon { display: grid; place-items: center; width: var(--calcite-seg-icon); height: var(--calcite-seg-icon); overflow: hidden; }
+.calcite-seg__icon svg, .calcite-seg__icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.calcite-seg__label { display: grid; justify-items: center; }
+.calcite-seg__text { grid-area: 1 / 1; font-weight: 500; transition: opacity calc(200ms * var(--fx-motion-scale, 1)) ease; }
+.calcite-seg__text-bold { font-weight: 600; opacity: 0; }
+.calcite-seg__opt[data-active] .calcite-seg__text { opacity: 0; }
+.calcite-seg__opt[data-active] .calcite-seg__text-bold { opacity: 1; }
+.calcite-seg__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--calcite-seg-count);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--calcite-seg-text);
+  animation: calcite-seg-in calc(260ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) both;
+}
+.calcite-seg[data-size="sm"] .calcite-seg__count { min-width: 15px; height: 15px; padding: 0 4px; font-size: 10px; }
+.calcite-seg__badge {
+  display: inline-flex;
+  align-items: center;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--calcite-seg-accent-soft);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--calcite-seg-accent);
+}
+/* Leading edge stretches ahead (400ms vs 270ms) */
+.calcite-seg__pill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 100%;
+  z-index: 0;
+  border-radius: calc(var(--calcite-seg-r) - var(--calcite-seg-pad));
+  background: var(--calcite-seg-pill);
+  box-shadow: var(--calcite-seg-pill-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: left calc(380ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease), right calc(380ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease), scale calc(200ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease), opacity calc(160ms * var(--fx-motion-scale, 1)) ease;
+}
+.calcite-seg__pill[data-dir="right"] { transition-duration: calc(400ms * var(--fx-motion-scale, 1)), calc(270ms * var(--fx-motion-scale, 1)), calc(200ms * var(--fx-motion-scale, 1)), calc(160ms * var(--fx-motion-scale, 1)); }
+.calcite-seg__pill[data-dir="left"] { transition-duration: calc(270ms * var(--fx-motion-scale, 1)), calc(400ms * var(--fx-motion-scale, 1)), calc(200ms * var(--fx-motion-scale, 1)), calc(160ms * var(--fx-motion-scale, 1)); }
+.calcite-seg[data-pressed]:not([data-variant="underline"]) .calcite-seg__pill { scale: 0.97; }
+.calcite-seg[data-variant="underline"] { --calcite-seg-px: 2px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 var(--calcite-seg-line); }
+.calcite-seg[data-variant="underline"] .calcite-seg__scroller { padding: 0; }
+.calcite-seg[data-variant="underline"]:not([data-full]) .calcite-seg__track { gap: var(--calcite-seg-gap); }
+.calcite-seg[data-variant="underline"][data-full] { --calcite-seg-px: 10px; }
+.calcite-seg[data-variant="underline"] .calcite-seg__opt { height: calc(var(--calcite-seg-h) + 6px); border-radius: 6px; }
+.calcite-seg[data-variant="underline"] .calcite-seg__pill { top: auto; height: 2px; border-radius: 2px 2px 0 0; background: var(--calcite-seg-ink); box-shadow: none; }
+[data-color-scheme="dark"] .calcite-seg {
+  --calcite-seg-tray: color-mix(in srgb, var(--surface-0) 72%, black 18%);
+  --calcite-seg-pill: color-mix(in srgb, var(--surface-2) 92%, white 6%);
+  --calcite-seg-count: rgba(255, 255, 255, 0.09);
+  --calcite-seg-pill-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 1px 2px rgba(0, 0, 0, 0.42);
+}
+@keyframes calcite-seg-in { from { opacity: 0; transform: translateY(3px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* 6. Global Workbench Micro-Interaction Layer */
+@keyframes calcite-modal-spring-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes calcite-drawer-in { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+@keyframes calcite-popover-spring-in { from { opacity: 0; transform: scale(0.97) translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes calcite-toast-spring-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes calcite-msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes calcite-estop-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 40%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 0%, transparent); }
+}
+
+.modal-backdrop { animation: calcite-backdrop-in calc(160ms * var(--fx-motion-scale, 1)) ease both; }
+.modal-backdrop .modal { animation: calcite-modal-spring-in calc(220ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) both; }
+.assistant-drawer, .inspector, .gov-panel { animation: calcite-drawer-in calc(180ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) both; }
+.ctx-menu, .assistant-composer-popover { animation: calcite-popover-spring-in calc(160ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) both; }
+.calcite-menu-content[data-state="open"], .calcite-select-content[data-state="open"] {
+  opacity: 1;
+  transition-property: opacity, transform;
+  transition-duration: calc(160ms * var(--fx-motion-scale, 1));
+  transition-timing-function: var(--calcite-motion-ease);
+  animation-duration: calc(160ms * var(--fx-motion-scale, 1));
+  animation-timing-function: var(--calcite-motion-ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .calcite-menu-content[data-state="open"], .calcite-select-content[data-state="open"] {
+    transform: translateY(0) scale(1);
+  }
+}
+@starting-style {
+  .calcite-menu-content[data-state="open"], .calcite-select-content[data-state="open"] {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .calcite-menu-content[data-state="open"], .calcite-select-content[data-state="open"] {
+      transform: translateY(4px) scale(0.97);
+    }
+  }
+}
+.toast { animation: calcite-toast-spring-in calc(220ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) both; }
+.btn, .graph-card, .prefab-card, .dkh-kpi, .eff-kpi, .c-tab {
+  transition: background-color var(--calcite-motion-fast) ease, border-color var(--calcite-motion-fast) ease, color var(--calcite-motion-fast) ease, box-shadow calc(180ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease), transform calc(140ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease);
+}
+.btn:active:not(:disabled), .graph-card:active, .prefab-card:active, .dkh-kpi:active, .eff-kpi:active, .c-tab:active:not(:disabled) { transform: scale(0.98); }
+.global-bottom-dock-dot.is-running, .dot.running { position: relative; }
+.global-bottom-dock-dot.is-running::after, .dot.running::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  pointer-events: none;
+  animation: calcite-bdg-live calc(1800ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) infinite;
+}
+.global-bottom-dock-estop { animation: calcite-estop-pulse calc(1800ms * var(--fx-motion-scale, 1)) ease-in-out infinite; }
+/* Liquid stretch on 3-state RightDockModeSlider */
+.right-dock-slider.right-dock-slider[data-active] .right-dock-slider-thumb {
+  left: 2px;
+  right: calc(66.6667% + 1px);
+  width: auto;
+  transform: none;
+  will-change: left, right, scale;
+  transition:
+    left calc(340ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease),
+    right calc(340ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease),
+    scale calc(180ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease);
+}
+.right-dock-slider.right-dock-slider[data-active="governance"] .right-dock-slider-thumb {
+  left: calc(33.3333% + 1px);
+  right: calc(33.3333% + 1px);
+  transform: none;
+}
+.right-dock-slider.right-dock-slider[data-active="context"] .right-dock-slider-thumb {
+  left: calc(66.6667% + 1px);
+  right: 2px;
+  transform: none;
+}
+.right-dock-slider.right-dock-slider[data-dir="right"] .right-dock-slider-thumb {
+  transition-duration:
+    calc(380ms * var(--fx-motion-scale, 1)),
+    calc(240ms * var(--fx-motion-scale, 1)),
+    calc(180ms * var(--fx-motion-scale, 1));
+}
+.right-dock-slider.right-dock-slider[data-dir="left"] .right-dock-slider-thumb {
+  transition-duration:
+    calc(240ms * var(--fx-motion-scale, 1)),
+    calc(380ms * var(--fx-motion-scale, 1)),
+    calc(180ms * var(--fx-motion-scale, 1));
+}
+.right-dock-slider.right-dock-slider[data-pressed] .right-dock-slider-thumb { scale: 0.96; }
+
+/* Track M2-B alignment polish for ThinkingLoader / ShimmerText / StatusBadge */
+.msg-meta .stream-badge { display: inline-flex; align-items: center; }
+.msg-meta .stream-badge .calcite-tl { --calcite-tl-h: 22px; --calcite-tl-font: 11px; --calcite-tl-icon: 12px; gap: 5px; padding: 0 8px 0 6px; }
+.assistant-tool-wave-text .calcite-shm-text,
+.live-stream-panel .stream-tool-head .calcite-shm-text { vertical-align: baseline; }
+.live-stream-panel .stream-state { display: inline-flex; align-items: center; }
+.live-stream-panel .stream-tool-head .tool-status.calcite-bdg { text-transform: none; }
+.global-bottom-dock-metric-btn:has(> .calcite-bdg) { padding: 0; border-color: transparent; background: transparent; }
+.global-bottom-dock-metric-btn.is-stale:has(> .calcite-bdg) { border-style: dashed; border-color: var(--border); border-radius: 999px; }
+.global-bottom-dock-metric-btn:has(> .calcite-bdg):hover .calcite-bdg { filter: brightness(0.97); }
+[data-color-scheme="dark"] .global-bottom-dock-metric-btn:has(> .calcite-bdg):hover .calcite-bdg { filter: brightness(1.12); }
+.console-pending-link { padding: 0; border: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; }
+.console-pending-link .warn { color: inherit; font-weight: 600; }
+.console-bar .c-tab .nav-badge.calcite-bdg { --bdg-h: 17px; min-width: 17px; padding: 0 5px; font-size: 10px; line-height: 1; }
+.console-status .console-status-badge { font-weight: 500; }
+@media (max-width: 720px) {
+  .console-status .console-status-badge .calcite-bdg__label { display: none; }
+  .console-status .console-status-badge { padding: 0 6px; }
+}
+.assistant-messages .msg { animation: calcite-msg-in calc(220ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) both; }
+
+/* 7. Reduced Motion (OS preference + Calcite appearance toggle) */
+@media (prefers-reduced-motion: reduce) {
+  .calcite-nt__col[data-enter], .calcite-tl *, .calcite-tl *::after, .calcite-shm, .calcite-shm-text,
+  .calcite-bdg__dot[data-live]::after, .calcite-seg *, .calcite-seg *::before, .calcite-seg *::after,
+  .modal-backdrop, .modal-backdrop .modal, .assistant-drawer, .inspector, .gov-panel,
+  .ctx-menu, .assistant-composer-popover, .calcite-menu-content[data-state="open"], .calcite-select-content[data-state="open"], .toast, .btn, .graph-card, .prefab-card,
+  .dkh-kpi, .eff-kpi, .c-tab, .global-bottom-dock-dot.is-running::after, .dot.running::after,
+  .global-bottom-dock-estop, .right-dock-slider.right-dock-slider[data-active] .right-dock-slider-thumb, .right-dock-slider .right-dock-slider-thumb, .assistant-messages .msg {
+    animation: none !important;
+    transition: none !important;
+  }
+  .calcite-tl__spinner line { opacity: 0.6; }
+  .calcite-tl__shine::after, .calcite-bdg__dot[data-live]::after, .global-bottom-dock-dot.is-running::after, .dot.running::after { display: none; }
+  .calcite-tl__label--out { display: none !important; }
+  .calcite-tl__check path { stroke-dashoffset: 0; }
+  .calcite-shm { background-image: none; }
+  .calcite-shm-text { background-image: none; -webkit-text-fill-color: currentColor; }
+}
+[data-fx-motion="reduced"] .calcite-nt__col[data-enter],
+[data-fx-motion="reduced"] .calcite-tl *, [data-fx-motion="reduced"] .calcite-tl *::after,
+[data-fx-motion="reduced"] .calcite-shm, [data-fx-motion="reduced"] .calcite-shm-text,
+[data-fx-motion="reduced"] .calcite-bdg__dot[data-live]::after,
+[data-fx-motion="reduced"] .calcite-seg *, [data-fx-motion="reduced"] .calcite-seg *::before, [data-fx-motion="reduced"] .calcite-seg *::after,
+[data-fx-motion="reduced"] .modal-backdrop, [data-fx-motion="reduced"] .modal-backdrop .modal,
+[data-fx-motion="reduced"] .assistant-drawer, [data-fx-motion="reduced"] .inspector, [data-fx-motion="reduced"] .gov-panel,
+[data-fx-motion="reduced"] .ctx-menu, [data-fx-motion="reduced"] .assistant-composer-popover, [data-fx-motion="reduced"] .calcite-menu-content[data-state="open"], [data-fx-motion="reduced"] .calcite-select-content[data-state="open"],
+[data-fx-motion="reduced"] .toast, [data-fx-motion="reduced"] .btn, [data-fx-motion="reduced"] .graph-card,
+[data-fx-motion="reduced"] .prefab-card, [data-fx-motion="reduced"] .dkh-kpi, [data-fx-motion="reduced"] .eff-kpi,
+[data-fx-motion="reduced"] .c-tab, [data-fx-motion="reduced"] .global-bottom-dock-dot.is-running::after,
+[data-fx-motion="reduced"] .dot.running::after, [data-fx-motion="reduced"] .global-bottom-dock-estop,
+[data-fx-motion="reduced"] .right-dock-slider.right-dock-slider[data-active] .right-dock-slider-thumb, [data-fx-motion="reduced"] .right-dock-slider .right-dock-slider-thumb, [data-fx-motion="reduced"] .assistant-messages .msg {
+  animation: none !important;
+  transition: none !important;
+}
+[data-fx-motion="reduced"] .calcite-tl__spinner line { opacity: 0.6; }
+[data-fx-motion="reduced"] .calcite-tl__shine::after, [data-fx-motion="reduced"] .calcite-bdg__dot[data-live]::after, [data-fx-motion="reduced"] .global-bottom-dock-dot.is-running::after, [data-fx-motion="reduced"] .dot.running::after { display: none; }
+[data-fx-motion="reduced"] .calcite-tl__label--out { display: none !important; }
+[data-fx-motion="reduced"] .calcite-tl__check path { stroke-dashoffset: 0; }
+[data-fx-motion="reduced"] .calcite-shm { background-image: none; }
+[data-fx-motion="reduced"] .calcite-shm-text { background-image: none; -webkit-text-fill-color: currentColor; }

@@ -1,0 +1,206 @@
+/* ═══ M6 fix wave: typography, edge routing, panels, mobile drawers ═══ */
+.btn { font-family: var(--sans); font-size: 12px; letter-spacing: 0; }
+.btn.small { font-size: 12px; }
+.btn.tiny { font-size: 12px; }
+.link { font-family: var(--sans); font-size: 11px; }
+.segmented button { font-family: var(--sans); font-size: 11px; }
+.round-tabs button { font-family: var(--sans); font-size: 10px; }
+.field input:not([type="checkbox"]):not([type="radio"]), .field textarea, .field select { font-size: 12px; }
+.node-uid { font-size: 9px; color: #9aa5b8; }
+.stale-badge, .pin-badge { font-size: 7.5px; }
+
+/* single clean override rail */
+.field.overridden { border-left: 3px solid var(--blue); padding-left: 9px; }
+.field.overridden::before { display: none !important; content: none !important; }
+.override-list .blue-bar { width: 3px; height: 16px; background: var(--blue); display: inline-block; flex: none; }
+
+/* toast bottom-center above global dock, never over RunFailureBanner / AI Drawer / MiniMap */
+.toast { top: auto; bottom: 42px; left: 0; right: 0; margin-inline: auto; transform: none; pointer-events: none; z-index: 120; }
+
+/* edge labels / reverse arcs / live flow */
+.edge-label { fill: #aeb7c6; paint-order: stroke; }
+@keyframes edgeFlow { to { stroke-dashoffset: -22; } }
+
+/* node quickbar */
+.quickbar { display: flex; gap: 1px; width: max-content; padding: 2px; background: rgba(20,20,22,.96); border: 1px solid #3b4250; box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+.quickbar button { width: 28px; height: 26px; border: 0; background: transparent; color: #d8dce4; font-size: 13px; }
+.quickbar button:hover { background: var(--accent-solid); color: var(--accent-on-solid); }
+
+@media (max-width: 860px) {
+  .toast { left: 0; right: 0; margin-inline: auto; max-width: calc(100vw - 24px); }
+}
+
+/* empty workspace */
+.empty-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+.empty-card { text-align: left; border: 0; border-top: 2px solid var(--ink); background: var(--paper-2); padding: 20px; clip-path: var(--cut); min-height: 190px; display: flex; flex-direction: column; gap: 8px; }
+.empty-card:hover { background: var(--white); transform: translateY(-1px); }
+.empty-card h2 { margin: 4px 0; font-size: 21px; letter-spacing: -.02em; }
+.empty-card p { color: var(--gray-3); font-size: 11px; flex: 1; }
+.empty-card b { color: var(--blue); font-size: 11px; }
+
+/* conflict result */
+.conflict-result { margin-top: 12px; padding: 10px; background: var(--white); border-top: 2px solid var(--ink); }
+.diagnostic-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 10px; }
+.diagnostic-list li { padding: 4px 0; border-top: 1px dashed var(--line); }
+.diagnostic-list li.error { color: var(--red); }
+.diagnostic-list li.warning { color: #9a8500; }
+
+/* inline WAITING gate */
+.inline-gate { padding: 10px 12px; border-bottom: 1px solid var(--line); background: rgba(255,240,0,.14); }
+.inline-gate p { margin: 3px 0 7px; font-size: 11px; }
+.inline-gate textarea { width: 100%; border: 1px solid var(--line); background: var(--white); padding: 7px; font-family: var(--mono); font-size: 10px; }
+.field.compact { margin: 6px 0; }
+
+/* scrollbar — unified semantic scrollbar tokens */
+.insp-pane {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb, color-mix(in oklab, var(--text-3) 44%, transparent)) transparent;
+}
+
+/* mobile conn status keeps a readable label */
+@media (max-width: 640px) {
+  .conn-btn { width: auto; min-width: 44px; padding: 0 7px; font-size: 8px; gap: 4px; }
+  .conn-btn i { margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Wave 2 · Track C2 — Canvas Efficiency / Observability / Scrubber / A11y
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── W2-6 typography & node card geometry ── */
+.node-card { height: 92px; padding: 8px 10px; gap: 4px; }
+.node-card strong { font-size: 12.5px; line-height: 1.25; font-family: var(--sans); }
+.node-uid { font-size: 10.5px; color: #94a1b8; }
+
+/* ── W2-2 marquee ── */
+
+.modal-backdrop.side-dock {
+  place-items: stretch end; background: transparent; backdrop-filter: none; padding: 12px;
+  pointer-events: none;
+}
+.modal-backdrop.side-dock .modal {
+  pointer-events: auto; width: 360px; max-width: min(360px, calc(100vw - 24px));
+  height: calc(100vh - 24px); max-height: none; margin-left: auto;
+}
+
+/* ── W2-4 inspector schemas / variants ── */
+.schema-field { position: relative; }
+.field-label { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.field-dirty-bolt { color: #b48a00; font-size: 10px; font-weight: 700; }
+.field-inherited-tag {
+  font-style: normal; font-family: var(--mono); font-size: 8px; color: var(--blue);
+  border: 1px solid rgba(45,118,178,.35); padding: 0 3px; white-space: nowrap;
+}
+.field-default-hint {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 2px; font-size: 9px; color: var(--gray-1);
+}
+.field-default-hint .mono { color: var(--gray-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60%; }
+.field-default-hint .revert { border: 0; background: transparent; color: var(--blue); font-size: 9px; cursor: pointer; padding: 0; white-space: nowrap; }
+.nested-grid { display: flex; flex-direction: column; gap: 4px; }
+.nested-grid input:not([type="checkbox"]):not([type="radio"]), .nested-grid select, .nested-grid textarea { width: 100%; }
+.override-check-row { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+.override-check-row input { width: 14px; height: 14px; }
+.variant-radio { display: grid; gap: 6px; margin: 8px 0; }
+.variant-radio-item {
+  display: grid; grid-template-columns: auto 1fr; gap: 0 7px; align-items: start;
+  padding: 8px; border: 1px solid var(--line); background: var(--white); cursor: pointer;
+}
+.variant-radio-item input { grid-row: 1 / 3; margin-top: 2px; }
+.variant-radio-item b { font-size: 11px; }
+.variant-radio-item span { font-size: 9px; color: var(--gray-1); }
+.ws-prefix-row { display: flex; align-items: center; gap: 6px; }
+.ws-prefix-row b { padding: 5px 7px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10px; }
+.ws-prefix-row input { flex: 1; }
+.version-badge {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #FEF3C7;
+  border: 1px solid #FDE68A;
+  color: #92400E;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* ── W2-5 timeline scrubber ── */
+.scrubber-bar {
+  position: absolute; z-index: 36; left: 16px; right: calc(16px + var(--insp-w));
+  margin: 0 auto; bottom: 16px; width: auto; max-width: 720px;
+  background: rgba(20,20,22,.96); color: var(--paper-2);
+  clip-path: var(--cut-sm); box-shadow: 0 12px 34px rgba(0,0,0,.36);
+  padding: 6px 9px; display: flex; flex-direction: column; gap: 5px;
+}
+.scrubber-controls { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 9px; }
+.scrubber-controls button { border: 1px solid #3b4250; background: transparent; color: #d8dce4; min-width: 26px; height: 24px; padding: 0 6px; cursor: pointer; font-size: 10px; }
+.scrubber-controls button:hover { background: var(--accent-solid); color: var(--accent-on-solid); }
+.scrubber-track { position: relative; height: 18px; }
+.scrubber-track input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent-solid); }
+.scrubber-ticks { position: absolute; inset: 0; pointer-events: none; }
+.scrubber-tick { position: absolute; top: 6px; width: 3px; height: 3px; background: #6b7280; }
+.scrubber-tick.rejected { background: var(--coral); }
+.scrubber-tick.waiting { background: var(--yellow); }
+.scrubber-tick.artifact { background: var(--violet); }
+.scrubber-tick.current { background: var(--paper-2); width: 2px; height: 12px; top: 0; }
+.scrubber-live-btn { margin-left: auto; border: 1px solid var(--yellow); background: transparent; color: var(--yellow); padding: 2px 8px; font-family: var(--mono); font-size: 9px; cursor: pointer; }
+.scrubber-live-btn.timetravel { border-color: var(--yellow); background: rgba(255,240,0,.14); }
+.timetravel-banner {
+  margin: 0 0 8px; padding: 5px 9px; border-left: 3px solid var(--yellow);
+  background: #fff7d6; font-family: var(--mono); font-size: 10px; color: #5c4300;
+}
+
+/* ── responsive (Wave 2 §5) ── */
+@media (max-width: 1100px) {
+  .modal-backdrop.side-dock .modal { width: 320px; }
+  .scrubber-bar { width: min(560px, calc(100% - 24px)); }
+}
+@media (max-width: 860px) {
+  .modal-backdrop.side-dock { padding: 8px; }
+  .modal-backdrop.side-dock .modal { width: 320px; height: calc(100vh - 16px); }
+  .scrubber-bar { bottom: 104px; width: calc(100% - 16px); }
+  /* W20-2/3：窄屏行操作仍不换行、不溢出 */
+  .data-table .row-actions { gap: 3px; }
+  .data-table .row-actions .btn.tiny { padding: 2px 5px; font-size: 8px; }
+}
+@media (max-width: 640px) {
+  .modal-backdrop.side-dock { place-items: end stretch; padding: 0; }
+  .modal-backdrop.side-dock .modal {
+    width: 100%; max-width: 100%; height: 52vh; margin: 0;
+    border-radius: 12px 12px 0 0;
+  }
+  .modal { width: calc(100vw - 24px); max-height: 86vh; }
+  .scrubber-bar {
+    bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 16px); padding: 5px 7px; gap: 4px;
+  }
+  .topbar .tabs { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .topbar .tabs::-webkit-scrollbar { display: none; }
+  .scrubber-controls { flex-wrap: nowrap; overflow-x: auto; }
+  .scrubber-controls .scrubber-summary { display: none; }
+}
+
+/* ── W2-6 reduced motion（显式收口新增动画） ── */
+@media (prefers-reduced-motion: reduce) {
+  .toast, .modal, .scrubber-bar {
+    animation: none !important;
+    transition: none !important;
+  }
+  * { scroll-behavior: auto !important; }
+}
+
+/* Wave 2 · Track C2 mobile table: zero horizontal page overflow */
+@media (max-width: 640px) {
+  .data-table th, .data-table td { padding: 7px 6px; font-size: 10px; }
+  .data-table .btn.small { font-size: 10px; padding: 4px 6px; white-space: normal; }
+  .data-table td:first-child { white-space: nowrap; }
+  /* W20-2/3：390px 下行操作与终态徽标不换行、不溢出 */
+  .data-table .row-actions { gap: 2px; }
+  .data-table .row-actions .btn.tiny { padding: 2px 4px; font-size: 8px; }
+  .status { font-size: 7px; padding: 2px 5px; gap: 3px; }
+}
+

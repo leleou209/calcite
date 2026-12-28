@@ -1,0 +1,444 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   设置 →「习惯与快捷键」独立工作区样式（三栏 SettingsSubnavLayout 配套）
+   - 全量使用语义 CSS Token 与 OKLAB color-mix，兼容亮/暗色与 studio/sharp/glass/compact
+   - 零硬编码纯白/纯黑、零原生 select、零字体图标符号、兼容 1440 / 1200 / 390 三视口
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.habits-main-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.habits-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.habits-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ── 语言切换卡片 ── */
+.habits-locale-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+
+.habits-locale-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: var(--ui-radius-card, 10px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.habits-locale-card:hover {
+  border-color: var(--border-strong);
+}
+
+.habits-locale-card.active {
+  border-color: var(--accent, var(--primary-bg));
+  background: color-mix(in oklab, var(--accent, var(--primary-bg)) 12%, var(--surface-2));
+}
+
+.habits-locale-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.habits-locale-card-code {
+  font-size: 10.5px;
+  font-family: var(--font-mono, monospace);
+  color: var(--text-3);
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+}
+
+.habits-locale-card-desc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.habits-info-box {
+  padding: 9px 11px;
+  border-radius: var(--ui-radius-control, 8px);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-2);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* ── 交互习惯控制项 ── */
+.habits-control-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--ui-radius-control, 8px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.habits-motion-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.habits-motion-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: var(--ui-radius-control, 8px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.habits-motion-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.habits-motion-btn.active {
+  border-color: var(--accent, var(--primary-bg));
+  background: color-mix(in oklab, var(--accent, var(--primary-bg)) 14%, var(--surface-2));
+}
+
+.habits-motion-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.habits-motion-desc {
+  font-size: 10.5px;
+  color: var(--text-3);
+  line-height: 1.35;
+}
+
+/* ── 面板尺寸与手势速查列表 ── */
+.habits-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.habits-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--ui-radius-chip, 6px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 12px;
+}
+
+.habits-kv-label {
+  color: var(--text-2);
+  min-width: 0;
+}
+
+.habits-kv-val {
+  font-size: 11.5px;
+  color: var(--text-1);
+  font-weight: 600;
+  text-align: right;
+  flex: none;
+}
+
+.habits-gesture-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.habits-gesture-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 11.5px;
+}
+
+.habits-gesture-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+/* ── 快捷键筛选栏与语义表格 ── */
+.shortcuts-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shortcuts-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shortcuts-search-wrap {
+  position: relative;
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.shortcuts-search-icon {
+  position: absolute;
+  left: 10px;
+  color: var(--text-3);
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.shortcuts-search-wrap .input {
+  width: 100%;
+  padding-left: 30px;
+}
+
+.shortcuts-scope-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.shortcuts-scope-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.shortcuts-scope-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+
+.shortcuts-scope-pill.active {
+  border-color: var(--accent, var(--primary-bg));
+  background: color-mix(in oklab, var(--accent, var(--primary-bg)) 16%, var(--surface-2));
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.shortcuts-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-card, 10px);
+  background: var(--surface-1);
+}
+
+.shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.shortcuts-table thead th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.shortcuts-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 110ms ease;
+}
+
+.shortcuts-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.shortcuts-table tbody tr:hover {
+  background: color-mix(in oklab, var(--surface-2) 68%, transparent);
+}
+
+.shortcuts-table tbody tr.is-recording {
+  background: color-mix(in oklab, var(--accent, var(--primary-bg)) 12%, var(--surface-2));
+}
+
+.shortcuts-table td {
+  padding: 9px 10px;
+  vertical-align: middle;
+}
+
+.shortcuts-action-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+}
+
+.shortcuts-action-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.shortcuts-action-desc {
+  font-size: 11px;
+  color: var(--text-3);
+  line-height: 1.4;
+}
+
+.shortcuts-keycap-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.shortcuts-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.shortcuts-kbd-sep {
+  font-size: 10px;
+  color: var(--text-3);
+  font-family: var(--font-mono, monospace);
+}
+
+.shortcuts-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* ── 录制器与冲突检测面板 ── */
+.shortcuts-recorder-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--ui-radius-card, 10px);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-2);
+}
+
+.shortcuts-recorder-box.active {
+  border-style: solid;
+  border-color: var(--accent, var(--primary-bg));
+  background: color-mix(in oklab, var(--accent, var(--primary-bg)) 10%, var(--surface-2));
+}
+
+.shortcuts-conflict-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: var(--ui-radius-control, 8px);
+  border: 1px solid color-mix(in oklab, var(--warn, #D97706) 55%, var(--border));
+  background: color-mix(in oklab, var(--warn, #D97706) 11%, var(--surface-1));
+  font-size: 11.5px;
+  color: var(--text-1);
+}
+
+.shortcuts-io-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.shortcuts-import-textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  padding: 8px 10px;
+  border-radius: var(--ui-radius-control, 8px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+
+.shortcuts-import-textarea:focus {
+  outline: none;
+  border-color: var(--accent, var(--primary-bg));
+}
+
+.habits-sidebar-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+@media (max-width: 640px) {
+  .habits-motion-group {
+    grid-template-columns: 1fr;
+  }
+
+  .shortcuts-table th:nth-child(2),
+  .shortcuts-table td:nth-child(2) {
+    display: none;
+  }
+}

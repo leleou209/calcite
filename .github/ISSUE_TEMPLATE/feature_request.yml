@@ -1,0 +1,38 @@
+name: 功能建议与体验改进（Feature Request）
+description: 提出新功能想法、交互优化或上游能力（如 Pi 新模型 / CUA 能力）跟进建议
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        欢迎提出改进意见！维护者会在每 **3 天** 的周期分诊中评估优先级并排入周期看板。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建议类型
+      options:
+        - 交互与体验优化
+        - 新功能 / 新节点 / 新编辑器能力
+        - 上游能力跟进（Pi 新模型/协议、CUA Driver、Electron）
+        - 文档与新手引导
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你遇到的痛点或使用场景
+      placeholder: 我在做 xxx 场景时，现在必须...
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的实现方式或效果
+      placeholder: 希望支持...
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 参考案例 / 截图（可选）

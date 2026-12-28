@@ -1,0 +1,536 @@
+/* ── 设置 → 工具仓库：文件夹式树状结构样式（严格跟随全局主题 Token） ── */
+
+.tools-tree-root {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tools-folder-node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tools-folder-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--surface-2);
+  color: var(--text-1);
+  min-width: 0;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.tools-folder-row:hover {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--accent, var(--primary-bg)) 7%, var(--surface-2));
+}
+
+.tools-folder-row.selected {
+  border-color: color-mix(in srgb, var(--accent, var(--primary-bg)) 58%, var(--border));
+  background: color-mix(in srgb, var(--accent, var(--primary-bg)) 12%, var(--surface-1));
+}
+
+.tools-folder-trigger {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.tools-folder-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tools-folder-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tools-folder-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.tools-folder-children {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-left: 12px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+  min-width: 0;
+}
+
+.tools-leaf-row {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-1);
+  cursor: pointer;
+  min-width: 0;
+  font: inherit;
+  transition: background 110ms ease, border-color 110ms ease;
+}
+
+.tools-leaf-row:hover {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+.tools-leaf-row.selected {
+  background: color-mix(in srgb, var(--accent, var(--primary-bg)) 13%, var(--surface-1));
+  border-color: var(--accent, var(--primary-bg));
+}
+
+.tools-leaf-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tools-leaf-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tools-leaf-summary {
+  font-size: 11px;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tools-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ── Resource Tree: Project Dir root badge, Disk Location & External Mounts divider ── */
+.resource-root-section .resource-root-header {
+  align-items: flex-start;
+  padding: 6px 6px 6px 8px;
+}
+
+.resource-root-section .resource-root-toggle {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  padding: 1px 0;
+}
+
+.resource-root-top-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  width: 100%;
+}
+
+.resource-root-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  width: 100%;
+  padding-left: 16px;
+}
+
+.resource-mount-nature-badge {
+  flex: none;
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 0 5px;
+  line-height: 1.5;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.resource-mount-nature-badge.is-workspace {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-border);
+}
+
+.resource-mount-nature-badge.is-external {
+  background: var(--surface-1);
+  color: var(--text-2);
+  border-color: var(--border);
+}
+
+.resource-root-workspace-pill {
+  flex: none;
+  font-size: 9.5px;
+  font-weight: 500;
+  padding: 0 4px;
+  line-height: 1.45;
+  border-radius: 4px;
+  background: var(--surface-1);
+  color: var(--text-3);
+  border: 1px solid var(--border);
+}
+
+.resource-root-location {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resource-mounts-divider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 4px 2px 0;
+  padding: 4px 4px 2px;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-3);
+}
+
+/* ── Sprint v0.7.0 Track E1C: Compact 2-row Resource Explorer Header (~66px) ── */
+.resource-drawer .resource-sources-compact {
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 32px;
+  max-height: 36px;
+  padding: 4px 8px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.resource-sources-left,
+.resource-sources-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.resource-sources-left {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.resource-sources-compact .resource-source-summary {
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resource-drawer .resource-toolbar-compact {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 3px;
+  min-height: 34px;
+  padding: 4px 6px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.resource-search-compact,
+.resource-drawer .resource-toolbar-compact .calcite-search-wrap.resource-search-compact {
+  flex: 1 1 52px;
+  min-width: 52px;
+}
+
+.resource-search-compact .resource-search {
+  width: 100%;
+  height: 25px;
+  font-size: 11px;
+  padding: 0 20px 0 7px;
+  border-radius: 6px;
+}
+
+.resource-icon-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+
+.resource-icon-mini-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+  color: var(--text-1);
+}
+
+.resource-icon-mini-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+
+.resource-compact-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  flex: none;
+  padding: 0 5px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+
+.resource-compact-dropdown-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+
+.resource-compact-dropdown-btn.is-primary {
+  background: var(--surface-1);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.resource-compact-dropdown-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* ── Inline Create-File & Inline Rename Input ── */
+.resource-inline-form {
+  padding: 7px 8px;
+  gap: 5px;
+}
+
+.resource-inline-prefix {
+  font-size: 10px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resource-entry.renaming {
+  background: var(--surface-2);
+}
+
+.resource-rename-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  border: 1px solid var(--accent-border);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: 11.5px;
+  font-family: inherit;
+  outline: none;
+}
+
+.resource-rename-input:focus {
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+/* ── Floating Resource Context Menu (100% Semantic Tokens, Zero Glare) ── */
+.resource-context-menu {
+  position: fixed;
+  z-index: 420;
+  min-width: 196px;
+  max-width: 268px;
+  padding: 4px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  color: var(--text-1);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--text-1) 18%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.resource-context-item {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 11.5px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 90ms ease, color 90ms ease;
+}
+
+.resource-context-item:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.resource-context-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.resource-context-item.danger {
+  color: var(--red);
+}
+
+.resource-context-item.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  color: var(--red);
+}
+
+.resource-context-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  flex: none;
+  color: var(--text-2);
+}
+
+.resource-context-item.danger .resource-context-icon {
+  color: var(--red);
+}
+
+.resource-context-sep {
+  height: 1px;
+  margin: 3px 6px;
+  background: var(--border);
+}
+
+/* ── Wave 3 Track W3-B (v0.9.1): Resource Explorer Light/Dark Contrast & Hover Polish ── */
+.resource-drawer .resource-sources-compact {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+.resource-root-section .resource-root-header {
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+  background: var(--surface-1);
+  transition: background 130ms ease, border-color 130ms ease, box-shadow 130ms ease;
+}
+.resource-root-section .resource-root-header:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--text-1) 7%, transparent);
+}
+[data-color-scheme="dark"] .resource-root-section .resource-root-header:hover {
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--surface-0) 52%, transparent);
+}
+.resource-entry {
+  border-radius: 6px;
+  transition: background 110ms ease, color 110ms ease, box-shadow 110ms ease;
+}
+.resource-entry:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.resource-entry.active,
+.resource-entry.is-selected {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  box-shadow: inset 2px 0 0 var(--accent-solid);
+}
+.resource-icon-mini-btn:focus-visible,
+.resource-compact-dropdown-btn:focus-visible,
+.resource-context-item:focus-visible,
+.resource-entry:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: -2px;
+}
+.resource-mount-nature-badge.is-external {
+  background: var(--surface-2);
+  color: var(--text-2);
+  border-color: var(--border-strong);
+}
+[data-color-scheme="dark"] .resource-context-menu {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--surface-0) 76%, transparent);
+}
+.resource-context-item:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .resource-root-section .resource-root-header,
+  .resource-entry,
+  .resource-icon-mini-btn,
+  .resource-compact-dropdown-btn,
+  .resource-context-item {
+    transition: none !important;
+  }
+}

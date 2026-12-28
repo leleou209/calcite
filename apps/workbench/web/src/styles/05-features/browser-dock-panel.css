@@ -1,0 +1,1305 @@
+/* Wave B (UX-4) · Co-located BrowserDock styles (split from browser-and-env.css) */
+/* Row 1: Compact Multi-Tab Strip */
+.browser-dock-tabbar {
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px 0;
+  background: color-mix(in srgb, var(--surface-2) 78%, var(--surface-1));
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+.browser-dock-tabs-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.browser-dock-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+.browser-dock-tab {
+  position: relative;
+  flex: 0 1 190px;
+  min-width: 92px;
+  max-width: 210px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 7px 0 9px;
+  border-radius: 8px 8px 0 0;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+.browser-dock-tab:hover {
+  background: color-mix(in srgb, var(--surface-1) 58%, transparent);
+  color: var(--text-1);
+}
+.browser-dock-tab.is-active {
+  background: var(--surface-1);
+  border-color: var(--border);
+  color: var(--text-1);
+  font-weight: 600;
+}
+.browser-dock-tab.is-ai-busy {
+  border-color: color-mix(in srgb, #D97706 48%, var(--border));
+  background: color-mix(in srgb, #F59E0B 12%, var(--surface-1));
+}
+.browser-dock-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-3);
+  flex: none;
+}
+.browser-dock-tab.is-active .browser-dock-tab-icon {
+  color: var(--theme-accent, #2563EB);
+}
+.browser-dock-tab.is-ai-busy .browser-dock-tab-icon {
+  color: #D97706;
+}
+.browser-dock-tab-icon.is-spinning svg {
+  animation: browserTabSpin 1s linear infinite;
+}
+@keyframes browserTabSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.browser-dock-tab-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.browser-dock-tab-close {
+  width: 17px;
+  height: 17px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-3);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  opacity: 0.45;
+  transition: opacity .12s ease, background .12s ease, color .12s ease;
+}
+.browser-dock-tab:hover .browser-dock-tab-close,
+.browser-dock-tab.is-active .browser-dock-tab-close {
+  opacity: 0.9;
+}
+.browser-dock-tab-close:hover {
+  opacity: 1;
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.browser-dock-newtab-btn {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 3px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  transition: background .12s ease, color .12s ease;
+}
+.browser-dock-newtab-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.browser-dock-tabbar-right {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 3px;
+}
+
+.browser-dock-agent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 210px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #D97706 52%, var(--border));
+  background: color-mix(in srgb, #F59E0B 14%, var(--surface-1));
+  color: #92400E;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.browser-dock-agent-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #F59E0B;
+  box-shadow: 0 0 0 2px color-mix(in srgb, #F59E0B 28%, transparent);
+  animation: browserPulse 1.2s ease-in-out infinite;
+  flex: none;
+}
+.browser-dock-agent-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Row 2: Unified Nav + Omnibox + Compact Actions */
+.browser-dock-toolbar {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-1);
+  z-index: 12;
+}
+.browser-dock-nav-group,
+.browser-dock-util-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.browser-dock-icon-btn {
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1;
+  flex: none;
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+.browser-dock-icon-btn:hover:not(:disabled),
+.browser-dock-icon-btn.is-active {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.browser-dock-icon-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+.browser-dock-icon-btn.close:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+
+.browser-dock-action-btn {
+  height: 27px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background .12s ease, border-color .12s ease;
+}
+.browser-dock-action-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+.browser-dock-action-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.browser-dock-action-btn.primary-soft {
+  border-color: color-mix(in srgb, var(--theme-accent, #2563EB) 38%, var(--border));
+  background: color-mix(in srgb, var(--theme-accent, #2563EB) 10%, var(--surface-1));
+  color: var(--text-1);
+}
+.browser-dock-action-btn.primary-soft:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--theme-accent, #2563EB) 18%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--theme-accent, #2563EB) 62%, var(--border));
+}
+
+/* Omnibox */
+.browser-dock-omnibox {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  transition: border-color .14s ease, background .14s ease, box-shadow .14s ease;
+}
+.browser-dock-omnibox.is-focused {
+  border-color: var(--theme-accent, #2563EB);
+  background: var(--surface-1);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-accent, #2563EB) 16%, transparent);
+}
+.browser-dock-engine-chip {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 0;
+  background: color-mix(in srgb, var(--surface-1) 75%, transparent);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  flex: none;
+  transition: background .12s ease, color .12s ease;
+}
+.browser-dock-engine-chip:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.browser-dock-engine-chip.is-incognito {
+  background: color-mix(in srgb, #6366F1 16%, var(--surface-1));
+  color: #4F46E5;
+}
+.browser-dock-engine-label {
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.browser-dock-url-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-family: var(--mono);
+  font-size: 12px;
+  outline: none;
+}
+.browser-dock-url-input::placeholder {
+  font-family: var(--sans, inherit);
+  color: var(--text-3);
+}
+.browser-dock-star-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  transition: background .12s ease, color .12s ease;
+}
+.browser-dock-star-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.browser-dock-star-btn.is-bookmarked {
+  color: #D97706;
+}
+.browser-dock-star-btn.is-bookmarked svg path {
+  fill: currentColor;
+}
+
+/* Omnibox Suggestions Dropdown */
+.browser-dock-suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  padding: 5px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--text-1) 14%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 40;
+  max-height: 320px;
+  overflow-y: auto;
+}
+.browser-dock-suggestion-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.browser-dock-suggestion-row:hover,
+.browser-dock-suggestion-row.is-selected {
+  background: color-mix(in srgb, var(--theme-accent, #2563EB) 11%, var(--surface-2));
+}
+.browser-dock-suggestion-icon {
+  color: var(--text-3);
+  display: inline-flex;
+  flex: none;
+}
+.browser-dock-suggestion-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.browser-dock-suggestion-sub {
+  flex: 0 1 160px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--text-3);
+  text-align: right;
+}
+
+/* Popovers (Engine / Bookmarks / History / Bookmark Edit) */
+.browser-dock-popover {
+  position: absolute;
+  top: calc(100% + 5px);
+  width: 248px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--text-1) 15%, transparent);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 45;
+}
+.browser-dock-popover.is-left {
+  left: 10px;
+}
+.browser-dock-popover.is-right {
+  right: 10px;
+}
+.browser-dock-popover.is-wide {
+  width: min(360px, calc(100% - 20px));
+}
+.browser-dock-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px 7px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.browser-dock-popover-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-3);
+}
+.browser-dock-popover-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 12px;
+  outline: none;
+}
+.browser-dock-popover-list {
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.browser-dock-popover-list.is-scroll {
+  max-height: 320px;
+  overflow-y: auto;
+}
+.browser-dock-popover-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.browser-dock-popover-item:hover {
+  background: var(--surface-hover);
+}
+.browser-dock-popover-item.is-active {
+  background: color-mix(in srgb, var(--theme-accent, #2563EB) 12%, var(--surface-1));
+  color: var(--theme-accent, #2563EB);
+  font-weight: 600;
+}
+.browser-dock-popover-foot {
+  padding: 7px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 10.5px;
+  color: var(--text-3);
+  line-height: 1.4;
+}
+.browser-dock-popover-empty {
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.browser-dock-popover-entry {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px;
+  border-radius: 7px;
+}
+.browser-dock-popover-entry:hover {
+  background: var(--surface-hover);
+}
+.browser-dock-popover-entry-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+}
+.browser-dock-popover-entry-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.browser-dock-popover-entry-text strong {
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.browser-dock-popover-entry-text span {
+  font-size: 10.5px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.browser-dock-popover-entry-ops {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.72;
+}
+.browser-dock-popover-entry:hover .browser-dock-popover-entry-ops {
+  opacity: 1;
+}
+.browser-dock-bm-edit {
+  width: 268px;
+  padding-bottom: 10px;
+  gap: 8px;
+}
+.browser-dock-bm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 11px;
+  font-size: 11px;
+  color: var(--text-2);
+}
+.browser-dock-bm-field input {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 12px;
+  outline: none;
+}
+.browser-dock-bm-field input:focus {
+  border-color: var(--theme-accent, #2563EB);
+  background: var(--surface-1);
+}
+.browser-dock-bm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 2px 11px 0;
+}
+
+/* Optional Slim Bookmarks Bar */
+.browser-dock-bmbar {
+  flex: none;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-2) 45%, var(--surface-1));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.browser-dock-bmbar::-webkit-scrollbar {
+  display: none;
+}
+.browser-dock-bmbar-item {
+  height: 21px;
+  max-width: 150px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px 0 4px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  flex: none;
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease;
+}
+.browser-dock-bmbar-item:hover,
+.browser-dock-bmbar-item.is-current {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.browser-dock-bmbar-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--theme-accent, #2563EB) 16%, var(--surface-2));
+  color: var(--theme-accent, #2563EB);
+  font-size: 9.5px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.browser-dock-bmbar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browser-dock-progress {
+  position: relative;
+  flex: none;
+  height: 2px;
+  width: 100%;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--theme-accent, #2563EB) 16%, transparent);
+}
+.browser-dock-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 34%;
+  background: var(--theme-accent, #2563EB);
+  animation: browserIndeterminate 1.15s ease-in-out infinite;
+}
+
+.browser-dock-load-error {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: color-mix(in srgb, var(--danger, var(--red, #DC2626)) 12%, var(--surface-2));
+  border-bottom: 1px solid color-mix(in srgb, var(--danger, var(--red, #DC2626)) 42%, var(--border));
+  color: var(--text-1);
+  font-size: 11.5px;
+}
+.browser-dock-load-error-text {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.browser-dock-load-error-text span {
+  font-size: 10px;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.browser-dock-load-error-ops {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.browser-dock-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-0);
+  overflow: hidden;
+}
+
+.browser-dock-webview {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: flex;
+  background: var(--surface-1);
+}
+.browser-dock-webview.is-hidden {
+  display: none;
+}
+
+.browser-dock-disabled {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-2);
+}
+.browser-dock-disabled-card {
+  display: grid;
+  gap: 10px;
+  max-width: 340px;
+  justify-items: center;
+}
+.browser-dock-disabled-card strong {
+  color: var(--text-1);
+  font-size: 14px;
+}
+.browser-dock-disabled-card span {
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* Built-in New Tab Page (Start Page) */
+.browser-ntp {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 36px 24px 40px;
+  background: var(--surface-0);
+  color: var(--text-1);
+  z-index: 3;
+}
+.browser-ntp.is-compact {
+  padding: 18px 14px 28px;
+}
+.browser-ntp-inner {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.browser-ntp.is-compact .browser-ntp-inner {
+  gap: 18px;
+}
+.browser-ntp-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+}
+.browser-ntp-search {
+  width: 100%;
+  max-width: 600px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--text-1) 6%, transparent);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.browser-ntp-search:focus-within {
+  border-color: var(--theme-accent, #2563EB);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-accent, #2563EB) 15%, transparent);
+}
+.browser-ntp-search-icon {
+  color: var(--text-3);
+  display: inline-flex;
+  flex: none;
+}
+.browser-ntp-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 13.5px;
+  outline: none;
+}
+.browser-ntp-search-input::placeholder {
+  color: var(--text-3);
+}
+.browser-ntp-search-go {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--theme-accent, #2563EB);
+  color: var(--primary-fg);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+}
+.browser-ntp-engine-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.browser-ntp-engine-pill {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease, color .12s ease;
+}
+.browser-ntp-engine-pill:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.browser-ntp-engine-pill.is-active {
+  border-color: color-mix(in srgb, var(--theme-accent, #2563EB) 52%, var(--border));
+  background: color-mix(in srgb, var(--theme-accent, #2563EB) 12%, var(--surface-1));
+  color: var(--theme-accent, #2563EB);
+}
+.browser-ntp-engine-pill.is-ghost {
+  border-style: dashed;
+  background: transparent;
+}
+
+.browser-ntp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.browser-ntp-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.browser-ntp-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.browser-ntp-count {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-3);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.browser-ntp-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.browser-ntp-link-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+
+.browser-ntp-add-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+}
+.browser-ntp-add-input {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 12px;
+  outline: none;
+  flex: 1 1 120px;
+  min-width: 0;
+}
+.browser-ntp-add-input.is-url {
+  flex: 2 1 200px;
+  font-family: var(--mono);
+}
+.browser-ntp-add-input.is-folder {
+  flex: 0 1 92px;
+}
+.browser-ntp-add-input:focus {
+  border-color: var(--theme-accent, #2563EB);
+  background: var(--surface-1);
+}
+
+.browser-ntp-bookmark-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+.browser-ntp.is-compact .browser-ntp-bookmark-grid {
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+}
+.browser-ntp-bookmark-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  overflow: hidden;
+  transition: border-color .12s ease, background .12s ease;
+}
+.browser-ntp-bookmark-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+.browser-ntp-bookmark-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+}
+.browser-ntp-site-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--theme-accent, #2563EB) 14%, var(--surface-2));
+  color: var(--theme-accent, #2563EB);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.browser-ntp-site-badge.is-sm {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 10.5px;
+}
+.browser-ntp-bookmark-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.browser-ntp-bookmark-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.browser-ntp-bookmark-host {
+  font-size: 10.5px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.browser-ntp-card-actions {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+  opacity: 0;
+  transition: opacity .12s ease;
+}
+.browser-ntp-bookmark-card:hover .browser-ntp-card-actions {
+  opacity: 1;
+}
+.browser-ntp-mini-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+.browser-ntp-mini-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.browser-ntp-mini-btn.is-active {
+  color: var(--theme-accent, #2563EB);
+}
+.browser-ntp-mini-btn.danger:hover {
+  color: var(--danger, var(--red, #DC2626));
+}
+
+.browser-ntp-history-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  overflow: hidden;
+}
+.browser-ntp-history-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+.browser-ntp-history-row:last-child {
+  border-bottom: 0;
+}
+.browser-ntp-history-row:hover {
+  background: var(--surface-hover);
+}
+.browser-ntp-history-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+}
+.browser-ntp-history-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-3);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.browser-ntp-history-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.browser-ntp-history-host {
+  flex: 0 1 150px;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
+.browser-ntp-history-time {
+  flex: none;
+  font-size: 10.5px;
+  color: var(--text-3);
+  min-width: 54px;
+  text-align: right;
+}
+.browser-ntp-row-actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0.45;
+  transition: opacity .12s ease;
+}
+.browser-ntp-history-row:hover .browser-ntp-row-actions {
+  opacity: 1;
+}
+.browser-ntp-empty {
+  padding: 18px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background: color-mix(in srgb, var(--surface-1) 60%, transparent);
+  color: var(--text-3);
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Web Preview Fallback */
+.browser-dock-fallback {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface-0);
+  color: var(--text-1);
+}
+.browser-dock-fallback-head {
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.browser-dock-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.browser-dock-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.browser-dock-status-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-3);
+}
+.browser-dock-status-pill.attached {
+  border-color: color-mix(in srgb, #10B981 42%, var(--border));
+  background: color-mix(in srgb, #10B981 12%, var(--surface-1));
+  color: #065F46;
+}
+.browser-dock-status-pill.attached i {
+  background: #10B981;
+}
+.browser-dock-fallback-url {
+  font-size: 11px;
+  color: var(--text-2);
+  word-break: break-all;
+}
+.browser-dock-fallback-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.browser-dock-fallback-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.browser-dock-shot-wrap {
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  overflow: hidden;
+}
+.browser-dock-shot-img {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  background: var(--surface-2);
+}
+.browser-dock-preview-card {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.browser-dock-preview-head {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-2) 60%, var(--surface-1));
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.browser-dock-preview-title {
+  font-size: 12.5px;
+  color: var(--text-1);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.browser-dock-preview-meta {
+  font-size: 10.5px;
+  color: var(--text-3);
+  white-space: nowrap;
+  flex: none;
+}
+.browser-dock-preview-body {
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--text-1);
+  overflow-x: auto;
+}
+.browser-dock-empty-hint {
+  padding: 20px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  background: color-mix(in srgb, var(--surface-1) 65%, transparent);
+  color: var(--text-2);
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.55;
+}
+
+[data-color-scheme="dark"] .browser-dock {
+  background: var(--drawer-bg, var(--surface-1));
+  border-left-color: var(--border);
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.36);
+}
+[data-color-scheme="dark"] .browser-dock.is-inline {
+  box-shadow: none;
+}
+[data-color-scheme="dark"] .browser-dock-agent-pill.busy {
+  border-color: color-mix(in srgb, #FBBF24 55%, var(--border));
+  background: color-mix(in srgb, #F59E0B 20%, var(--surface-1));
+  color: #FDE68A;
+}
+[data-color-scheme="dark"] .browser-dock-status-pill.attached {
+  border-color: color-mix(in srgb, #34D399 45%, var(--border));
+  background: color-mix(in srgb, #10B981 18%, var(--surface-1));
+  color: #6EE7B7;
+}
+[data-color-scheme="dark"] .browser-dock-engine-chip.is-incognito {
+  color: #A5B4FC;
+}
+[data-ui-style="glass"] .browser-dock {
+  background: color-mix(in srgb, var(--surface-1) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.22);
+  -webkit-backdrop-filter: blur(14px) saturate(1.22);
+}
+[data-color-scheme="dark"][data-ui-style="glass"] .browser-dock {
+  background: color-mix(in srgb, var(--surface-1) 76%, transparent);
+}
+[data-ui-style="sharp"] .browser-dock-icon-btn,
+[data-ui-style="sharp"] .browser-dock-action-btn,
+[data-ui-style="sharp"] .browser-dock-omnibox,
+[data-ui-style="sharp"] .browser-dock-popover,
+[data-ui-style="sharp"] .browser-dock-suggestions,
+[data-ui-style="sharp"] .browser-ntp-search,
+[data-ui-style="sharp"] .browser-ntp-bookmark-card,
+[data-ui-style="sharp"] .browser-ntp-history-list,
+[data-ui-style="sharp"] .browser-dock-fallback-head,
+[data-ui-style="sharp"] .browser-dock-preview-card {
+  border-radius: 4px;
+}
+
+

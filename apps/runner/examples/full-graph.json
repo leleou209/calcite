@@ -1,0 +1,64 @@
+{
+  "id": "full-graph",
+  "name": "全图：7 种节点 + Barrier + 可选输入 + 回流",
+  "version": "1",
+  "maxLoopCount": 3,
+  "nodes": {
+    "source": {
+      "id": "source",
+      "kind": "white",
+      "persona": "你是输入源。",
+      "white": {
+        "active": true,
+        "defaultContent": "任务：用 Python 写一个脚本 outputs/script.py，读取同目录 data.csv（若不存在则生成示例），输出行数、列名与各数值列的均值。"
+      }
+    },
+    "planner": {
+      "id": "planner",
+      "kind": "planner",
+      "persona": "你是规划器。把目标拆成 3-5 个可执行子任务，必须调用 submit_plan 工具提交清单。只输出清单。",
+      "tools": ["read", "submit_plan"]
+    },
+    "reader": {
+      "id": "reader",
+      "kind": "reader",
+      "persona": "你是检索员。只读查看工作目录（read/grep/find/ls），报告与任务相关的现状（是否存在 data.csv 等）。不要写文件。",
+      "tools": ["read", "grep", "find", "ls"]
+    },
+    "engineer": {
+      "id": "engineer",
+      "kind": "engineer",
+      "persona": "你是工程师。按规划与素材实现：用 write 工具把脚本写到 outputs/script.py，需要时用 bash 运行验证。只输出正文说明。",
+      "tools": ["read", "write", "bash", "env_status", "todo_read", "todo_update"]
+    },
+    "inspector": {
+      "id": "inspector",
+      "kind": "inspector",
+      "persona": "你是验收员。用 read 工具检查 outputs/script.py 是否存在且包含读取 CSV 与计算均值的关键逻辑，必须调用 inspector_verdict 工具判定，并用中文说明理由。",
+      "tools": ["read", "inspector_verdict"]
+    },
+    "agent": {
+      "id": "agent",
+      "kind": "agent",
+      "persona": "你是通用代理。整理已验收通过的产出，输出一份简短交付说明（Markdown，含文件路径与用法）。",
+      "tools": ["read"]
+    },
+    "sink": {
+      "id": "sink",
+      "kind": "black",
+      "persona": "你是输出节点。",
+      "black": { "outputPath": "outputs/result.md" }
+    }
+  },
+  "edges": {
+    "e1": { "id": "e1", "from": "source", "to": "planner", "required": true },
+    "e2": { "id": "e2", "from": "planner", "to": "reader", "required": true },
+    "e3": { "id": "e3", "from": "reader", "to": "engineer", "required": true },
+    "e4": { "id": "e4", "from": "planner", "to": "engineer", "required": false },
+    "e5": { "id": "e5", "from": "engineer", "to": "inspector", "required": true },
+    "e6": { "id": "e6", "from": "source", "to": "inspector", "required": false },
+    "e7": { "id": "e7", "from": "inspector", "to": "engineer", "required": true, "annotation": "reject" },
+    "e8": { "id": "e8", "from": "inspector", "to": "agent", "required": true },
+    "e9": { "id": "e9", "from": "agent", "to": "sink", "required": true }
+  }
+}

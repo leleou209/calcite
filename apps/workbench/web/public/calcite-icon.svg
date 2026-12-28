@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Calcite">
+  <style>
+    :root {
+      --tile-1: #1F2026;
+      --tile-2: #121318;
+      --rim: #E7C773;
+      --stop-1: #FFF8E3;
+      --stop-2: #F0CF7F;
+      --stop-3: #A67B2A;
+      --core-1: #3E3119;
+      --core-2: #14110C;
+      --ridge: #FFF7DF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --tile-1: #242A3A;
+        --tile-2: #0F1422;
+        --rim: #F6DC93;
+        --stop-1: #FFFFFF;
+        --stop-2: #F4D88F;
+        --stop-3: #7EA5DF;
+        --core-1: #233049;
+        --core-2: #0E1525;
+        --ridge: #F7FAFF;
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="cTile" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--tile-1)" />
+      <stop offset="100%" stop-color="var(--tile-2)" />
+    </linearGradient>
+    <linearGradient id="cRim" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--rim)" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="var(--stop-3)" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="var(--rim)" stop-opacity="0.88" />
+    </linearGradient>
+    <linearGradient id="cApex" x1="16" y1="10" x2="46" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--stop-1)" />
+      <stop offset="100%" stop-color="var(--stop-2)" />
+    </linearGradient>
+    <linearGradient id="cBody" x1="18" y1="12" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--stop-1)" stop-opacity="0.92" />
+      <stop offset="52%" stop-color="var(--stop-2)" />
+      <stop offset="100%" stop-color="var(--stop-3)" />
+    </linearGradient>
+    <linearGradient id="cMid" x1="20" y1="22" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--stop-2)" />
+      <stop offset="100%" stop-color="var(--stop-3)" />
+    </linearGradient>
+    <linearGradient id="cCore" x1="24" y1="18" x2="40" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--core-1)" />
+      <stop offset="100%" stop-color="var(--core-2)" />
+    </linearGradient>
+    <linearGradient id="cRidge" x1="16" y1="8" x2="48" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="var(--ridge)" stop-opacity="0.96" />
+      <stop offset="52%" stop-color="var(--stop-2)" stop-opacity="0.68" />
+      <stop offset="100%" stop-color="var(--ridge)" stop-opacity="0.88" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#cTile)" stroke="url(#cRim)" stroke-width="1.5" />
+  <rect x="4.5" y="4.5" width="55" height="55" rx="12.5" fill="none" stroke="var(--ridge)" stroke-opacity="0.14" stroke-width="0.85" />
+  <path d="M32 8 L17 22 L24 27 L34 17 Z" fill="url(#cApex)" />
+  <path d="M32 8 L49 24 L42 29 L34 17 Z" fill="url(#cBody)" fill-opacity="0.88" />
+  <path d="M17 22 L15 40 L23 36 L24 27 Z" fill="url(#cBody)" fill-opacity="0.78" />
+  <path d="M49 24 L47 42 L39 38 L42 29 Z" fill="url(#cMid)" />
+  <path d="M15 40 L32 56 L30 46 L23 36 Z" fill="url(#cMid)" fill-opacity="0.85" />
+  <path d="M47 42 L32 56 L30 46 L39 38 Z" fill="url(#cApex)" fill-opacity="0.76" />
+  <path d="M34 17 L42 29 L39 38 L30 46 L23 36 L24 27 Z" fill="url(#cCore)" />
+  <path d="M34 17 L39 38 L30 46 L24 27 Z" fill="url(#cBody)" fill-opacity="0.2" />
+  <path d="M32 8 L17 22 L15 40 L32 56 L47 42 L49 24 Z" fill="none" stroke="url(#cRidge)" stroke-width="1.15" stroke-linejoin="round" />
+  <path d="M32 8 L34 17 M34 17 L24 27 L23 36 L30 46 L32 56 M34 17 L42 29 L39 38 L30 46 M17 22 L24 27 M49 24 L42 29 M15 40 L23 36 M47 42 L39 38" fill="none" stroke="var(--ridge)" stroke-opacity="0.82" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M32 8 L34 17 L24 27" fill="none" stroke="var(--ridge)" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

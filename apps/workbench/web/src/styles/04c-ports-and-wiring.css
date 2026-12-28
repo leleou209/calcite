@@ -1,0 +1,350 @@
+/* ── 5. 画布引擎（@xyflow/react + 样板 A 富节点卡） ── */
+.flow-canvas, .canvas-viewport { background-color: var(--calcite-canvas-bg, var(--canvas-bg)); }
+.react-flow { background: var(--calcite-canvas-bg, var(--canvas-bg)); }
+.react-flow__background { background: var(--calcite-canvas-bg, var(--canvas-bg)); }
+.react-flow__minimap {
+  border-radius: 12px;
+  border: 1px solid var(--float-border);
+  background: var(--float-bg) !important;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,.10);
+}
+.react-flow__controls {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--float-border);
+  box-shadow: 0 6px 20px rgba(0,0,0,.10);
+}
+.react-flow__controls-button { background: var(--surface-1); border-bottom-color: var(--border); color: var(--text-2); }
+.react-flow__controls-button:hover { background: var(--surface-hover); }
+.react-flow__edge-path { stroke: var(--edge-default); stroke-width: 2; }
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--accent-solid);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent-solid) 55%, transparent));
+}
+.react-flow__handle {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--node-bg);
+  border: 2.5px solid var(--handle-color);
+}
+/* Flush port centering: handleOffsetStyle anchors -6px on 13px handles, so neutralize @xyflow's extra ±50% outward shift */
+.calcite-port-handle.react-flow__handle-left,
+.calcite-port-handle.react-flow__handle-right {
+  transform: translate(0, -50%);
+}
+.calcite-port-handle.react-flow__handle-top,
+.calcite-port-handle.react-flow__handle-bottom {
+  transform: translate(-50%, 0);
+}
+.react-flow__handle:hover { background: var(--accent-solid); border-color: var(--accent-solid); }
+.react-flow__attribution { display: none; }
+
+/* Dify 富节点卡（C2 复用；零 clip-path / 14px 圆角 / 真 DOM 变高） */
+.wf-node, .surface-card {
+  position: relative;
+  width: 268px;
+  border-radius: 14px;
+  background: var(--node-bg);
+  border: 1.5px solid var(--node-border);
+  box-shadow: var(--node-shadow);
+  color: var(--node-text-1);
+  transition: box-shadow .16s, border-color .16s, transform .12s;
+  cursor: pointer;
+}
+.wf-node:hover { border-color: var(--node-border-hover); box-shadow: var(--node-shadow-hover); }
+.wf-node.selected {
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 3px var(--accent-glow), var(--node-shadow-hover);
+}
+.node-head { display: flex; align-items: center; gap: 10px; padding: 11px 12px 9px; }
+.node-title {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--node-text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.node-body { padding: 0 12px 11px; display: flex; flex-direction: column; gap: 7px; }
+.n-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--node-chip-bg);
+  color: var(--node-text-2);
+  border: 1px solid var(--node-chip-border);
+}
+.n-chip.md { color: var(--accent-ink); border-color: var(--accent-border); background: var(--accent-soft); }
+.ns-running { background: var(--accent-solid); color: var(--accent-on-solid); }
+
+/* 画布底部/左上浮动控制坞与 HITL 卡 */
+.canvas-dock, .minimap, .floating-chip, .canvas-banner {
+  background: var(--float-bg);
+  border: 1px solid var(--float-border);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.10);
+  color: var(--float-fg);
+}
+.canvas-dock { display: flex; align-items: center; gap: 4px; padding: 5px; }
+/* C2 就地浮卡：ReactFlow Panel 内百分比宽度会收缩成窄条，统一按视口兜底 */
+.hitl-overlay-card {
+  width: min(480px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 150px);
+  overflow: auto !important;
+}
+
+/* ── 6. 暖纸覆盖旧画布 / 聚焦工作室 / 实时流 / 时间轴 ── */
+.canvas { background: transparent; }
+.node-card { color: var(--node-text-1); }
+.node-uid { color: var(--text-3); font-size: 11px; }
+.port { fill: var(--node-bg); stroke: var(--handle-color); }
+.port.input { fill: var(--node-bg); }
+.edge-label { fill: var(--text-3); font-size: 11px; }
+.palette, .inspector {
+  background: var(--surface-1);
+  color: var(--text-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(23,23,26,.10);
+  clip-path: none;
+}
+.provider-head:hover { background: var(--surface-2); }
+.quickbar { background: var(--surface-1); border: 1px solid var(--border); border-radius: 9px; box-shadow: 0 6px 18px rgba(0,0,0,.10); }
+.quickbar button { color: var(--text-2); }
+.quickbar button:hover { background: var(--accent-solid); color: var(--accent-on-solid); }
+.canvas-hud { background: var(--float-bg); color: var(--text-1); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.run-tag { background: var(--surface-2); color: var(--text-2); }
+.run-tag.run { background: var(--accent-solid); color: var(--accent-on-solid); }
+.scrubber-bar {
+  background: color-mix(in srgb, var(--surface-1) 96%, transparent);
+  color: var(--text-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(23,23,26,.12);
+  clip-path: none;
+}
+.scrubber-controls button { border-color: var(--border); color: var(--text-2); }
+.scrubber-live-btn { border-color: var(--accent-border); color: var(--accent-ink); }
+.eff-capsule {
+  background: var(--float-bg);
+  color: var(--text-1);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.eff-capsule b { color: var(--accent-ink); }
+.eff-capsule-k { color: var(--text-3); }
+.eff-capsule-sep { background: var(--border); }
+
+/* 聚焦工作室：暖纸三层统一，不再深蓝套米纸套黑终端 */
+.focus-studio {
+  background: var(--calcite-canvas-bg, var(--canvas-bg));
+  color: var(--text-1);
+}
+.focus-topbar {
+  background: var(--topbar-bg);
+  color: var(--text-1);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(23,23,26,.06);
+}
+.focus-title .mono { color: var(--text-3); font-size: 11px; }
+.focus-nav .btn { background: var(--surface-1); border-color: var(--border); color: var(--text-2); }
+.focus-nav .btn:hover { border-color: var(--accent-solid); color: var(--text-1); }
+.focus-topbar > .btn.primary { background: var(--primary-bg); border-color: var(--primary-bg); color: var(--primary-fg); }
+.focus-topbar > .btn.ghost { color: var(--text-2); }
+.focus-close { border-color: var(--border); background: var(--surface-1); color: var(--text-2); }
+.focus-col { background: var(--surface-1); color: var(--text-1); clip-path: none; border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 26px rgba(23,23,26,.08); }
+.focus-col-head { background: var(--surface-2); border-bottom-color: var(--border); }
+.focus-col-body h4 { color: var(--text-3); font-size: 11px; }
+.focus-input-edge, .focus-port-list li, .focus-board-slice, .focus-diff-file { background: var(--surface-1); border-color: var(--border); }
+.focus-diff-patch, .round-diff-pre { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+.focus-diff-patch .add, .round-diff-line.add { color: var(--green); }
+.focus-diff-patch .del, .round-diff-line.del { color: var(--red); }
+.focus-diff-patch .ctx, .round-diff-line.same { color: var(--text-2); }
+.focus-dirty-guard { background: var(--surface-1); color: var(--text-1); border: 1px solid var(--border-strong); border-left: 3px solid var(--accent-solid); box-shadow: 0 14px 36px rgba(23,23,26,.16); }
+.focus-dirty-guard b { color: var(--accent-ink); }
+.focus-dirty-guard .btn.ghost { color: var(--text-2); border-color: var(--border); }
+.focus-mobile-tabs { background: var(--topbar-bg); border-bottom-color: var(--border); }
+.focus-mobile-tabs button { border-color: var(--border); color: var(--text-2); }
+.focus-mobile-tabs button.on { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--accent-on-solid); }
+
+/* 实时流：白底黑字，Markdown 正文可读 */
+.stream-head {
+  background: var(--surface-2);
+  color: var(--text-1);
+  border-left: 3px solid var(--border-strong);
+  border-radius: 8px;
+}
+.stream-head:has(.stream-pulse.on) { border-left-color: var(--accent-solid); }
+.stream-state, .stream-metrics { color: var(--text-3); font-size: 11px; }
+.stream-metrics .live { color: var(--accent-ink); }
+.stream-text-wrap { border: 1px solid var(--border); border-radius: 10px; background: var(--surface-1); }
+.stream-text-toolbar { background: var(--surface-2); border-bottom-color: var(--border); }
+.stream-text-toolbar .eyebrow { color: var(--text-3); font-size: 11px; }
+.stream-text { color: var(--text-1); background: var(--surface-1); font-size: 12.5px; }
+.stream-follow-toggle { border-color: var(--border); color: var(--text-2); }
+.stream-follow-toggle.on { border-color: var(--accent-solid); color: var(--accent-ink); background: var(--accent-soft); }
+.stream-thinking { border-color: var(--border); background: var(--surface-2); border-radius: 8px; }
+.stream-thinking summary { font-size: 11px; }
+.stream-thinking pre { color: var(--text-2); font-size: 12px; }
+.stream-tool-card { border-color: var(--border); border-left-color: var(--border-strong); background: var(--surface-1); border-radius: 8px; }
+.stream-tool-card.running { background: color-mix(in srgb, var(--yellow) 13%, var(--surface-1)); border-left-color: var(--accent-solid); }
+.stream-tool-card.finished { border-left-color: var(--green); }
+.stream-tool-card.error { background: color-mix(in srgb, var(--red) 12%, var(--surface-1)); border-left-color: var(--red); }
+.tool-detail pre { background: var(--surface-2); border-color: var(--border); color: var(--text-2); font-size: 12px; }
+
+/* 效率瀑布 / 面板：暖纸白卡 */
+.eff-kpi, .model-config-callout, .modal, .empty-card, .paper-panel,
+.graph-card, .prefab-card, .artifact-card, .eff-expand-card {
+  background: var(--surface-1);
+  border-color: var(--border);
+  border-radius: 12px;
+  clip-path: none;
+  box-shadow: 0 8px 24px rgba(23,23,26,.06);
+}
+.eff-track { background: var(--surface-2); border-color: var(--border); }
+.eff-bar.done { background: #10B981; }
+.eff-bar.cached { background: #3B82F6; }
+.eff-bar.failed, .eff-bar.rejected { background: #EF4444; }
+.eff-bar.skipped { background: #A8A090; }
+.eff-expand-overlay, .modal-layer { background: rgba(23,23,26,.36); backdrop-filter: none; }
+.modal-head, .modal-foot { border-color: var(--border); }
+.diff-block pre, .slot-block pre, .focus-slot-detail pre { background: var(--surface-2); color: var(--text-2); }
+.toast {
+  top: auto;
+  bottom: 42px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  transform: none;
+  pointer-events: none;
+  width: fit-content;
+  max-width: min(460px, calc(100vw - 24px));
+  background: var(--primary-bg);
+  color: var(--primary-fg);
+  border-radius: 10px;
+  clip-path: none;
+  box-shadow: 0 10px 28px rgba(23, 23, 26, 0.22);
+}
+.inline-gate { background: color-mix(in srgb, var(--yellow) 13%, var(--surface-1)); }
+.table, .data-table { background: var(--surface-1); }
+.data-table th { color: var(--text-3); font-size: 11px; }
+.data-table td { font-size: 12.5px; border-bottom-color: var(--border); }
+.provider-card { clip-path: none; }
+
+/* ── 7. 预制件拖拽三态预览（画布外缩略胶囊 → 画布内虚化 1:1 预览 → 放手解除虚化落位） ── */
+.calcite-prefab-drag-thumb {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 220px;
+  padding: 5px 11px 5px 6px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-1) 92%, var(--drag-accent, var(--accent-solid)) 8%);
+  border: 1.5px solid color-mix(in srgb, var(--drag-accent, var(--accent-solid)) 58%, var(--border-strong));
+  color: var(--text-1);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--text-1) 18%, transparent), 0 0 0 2px color-mix(in srgb, var(--drag-accent, var(--accent-solid)) 16%, transparent);
+  backdrop-filter: blur(8px);
+  will-change: transform;
+}
+[data-color-scheme="dark"] .calcite-prefab-drag-thumb {
+  background: color-mix(in srgb, var(--surface-2) 90%, var(--drag-accent, var(--accent-solid)) 10%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), 0 0 0 1.5px color-mix(in srgb, var(--drag-accent, var(--accent-solid)) 26%, transparent);
+}
+.calcite-prefab-drag-thumb-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--drag-accent, var(--accent-solid)) 76%, var(--text-1));
+  background: color-mix(in srgb, var(--drag-accent, var(--accent-solid)) 18%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--drag-accent, var(--accent-solid)) 38%, var(--border));
+}
+.calcite-prefab-drag-thumb-name {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calcite-prefab-drag-thumb-badge {
+  flex: none;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--drag-accent, var(--accent-solid)) 16%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--drag-accent, var(--accent-solid)) 42%, var(--border));
+  color: var(--text-1);
+}
+
+.calcite-prefab-drag-preview-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.calcite-prefab-drag-preview-viewport {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.calcite-prefab-drag-preview-item {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: center center;
+  transition: filter 160ms ease, opacity 160ms ease, transform 160ms ease;
+}
+.calcite-prefab-drag-preview-item * {
+  pointer-events: none !important;
+}
+/* 阶段 2：进入画布但未放手 —— 虚化半透幽灵预览 + 落位引导虚框 */
+.calcite-prefab-drag-preview-item.is-preview {
+  opacity: 0.74;
+  filter: blur(1.6px) saturate(0.92);
+  transform: scale(0.985);
+}
+.calcite-prefab-drag-preview-item.is-preview::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 14px;
+  border: 1.5px dashed color-mix(in srgb, var(--drag-accent, var(--accent-solid)) 62%, transparent);
+  background: color-mix(in srgb, var(--drag-accent, var(--accent-solid)) 6%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--drag-accent, var(--accent-solid)) 12%, transparent);
+  pointer-events: none;
+}
+/* 阶段 3：放手落位 —— 立刻解除虚化恢复清晰实体观感 */
+.calcite-prefab-drag-preview-item.is-committing {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .calcite-prefab-drag-preview-item {
+    transition: none;
+  }
+}
+

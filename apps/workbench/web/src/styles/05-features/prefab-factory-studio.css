@@ -1,0 +1,1729 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Prefab Factory Studio 2.0 Visual System, Controls, Themes & Micro-Motion
+   - Terminal Grid 3-tier surface depth ladder (surface-0 / surface-1 / surface-2)
+   - 100% semantic Calcite design tokens (zero hardcoded hex literals)
+   - Full light/dark, glass, sharp, compact, narrow viewport & reduced-motion parity
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. CalciteSelect Compact Override (Fix Ghost Borderless Pollution) ── */
+.pf-studio-shell .calcite-select-trigger,
+.pf-studio-shell .calcite-select-trigger.compact {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-control, 7px);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: 11.5px;
+}
+.pf-studio-shell .calcite-select-trigger:hover:not([data-disabled]),
+.pf-studio-shell .calcite-select-trigger.compact:hover:not([data-disabled]) {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+.pf-studio-shell .calcite-select-trigger:focus-visible,
+.pf-studio-shell .calcite-select-trigger.compact:focus-visible {
+  outline: none;
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+.pf-studio-shell .pf-section .calcite-select-trigger,
+.pf-studio-shell .pf-section .calcite-select-trigger.compact {
+  background: var(--surface-2);
+}
+.pf-studio-shell .pf-lab-bar .calcite-select-trigger,
+.pf-studio-shell .pf-lab-bar .calcite-select-trigger.compact,
+.pf-studio-shell .pf-lab-bar .pf-lab-select {
+  width: auto;
+  max-width: 180px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-control, 7px);
+  background: var(--surface-1);
+  font-size: 11px;
+}
+
+/* ── 2. 38px Calm Studio Topbar (Tier 1: surface-1) ── */
+.pf-root.pf-studio-shell .pf-topbar.pf-studio-topbar {
+  height: 38px;
+  min-height: 38px;
+  padding: 0 10px;
+  gap: 8px;
+  flex-wrap: nowrap;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+}
+.pf-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.pf-active-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pf-active-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--ui-radius-chip, 6px);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  flex: none;
+}
+.pf-active-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pf-studio-shell .pf-topbar-cat-row {
+  align-self: center;
+}
+.pf-studio-shell .pf-topbar-cat-row .pf-cat-badge,
+.pf-studio-shell .pf-topbar-cat-row .pf-class-badge,
+.pf-studio-shell .pf-topbar-cat-row .pf-origin-badge {
+  align-self: center;
+}
+.pf-studio-shell .pf-topbar-actions {
+  flex-wrap: nowrap;
+  gap: 6px;
+  flex: none;
+}
+
+.pf-bar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: var(--ui-radius-control, 7px);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+.pf-bar-btn.is-icon-only {
+  width: 26px;
+  padding: 0;
+}
+.pf-bar-btn.is-subtle {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-3);
+}
+.pf-bar-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+.pf-bar-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+/* Calm topbar accent discipline: sidebar toggles stay neutral (no accent flood) */
+.pf-root.pf-studio-shell .pf-studio-topbar .pf-bar-btn.is-active,
+.pf-root.pf-studio-shell .pf-studio-topbar .pf-pane-toggle.is-active {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+.pf-bar-btn.is-accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+.pf-bar-btn.is-accent:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-solid) 24%, var(--surface-1));
+  border-color: var(--accent-solid);
+}
+.pf-bar-btn.is-primary {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: var(--accent-on-solid, var(--primary-fg));
+}
+.pf-bar-btn.is-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.pf-bar-btn.is-danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--danger, var(--red)) 55%, var(--border));
+  background: color-mix(in srgb, var(--danger, var(--red)) 10%, var(--surface-1));
+  color: var(--danger, var(--red));
+}
+.pf-bar-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Instance sync pill button in topbar */
+.pf-instance-sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+.pf-instance-sync-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+.pf-instance-sync-btn.is-outdated {
+  border-color: color-mix(in srgb, var(--amber, var(--yellow)) 48%, var(--border));
+  background: color-mix(in srgb, var(--amber, var(--yellow)) 10%, var(--surface-2));
+  color: var(--text-1);
+}
+.pf-instance-sync-dot,
+.pf-instance-sync-btn.is-outdated:not(:has(.pf-instance-sync-dot))::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--amber, var(--yellow));
+  flex: none;
+}
+
+/* ── 3. Resizable Flush 3-Pane Splitters ── */
+.pf-body.is-resizing-panes {
+  user-select: none;
+  cursor: col-resize;
+}
+.pf-pane-splitter {
+  width: 1px;
+  flex: none;
+  position: relative;
+  cursor: col-resize;
+  background: var(--border);
+  z-index: 12;
+  touch-action: none;
+  transition: background-color 120ms ease 120ms, box-shadow 120ms ease 120ms;
+}
+.pf-pane-splitter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -5px;
+  right: -6px;
+  cursor: col-resize;
+}
+.pf-pane-splitter:hover,
+.pf-pane-splitter.is-dragging,
+.pf-pane-splitter[data-dragging="true"] {
+  background: var(--accent-solid);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-solid) 32%, transparent);
+}
+.pf-pane-splitter.is-dragging,
+.pf-pane-splitter[data-dragging="true"] {
+  transition-delay: 0ms;
+}
+.pf-root.pf-studio-shell .pf-library:has(+ .pf-pane-splitter) {
+  border-right: 0;
+}
+.pf-root.pf-studio-shell .pf-pane-splitter + .pf-inspector {
+  border-left: 0;
+}
+
+/* ── 4. Left Prefab Library Shelf (Tier 1: surface-1) ── */
+.pf-root.pf-studio-shell .pf-library {
+  width: var(--pf-library-w, 238px);
+  background: var(--surface-1);
+  border-right: 1px solid var(--border);
+}
+.pf-studio-shell .pf-search-box {
+  padding: 10px 10px 6px;
+}
+.pf-filter-dropdowns {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 6px;
+  padding: 0 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.pf-filter-dropdowns .calcite-select-trigger,
+.pf-filter-dropdowns .calcite-select-trigger.compact {
+  height: 26px;
+  font-size: 11px;
+}
+.pf-studio-shell .pf-asset-list {
+  padding: 8px;
+  gap: 10px;
+}
+.pf-root.pf-studio-shell .pf-lib-collapse-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: var(--ui-radius-chip, 6px);
+  padding: 4px 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.pf-root.pf-studio-shell .pf-lib-collapse-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.pf-root.pf-studio-shell .pf-lib-count {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-3);
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--mono, monospace);
+  font-variant-numeric: tabular-nums;
+}
+.pf-root.pf-studio-shell .pf-cat-group-head {
+  padding: 4px 6px;
+  border-radius: var(--ui-radius-chip, 6px);
+  background: transparent;
+  border: 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+.pf-root.pf-studio-shell .pf-cat-group-head:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.pf-cat-collapse-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows calc(200ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease);
+}
+.pf-cat-collapse-wrap[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.pf-cat-collapse-wrap > * {
+  overflow: hidden;
+  min-height: 0;
+}
+.pf-studio-shell .pf-lib-group-items {
+  gap: 2px;
+}
+.pf-root.pf-studio-shell .pf-asset-item.is-compact {
+  padding: 6px 8px;
+  border-radius: var(--ui-radius-control, 7px);
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  gap: 0;
+  contain-intrinsic-size: auto none auto 32px;
+}
+.pf-root.pf-studio-shell .pf-asset-item.is-compact:hover {
+  background: var(--surface-hover);
+  border-color: transparent;
+}
+.pf-root.pf-studio-shell .pf-asset-item.is-compact.is-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  box-shadow: none;
+}
+.pf-root.pf-studio-shell .pf-asset-item.is-unsaved {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--amber, var(--yellow)) 56%, var(--border));
+  background: color-mix(in srgb, var(--amber, var(--yellow)) 10%, var(--surface-1));
+}
+.pf-asset-inline-meta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.pf-asset-quick-add {
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-2);
+  transition: opacity 110ms ease, background-color 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+.pf-asset-item:hover .pf-asset-quick-add,
+.pf-asset-item:focus-within .pf-asset-quick-add,
+.pf-asset-quick-add:focus-visible {
+  opacity: 1;
+}
+.pf-asset-quick-add:hover:not(:disabled) {
+  background: var(--surface-1);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+.pf-studio-shell .pf-kind-badge,
+.pf-studio-shell .pf-usage-badge,
+.pf-studio-shell .pf-ver-tag {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 5. Center Stage: 36px Lab Bar (Tier 2: surface-2), Backdrop Mask, Split View & 26px Statusbar ── */
+.pf-root.pf-studio-shell .pf-lab-bar {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pf-root.pf-studio-shell .pf-lab-bar::-webkit-scrollbar {
+  display: none;
+}
+.pf-studio-shell .pf-lab-group {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.pf-studio-shell .pf-lab-btn {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: var(--ui-radius-control, 7px);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pf-studio-shell .pf-lab-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+.pf-studio-shell .pf-lab-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+.pf-root.pf-studio-shell .pf-canvas-statusbar {
+  height: 26px;
+  min-height: 26px;
+  padding: 0 12px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 11px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+/* Static radial vignette over CanvasBackdrop (rgb(0 0 0) - zero hex literal) */
+.pf-stage-backdrop-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse at center, rgb(0 0 0) 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, rgb(0 0 0) 58%, transparent 100%);
+}
+
+/* Zoom pill overlay */
+.pf-root.pf-studio-shell .pf-stage-zoom-pill {
+  z-index: 40;
+  background: color-mix(in srgb, var(--surface-1) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0.86;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 140ms ease, border-color 140ms ease;
+}
+.pf-root.pf-studio-shell .pf-stage-zoom-pill:hover,
+.pf-root.pf-studio-shell .pf-stage-zoom-pill:focus-within {
+  opacity: 1;
+}
+
+/* Split stage: side-by-side without center gap port-label collisions */
+.pf-studio-shell .pf-split-stage {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 68px;
+}
+.pf-studio-shell .pf-split-stage .pf-split-col-clay .calcite-port-badge.side-right,
+.pf-studio-shell .pf-split-stage .pf-split-col-clay .react-flow__handle-right .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-stage-column:first-child .react-flow__handle-right .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-split-col-shaded .calcite-port-badge.side-left,
+.pf-studio-shell .pf-split-stage .pf-split-col-shaded .react-flow__handle-left .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-stage-column:last-child .react-flow__handle-left .calcite-port-badge {
+  opacity: 0;
+  transition: opacity calc(120ms * var(--fx-motion-scale, 1)) ease;
+}
+.pf-studio-shell .pf-split-stage .pf-split-col-clay .react-flow__handle-right:hover .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-split-col-clay .react-flow__handle-right.is-hovered .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-split-col-clay .react-flow__handle-right.is-selected .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-split-col-clay .react-flow__handle-right.is-stage-highlighted .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-stage-column:first-child .react-flow__handle-right:hover .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-stage-column:first-child .react-flow__handle-right.is-hovered .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-stage-column:first-child .react-flow__handle-right.is-selected .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-stage-column:first-child .react-flow__handle-right.is-stage-highlighted .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-split-col-shaded .react-flow__handle-left:hover .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-split-col-shaded .react-flow__handle-left.is-hovered .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-split-col-shaded .react-flow__handle-left.is-selected .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-split-col-shaded .react-flow__handle-left.is-stage-highlighted .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-stage-column:last-child .react-flow__handle-left:hover .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-stage-column:last-child .react-flow__handle-left.is-hovered .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-stage-column:last-child .react-flow__handle-left.is-selected .calcite-port-badge,
+.pf-studio-shell .pf-split-stage .pf-stage-column:last-child .react-flow__handle-left.is-stage-highlighted .calcite-port-badge {
+  opacity: 1;
+}
+
+/* Stage geometry editor handles, hover-reveal, grips, guides & CAD pills */
+.pf-stage-symmetry-guides {
+  pointer-events: none;
+}
+.pf-port-drag-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 42;
+}
+.pf-stage-editor-svg .is-hover-reveal {
+  opacity: 0;
+  transition: opacity calc(120ms * var(--fx-motion-scale, 1)) ease;
+}
+.pf-preview-card:hover .pf-stage-editor-svg .is-hover-reveal,
+.pf-stage-editor-svg:hover .is-hover-reveal,
+.pf-stage-editor-svg .is-hover-reveal.is-dragging,
+.pf-stage-editor-svg .is-hover-reveal.is-selected,
+.pf-stage-editor-svg .is-dragging .is-hover-reveal {
+  opacity: 1;
+}
+.pf-cad-pill,
+.pf-port-drag-badge {
+  position: absolute;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--ui-radius-chip, 6px);
+  border: 1px solid var(--accent-border);
+  background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-1);
+  font-family: var(--mono, monospace);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--fx-shadow-float, var(--node-shadow));
+}
+.pf-cross-side-pill {
+  border-color: var(--accent-solid);
+  background: color-mix(in srgb, var(--accent-soft) 72%, var(--surface-1));
+  color: var(--accent-ink);
+}
+.pf-cad-pill.is-invalid,
+.pf-port-drag-badge.is-invalid {
+  border-color: var(--danger, var(--red));
+  color: var(--danger, var(--red));
+}
+
+/* Floating popovers: rail dock & searchable add */
+@keyframes pf-popover-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pf-rail-dock-popover,
+.pf-searchable-add-popover {
+  z-index: 200;
+  min-width: 212px;
+  max-width: 280px;
+  padding: 6px;
+  border-radius: var(--ui-radius-card, 10px);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  color: var(--text-1);
+  box-shadow: var(--fx-shadow-float, var(--node-shadow-hover));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transform-origin: top center;
+  animation: pf-popover-enter calc(140ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease) both;
+  transition:
+    opacity calc(140ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease),
+    transform calc(140ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease);
+}
+.pf-rail-dock-popover[data-state="closed"],
+.pf-searchable-add-popover[data-state="closed"],
+.pf-rail-dock-popover[data-closing="true"],
+.pf-searchable-add-popover[data-closing="true"] {
+  opacity: 0;
+  transform: scale(0.97) translateY(-4px);
+  transition-duration: calc(90ms * var(--fx-motion-scale, 1));
+}
+@starting-style {
+  .pf-rail-dock-popover,
+  .pf-searchable-add-popover {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+}
+.pf-rail-dock-popover input,
+.pf-searchable-add-popover input {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-radius: var(--ui-radius-control, 7px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 11.5px;
+  outline: none;
+}
+.pf-rail-dock-popover input:focus,
+.pf-searchable-add-popover input:focus {
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+.pf-rail-dock-popover-list,
+.pf-searchable-add-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+.pf-add-search-group-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 6px 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-3);
+}
+.pf-rail-dock-popover-item,
+.pf-searchable-add-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: var(--ui-radius-chip, 6px);
+  background: transparent;
+  color: var(--text-1);
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.pf-rail-dock-popover-item:hover:not(:disabled),
+.pf-searchable-add-item:hover:not(:disabled),
+.pf-searchable-add-item:focus-visible {
+  background: var(--surface-hover);
+  outline: none;
+}
+
+/* Global drag cursor lock */
+html.pf-dragging-active {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+html[data-pf-drag-cursor="ew-resize"] * { cursor: ew-resize !important; }
+html[data-pf-drag-cursor="ns-resize"] * { cursor: ns-resize !important; }
+html[data-pf-drag-cursor="nwse-resize"] * { cursor: nwse-resize !important; }
+html[data-pf-drag-cursor="col-resize"] * { cursor: col-resize !important; }
+html[data-pf-drag-cursor="move"] * { cursor: move !important; }
+html[data-pf-drag-cursor="grabbing"] * { cursor: grabbing !important; }
+html[data-pf-drag-cursor="crosshair"] * { cursor: crosshair !important; }
+
+/* ── 6. Right Inspector: Tier 2 Backdrop (surface-2) -> Tier 1 Cards (surface-1) -> Tier 2 Controls (surface-2) ── */
+.pf-root.pf-studio-shell .pf-inspector {
+  width: var(--pf-inspector-w, 294px);
+  background: var(--surface-2);
+  border-left: 1px solid var(--border);
+}
+.pf-root.pf-studio-shell .pf-tabs {
+  display: flex;
+  align-items: stretch;
+  height: 36px;
+  padding: 0 8px;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+}
+.pf-root.pf-studio-shell .pf-tabs-seg {
+  --calcite-seg-h: 30px;
+  --calcite-seg-px: 6px;
+  align-self: stretch;
+  height: 100%;
+  box-shadow: none;
+}
+.pf-root.pf-studio-shell .pf-tabs-seg .calcite-seg__opt {
+  height: 100%;
+  border-radius: 0;
+}
+.pf-root.pf-studio-shell .pf-tabs-seg .calcite-seg__pill {
+  background: var(--accent-solid);
+}
+.pf-studio-shell .pf-inspector-body {
+  padding: 10px 12px 20px;
+}
+.pf-studio-shell .pf-insp-stack {
+  gap: 10px;
+}
+.pf-root.pf-studio-shell .pf-section {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-card, 9px);
+  padding: 10px 11px;
+  gap: 8px;
+}
+.pf-root.pf-studio-shell .pf-section.pf-icon-disclosure {
+  padding: 0;
+  gap: 0;
+  background: var(--surface-1);
+}
+.pf-studio-shell .pf-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-2);
+  letter-spacing: 0.01em;
+}
+.pf-root.pf-studio-shell .pf-field input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.pf-root.pf-studio-shell .pf-field textarea,
+.pf-root.pf-studio-shell .pf-port-card,
+.pf-root.pf-studio-shell .pf-control-card,
+.pf-root.pf-studio-shell .pf-cap-accordion {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.pf-root.pf-studio-shell .pf-cap-accordion.is-active {
+  border-color: var(--accent-border);
+  background: color-mix(in srgb, var(--accent-solid) 6%, var(--surface-2));
+}
+.pf-root.pf-studio-shell .pf-cap-inline-body {
+  background: var(--surface-1);
+}
+.pf-inline-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pf-note-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pf-sandbox-hint {
+  font-size: 10.5px;
+  color: var(--text-3);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+.pf-total-dims-badge {
+  font-size: 10.5px;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-chip, 6px);
+  padding: 4px 8px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.pf-surface-dot {
+  border: 1px solid var(--border-strong);
+}
+.pf-welded-rail-params {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pf-welded-rail-params .pf-grid-2 {
+  align-items: end;
+}
+.pf-port-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pf-port-group-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-3);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.pf-live-controls-host {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pf-lab-apply-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--ui-radius-control, 8px);
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+}
+.pf-footprint-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: var(--ui-radius-control, 7px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.pf-pack-member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pf-pack-member-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.pf-pack-member-main strong,
+.pf-pack-member-main span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-pack-member-ops {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  margin-left: 8px;
+}
+.pf-edge-endpoints-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: var(--ui-radius-control, 7px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 11.5px;
+}
+.pf-context-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+/* Sticky contextual return bar (Chamber / Pack subnode or edge editing) */
+.pf-context-back-bar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  margin: -10px -12px 10px;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-1);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.pf-context-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--ui-radius-chip, 6px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pf-context-back-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+/* Compact single-row identity header: [24px icon btn] + [name input] */
+.pf-identity-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  min-height: 30px;
+  width: 100%;
+  min-width: 0;
+}
+.pf-identity-row .pf-identity-icon-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--ui-radius-chip, 6px);
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  cursor: pointer;
+  transition: border-color 110ms ease, background-color 110ms ease, color 110ms ease;
+}
+.pf-identity-row .pf-identity-icon-btn:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+.pf-identity-row .pf-identity-icon-btn.is-active {
+  border-color: var(--accent-solid);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.pf-identity-row input,
+.pf-identity-name-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-radius: var(--ui-radius-control, 7px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 600;
+}
+.pf-identity-row input:focus,
+.pf-identity-name-input:focus {
+  outline: none;
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+/* Flagship Blender / AffectUI 28px single-row scrub field */
+.pf-scrub-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  height: 28px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: var(--ui-radius-control, 7px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  overflow: hidden;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+.pf-scrub-field:hover:not(.is-disabled) {
+  border-color: var(--border-strong);
+}
+.pf-scrub-field.is-dragging,
+.pf-scrub-field.is-scrubbing,
+.pf-scrub-field.is-editing,
+.pf-scrub-field:focus-within {
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+.pf-scrub-field.is-editing {
+  cursor: default;
+}
+.pf-scrub-field.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pf-scrub-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in srgb, var(--accent-solid) 16%, transparent);
+  pointer-events: none;
+  transition: width 50ms linear, background-color 120ms ease;
+}
+.pf-scrub-field.is-dragging .pf-scrub-fill,
+.pf-scrub-field.is-scrubbing .pf-scrub-fill {
+  background: color-mix(in srgb, var(--accent-solid) 26%, transparent);
+  transition: none;
+}
+.pf-scrub-body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  outline: none;
+}
+.pf-scrub-body.is-editing {
+  cursor: text;
+}
+.pf-scrub-label {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pf-scrub-val,
+.pf-scrub-value {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  padding: 0 4px;
+  font-family: var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-1);
+}
+.pf-scrub-unit {
+  margin-left: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+.pf-scrub-input {
+  position: relative;
+  z-index: 3;
+  width: 64px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--accent-solid);
+  border-radius: 4px;
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-family: var(--mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  outline: none;
+}
+.pf-scrub-step {
+  position: relative;
+  z-index: 2;
+  width: 18px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  opacity: 0.72;
+  transition: opacity 110ms ease, background-color 110ms ease, color 110ms ease;
+}
+.pf-scrub-field:hover .pf-scrub-step,
+.pf-scrub-field:focus-within .pf-scrub-step {
+  opacity: 1;
+}
+.pf-scrub-step:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+
+/* Tactile 32x18 switch with +4px press stretch */
+.pf-switch-field {
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+.pf-switch-field.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pf-switch-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11px;
+  color: var(--text-1);
+  line-height: 1.35;
+}
+.pf-studio-shell .pf-switch {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-hover);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: none;
+  transition:
+    background-color calc(160ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease),
+    border-color calc(160ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease);
+}
+.pf-studio-shell .pf-switch.is-on,
+.pf-studio-shell .pf-switch[aria-checked="true"] {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  justify-content: flex-end;
+}
+.pf-studio-shell .pf-switch:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+.pf-studio-shell .pf-switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pf-studio-shell .pf-switch-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent-on-solid, var(--primary-fg, var(--surface-1)));
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text-1) 24%, transparent);
+  transition:
+    width calc(140ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease),
+    transform calc(160ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease);
+}
+.pf-studio-shell .pf-switch[data-pressing="true"] .pf-switch-thumb,
+.pf-studio-shell .pf-switch:active:not(:disabled) .pf-switch-thumb {
+  width: 18px;
+}
+
+/* Accordion card for Ports & Controls (32px header + 200ms grid collapse + 1px left guide) */
+.pf-root.pf-studio-shell .pf-accordion-card {
+  position: relative;
+  padding: 0;
+  gap: 0;
+  border-radius: var(--ui-radius-control, 8px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  overflow: hidden;
+  transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+}
+.pf-root.pf-studio-shell .pf-accordion-card.is-selected {
+  border-color: var(--accent-border);
+  border-left-color: var(--accent-solid);
+  box-shadow: inset 1px 0 0 var(--accent-solid);
+  background: color-mix(in srgb, var(--accent-solid) 6%, var(--surface-2));
+}
+.pf-accordion-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 110ms ease;
+}
+.pf-accordion-head:hover {
+  background: var(--surface-hover);
+}
+.pf-accordion-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-accordion-meta {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+  white-space: nowrap;
+  flex: none;
+}
+.pf-accordion-chevron {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-3);
+  flex: none;
+  transition: transform calc(180ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease);
+}
+.pf-accordion-card[data-open="true"] .pf-accordion-chevron,
+.pf-accordion-card.is-open .pf-accordion-chevron {
+  transform: rotate(90deg);
+}
+.pf-accordion-body-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows calc(200ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease);
+}
+.pf-accordion-card[data-open="true"] .pf-accordion-body-wrap,
+.pf-accordion-card.is-open .pf-accordion-body-wrap,
+.pf-accordion-body-wrap[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.pf-accordion-body-wrap > * {
+  overflow: hidden;
+  min-height: 0;
+}
+.pf-accordion-body {
+  padding: 8px 9px 9px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--surface-1);
+}
+
+/* Compact 22x22 in-place Pin-to-Card toggle */
+.pf-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pf-pin-btn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ui-radius-chip, 5px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+.pf-pin-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border);
+  color: var(--text-1);
+}
+.pf-pin-btn.is-pinned,
+.pf-pin-btn.is-active,
+.pf-pin-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+.pf-pin-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Collapsible disclosures, icon picker & sculpt bar */
+.pf-icon-disclosure {
+  border: 1px solid var(--border);
+  border-radius: var(--ui-radius-control, 8px);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.pf-icon-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.pf-icon-summary::-webkit-details-marker {
+  display: none;
+}
+.pf-icon-summary:hover {
+  background: var(--surface-hover);
+}
+.pf-icon-summary-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.pf-icon-summary-meta strong {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-2);
+  flex: none;
+}
+.pf-icon-summary-meta span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pf-icon-popover-body {
+  border-top: 1px solid var(--border);
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-1);
+}
+.pf-icon-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pf-icon-toolbar .calcite-select-trigger {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pf-sculpt-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.pf-sculpt-bar .calcite-select-trigger {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pf-poly-compact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: var(--ui-radius-control, 8px);
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+.pf-section-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.pf-section-switch-item {
+  display: flex;
+  align-items: center;
+  padding: 5px 7px;
+  border-radius: var(--ui-radius-chip, 6px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.pf-inner-expose-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--ui-radius-control, 7px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.pf-studio-shell .pf-cat-badge {
+  color: color-mix(in srgb, var(--pf-cat-color) 62%, var(--text-1));
+}
+.pf-studio-shell .pf-origin-badge {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-2);
+}
+.pf-studio-shell .pf-origin-badge.is-custom {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+.pf-studio-shell .pf-variant-banner {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ── 7. Global Appearance & Responsive Parity (glass / sharp / compact / <=1280px / reduced motion) ── */
+[data-ui-style="glass"] .pf-root.pf-studio-shell .pf-topbar.pf-studio-topbar,
+[data-ui-style="glass"] .pf-root.pf-studio-shell .pf-library,
+[data-ui-style="glass"] .pf-root.pf-studio-shell .pf-tabs {
+  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+}
+[data-ui-style="glass"] .pf-root.pf-studio-shell .pf-inspector,
+[data-ui-style="glass"] .pf-root.pf-studio-shell .pf-lab-bar,
+[data-ui-style="glass"] .pf-root.pf-studio-shell .pf-canvas-statusbar {
+  background: color-mix(in srgb, var(--surface-2) 84%, transparent);
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+}
+[data-ui-style="glass"] .pf-root.pf-studio-shell .pf-stage-zoom-pill,
+[data-ui-style="glass"] .pf-rail-dock-popover,
+[data-ui-style="glass"] .pf-searchable-add-popover,
+[data-ui-style="glass"] .pf-canvas-context-menu {
+  background: color-mix(in srgb, var(--surface-1) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+
+[data-ui-style="sharp"] .pf-studio-shell .pf-active-icon,
+[data-ui-style="sharp"] .pf-studio-shell .pf-bar-btn,
+[data-ui-style="sharp"] .pf-studio-shell .pf-instance-sync-btn,
+[data-ui-style="sharp"] .pf-studio-shell .pf-lab-btn,
+[data-ui-style="sharp"] .pf-studio-shell .pf-lab-select,
+[data-ui-style="sharp"] .pf-studio-shell .pf-mini-btn,
+[data-ui-style="sharp"] .pf-studio-shell .pf-icon-btn,
+[data-ui-style="sharp"] .pf-studio-shell .pf-pin-btn,
+[data-ui-style="sharp"] .pf-studio-shell .pf-stage-zoom-pill,
+[data-ui-style="sharp"] .pf-studio-shell .pf-stage-zoom-btn,
+[data-ui-style="sharp"] .pf-studio-shell .pf-section,
+[data-ui-style="sharp"] .pf-studio-shell .pf-asset-item,
+[data-ui-style="sharp"] .pf-studio-shell .pf-asset-item.is-compact,
+[data-ui-style="sharp"] .pf-studio-shell .pf-lib-collapse-btn,
+[data-ui-style="sharp"] .pf-studio-shell .pf-cat-group-head,
+[data-ui-style="sharp"] .pf-studio-shell .pf-kind-badge,
+[data-ui-style="sharp"] .pf-studio-shell .pf-usage-badge,
+[data-ui-style="sharp"] .pf-studio-shell .pf-ver-tag,
+[data-ui-style="sharp"] .pf-studio-shell .pf-cat-badge,
+[data-ui-style="sharp"] .pf-studio-shell .pf-class-badge,
+[data-ui-style="sharp"] .pf-studio-shell .pf-origin-badge,
+[data-ui-style="sharp"] .pf-studio-shell .pf-status-badge,
+[data-ui-style="sharp"] .pf-studio-shell .pf-status-controls-pill,
+[data-ui-style="sharp"] .pf-studio-shell .pf-rec-tag,
+[data-ui-style="sharp"] .pf-studio-shell .pf-sync-badge,
+[data-ui-style="sharp"] .pf-studio-shell .pf-mini-chip,
+[data-ui-style="sharp"] .pf-studio-shell .pf-control-type-tag,
+[data-ui-style="sharp"] .pf-studio-shell .pf-bind-hint,
+[data-ui-style="sharp"] .pf-studio-shell .pf-field input,
+[data-ui-style="sharp"] .pf-studio-shell .pf-field textarea,
+[data-ui-style="sharp"] .pf-studio-shell .pf-identity-row input,
+[data-ui-style="sharp"] .pf-studio-shell .pf-identity-name-input,
+[data-ui-style="sharp"] .pf-studio-shell .pf-identity-row .pf-identity-icon-btn,
+[data-ui-style="sharp"] .pf-studio-shell .pf-icon-disclosure,
+[data-ui-style="sharp"] .pf-studio-shell .pf-icon-grid,
+[data-ui-style="sharp"] .pf-studio-shell .pf-icon-cell,
+[data-ui-style="sharp"] .pf-studio-shell .pf-scrub-field,
+[data-ui-style="sharp"] .pf-studio-shell .pf-scrub-step,
+[data-ui-style="sharp"] .pf-studio-shell .pf-scrub-input,
+[data-ui-style="sharp"] .pf-studio-shell .pf-switch,
+[data-ui-style="sharp"] .pf-studio-shell .pf-switch-thumb,
+[data-ui-style="sharp"] .pf-studio-shell .pf-accordion-card,
+[data-ui-style="sharp"] .pf-studio-shell .pf-context-back-btn,
+[data-ui-style="sharp"] .pf-studio-shell .pf-port-card,
+[data-ui-style="sharp"] .pf-studio-shell .pf-control-card,
+[data-ui-style="sharp"] .pf-studio-shell .pf-cap-accordion,
+[data-ui-style="sharp"] .pf-studio-shell .pf-inner-expose-row,
+[data-ui-style="sharp"] .pf-studio-shell .pf-subnode-card,
+[data-ui-style="sharp"] .pf-studio-shell .pf-empty-hint,
+[data-ui-style="sharp"] .pf-studio-shell .pf-instance-card,
+[data-ui-style="sharp"] .pf-studio-shell .pf-pack-member-row,
+[data-ui-style="sharp"] .pf-studio-shell .pf-footprint-summary,
+[data-ui-style="sharp"] .pf-studio-shell .pf-edge-endpoints-pill,
+[data-ui-style="sharp"] .pf-studio-shell .pf-lab-apply-bar,
+[data-ui-style="sharp"] .pf-studio-shell .pf-total-dims-badge,
+[data-ui-style="sharp"] .pf-studio-shell .pf-section-switch-item,
+[data-ui-style="sharp"] .pf-studio-shell .pf-poly-compact-row,
+[data-ui-style="sharp"] .pf-studio-shell .pf-sculpt-grid,
+[data-ui-style="sharp"] .pf-studio-shell .pf-sculpt-cell,
+[data-ui-style="sharp"] .pf-studio-shell .pf-sculpt-axis-btn,
+[data-ui-style="sharp"] .pf-studio-shell .pf-cad-pill,
+[data-ui-style="sharp"] .pf-studio-shell .pf-cross-side-pill,
+[data-ui-style="sharp"] .pf-studio-shell .pf-port-drag-badge,
+[data-ui-style="sharp"] .pf-studio-shell .pf-stage-caption,
+[data-ui-style="sharp"] .pf-studio-shell .pf-pen-hud,
+[data-ui-style="sharp"] .pf-studio-shell .pf-tabs-seg .calcite-seg__pill,
+[data-ui-style="sharp"] .pf-studio-shell .pf-tabs-seg .calcite-seg__count,
+[data-ui-style="sharp"] .pf-studio-shell .calcite-select-trigger,
+[data-ui-style="sharp"] .pf-studio-shell .calcite-select-trigger.compact,
+[data-ui-style="sharp"] .pf-canvas-context-menu,
+[data-ui-style="sharp"] .pf-ctx-item,
+[data-ui-style="sharp"] .pf-rail-dock-popover,
+[data-ui-style="sharp"] .pf-rail-dock-popover input,
+[data-ui-style="sharp"] .pf-rail-dock-popover-item,
+[data-ui-style="sharp"] .pf-searchable-add-popover,
+[data-ui-style="sharp"] .pf-searchable-add-popover input,
+[data-ui-style="sharp"] .pf-searchable-add-item {
+  border-radius: 0 !important;
+}
+
+[data-density="compact"] .pf-root.pf-studio-shell .pf-topbar.pf-studio-topbar {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 8px;
+}
+[data-density="compact"] .pf-root.pf-studio-shell .pf-lab-bar {
+  height: 32px;
+  min-height: 32px;
+  padding: 0 8px;
+  gap: 6px;
+}
+[data-density="compact"] .pf-root.pf-studio-shell .pf-canvas-statusbar {
+  height: 24px;
+  min-height: 24px;
+  padding: 0 10px;
+}
+[data-density="compact"] .pf-root.pf-studio-shell .pf-library {
+  width: var(--pf-library-w, 216px);
+}
+[data-density="compact"] .pf-root.pf-studio-shell .pf-inspector {
+  width: var(--pf-inspector-w, 272px);
+}
+[data-density="compact"] .pf-root.pf-studio-shell .pf-tabs {
+  height: 32px;
+}
+[data-density="compact"] .pf-studio-shell .pf-inspector-body {
+  padding: 8px 10px 16px;
+}
+[data-density="compact"] .pf-root.pf-studio-shell .pf-section {
+  padding: 8px 9px;
+  gap: 6px;
+}
+[data-density="compact"] .pf-root.pf-studio-shell .pf-section.pf-icon-disclosure {
+  padding: 0;
+  gap: 0;
+}
+[data-density="compact"] .pf-studio-shell .pf-asset-list {
+  padding: 6px;
+  gap: 8px;
+}
+[data-density="compact"] .pf-root.pf-studio-shell .pf-asset-item.is-compact {
+  padding: 4px 6px;
+}
+[data-density="compact"] .pf-studio-shell .pf-scrub-field {
+  height: 25px;
+}
+[data-density="compact"] .pf-studio-shell .pf-accordion-head {
+  height: 28px;
+  min-height: 28px;
+}
+
+@media (max-width: 1280px) {
+  .pf-root.pf-studio-shell .pf-library {
+    width: var(--pf-library-w, 208px);
+  }
+  .pf-root.pf-studio-shell .pf-inspector {
+    width: var(--pf-inspector-w, 268px);
+  }
+  .pf-root.pf-studio-shell .pf-split-stage {
+    gap: 44px;
+  }
+}
+
+/* ── Interact vs Edit Mode separation & Curved-Node Hover-Only Handles ── */
+.pf-studio-shell .pf-lab-bar .pf-lab-select.is-edit-mode {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-solid);
+  font-weight: 600;
+}
+
+.pf-studio-shell .pf-node-stage[data-stage-mode="edit"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent-solid) 65%, transparent) 20%,
+    color-mix(in srgb, var(--accent-solid) 65%, transparent) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 25;
+}
+
+.pf-studio-shell .pf-status-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background calc(120ms * var(--fx-motion-scale, 1)) ease,
+    border-color calc(120ms * var(--fx-motion-scale, 1)) ease,
+    color calc(120ms * var(--fx-motion-scale, 1)) ease;
+}
+
+.pf-studio-shell .pf-status-mode-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+
+.pf-studio-shell .pf-status-mode-pill.is-edit {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-solid);
+}
+
+/* Curved special nodes (circle / ellipse / compact / diamond): NEVER show a permanent corner drag square */
+.pf-studio-shell .pf-preview-card.is-curved-shape .pf-resize-handle-e,
+.pf-studio-shell .pf-preview-card.is-curved-shape .pf-resize-handle-s,
+.pf-studio-shell .pf-preview-card.is-curved-shape .pf-resize-handle {
+  opacity: 0;
+  transition:
+    opacity calc(120ms * var(--fx-motion-scale, 1)) ease,
+    transform calc(120ms * var(--fx-motion-scale, 1)) var(--calcite-motion-ease);
+}
+
+.pf-studio-shell .pf-preview-card.is-curved-shape:hover .pf-resize-handle-e,
+.pf-studio-shell .pf-preview-card.is-curved-shape:hover .pf-resize-handle-s,
+.pf-studio-shell .pf-preview-card.is-curved-shape:hover .pf-resize-handle,
+.pf-studio-shell .pf-preview-card.is-curved-shape .pf-resize-handle-e:hover,
+.pf-studio-shell .pf-preview-card.is-curved-shape .pf-resize-handle-s:hover,
+.pf-studio-shell .pf-preview-card.is-curved-shape .pf-resize-handle:hover {
+  opacity: 0.92;
+}
+
+.pf-studio-shell .pf-preview-card.shape-circle .pf-resize-handle,
+.pf-studio-shell .pf-preview-card.shape-ellipse .pf-resize-handle {
+  right: calc(14.64% - 5.5px);
+  bottom: calc(14.64% - 5.5px);
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--surface-1);
+  border: 2px solid var(--accent-solid);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--text-1) 18%, transparent);
+}
+
+.pf-studio-shell .pf-preview-card.shape-circle .pf-resize-handle-e::after,
+.pf-studio-shell .pf-preview-card.shape-ellipse .pf-resize-handle-e::after {
+  width: 3px;
+  height: 18px;
+}
+
+.pf-studio-shell .pf-preview-card.shape-circle .pf-resize-handle-s::after,
+.pf-studio-shell .pf-preview-card.shape-ellipse .pf-resize-handle-s::after {
+  height: 3px;
+  width: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-studio-shell,
+  .pf-studio-shell *,
+  .pf-studio-shell *::before,
+  .pf-studio-shell *::after,
+  .pf-rail-dock-popover,
+  .pf-searchable-add-popover {
+    transition-duration: 0.001ms !important;
+    animation: none !important;
+  }
+  .pf-studio-shell .pf-switch[data-pressing="true"] .pf-switch-thumb,
+  .pf-studio-shell .pf-switch:active:not(:disabled) .pf-switch-thumb {
+    width: 14px;
+  }
+  .pf-rail-dock-popover,
+  .pf-searchable-add-popover {
+    transform: none !important;
+  }
+}
+[data-fx-motion="reduced"] .pf-studio-shell,
+[data-fx-motion="reduced"] .pf-studio-shell *,
+[data-fx-motion="reduced"] .pf-studio-shell *::before,
+[data-fx-motion="reduced"] .pf-studio-shell *::after,
+[data-fx-motion="reduced"] .pf-rail-dock-popover,
+[data-fx-motion="reduced"] .pf-searchable-add-popover {
+  transition-duration: 0.001ms !important;
+  animation: none !important;
+}
+[data-fx-motion="reduced"] .pf-studio-shell .pf-switch[data-pressing="true"] .pf-switch-thumb,
+[data-fx-motion="reduced"] .pf-studio-shell .pf-switch:active:not(:disabled) .pf-switch-thumb {
+  width: 14px;
+}
+[data-fx-motion="reduced"] .pf-rail-dock-popover,
+[data-fx-motion="reduced"] .pf-searchable-add-popover {
+  transform: none !important;
+}

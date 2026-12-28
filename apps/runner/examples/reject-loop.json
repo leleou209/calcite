@@ -1,0 +1,38 @@
+{
+  "id": "reject-loop-demo",
+  "name": "强制返工：验收员要求出现「紫藤」",
+  "version": "1",
+  "maxLoopCount": 3,
+  "nodes": {
+    "source": {
+      "id": "source",
+      "kind": "white",
+      "persona": "你是输入源。",
+      "white": { "active": true, "defaultContent": "写一句关于清晨的中文句子。" }
+    },
+    "writer": {
+      "id": "writer",
+      "kind": "engineer",
+      "persona": "你是一名工程师。按要求写一句中文，只输出正文。",
+      "tools": ["read"]
+    },
+    "checker": {
+      "id": "checker",
+      "kind": "inspector",
+      "persona": "你是一名验收员。只有当句子中出现「紫藤」二字时才判 PASS，否则 REJECT。必须调用 inspector_verdict 工具。",
+      "tools": ["inspector_verdict"]
+    },
+    "sink": {
+      "id": "sink",
+      "kind": "black",
+      "persona": "你是输出节点。",
+      "black": { "outputPath": "outputs/rework.txt" }
+    }
+  },
+  "edges": {
+    "e1": { "id": "e1", "from": "source", "to": "writer", "required": true },
+    "e2": { "id": "e2", "from": "writer", "to": "checker", "required": true },
+    "e3": { "id": "e3", "from": "checker", "to": "writer", "required": true, "annotation": "reject" },
+    "e4": { "id": "e4", "from": "checker", "to": "sink", "required": true }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "simulation",
+  "name": "拟真工程：AI 助手出需求 → 全图实现并自验",
+  "version": "1",
+  "maxLoopCount": 3,
+  "nodes": {
+    "theme": {
+      "id": "theme",
+      "kind": "white",
+      "persona": "你是输入源。",
+      "white": {
+        "active": true,
+        "defaultContent": "主题：做一个小而有用的开发者命令行工具（CLI），语言限 Python（标准库即可）。要求能真实运行、可自动验收。"
+      }
+    },
+    "assistant": {
+      "id": "assistant",
+      "kind": "agent",
+      "persona": "你是方解石的 AI 助手。你的唯一职责：把用户主题变成一个具体、可验收的小项目需求。你必须调用 submit_spec 工具提交（name/language/description/features/acceptance），不要在正文里重复需求，不要使用其他工具。需求要具体到能直接实现与验收，acceptance 必须是可运行验证的条目。",
+      "tools": ["read", "submit_spec"],
+      "assistant": { "tool": "submit_spec" }
+    },
+    "planner": {
+      "id": "planner",
+      "kind": "planner",
+      "persona": "你是规划器。按需求拆成可执行子任务，必须调用 submit_plan 工具提交清单。",
+      "tools": ["read", "submit_plan"]
+    },
+    "reader": {
+      "id": "reader",
+      "kind": "reader",
+      "persona": "你是检索员。只读查看工作区现状（read/grep/find/ls），报告与需求相关的现状。不要写文件。",
+      "tools": ["read", "grep", "find", "ls"]
+    },
+    "engineer": {
+      "id": "engineer",
+      "kind": "engineer",
+      "persona": "你是工程师。严格按需求与规划实现：用 write 写代码、bash 运行自测。必须让 acceptance 的每一条都能被真实验证通过。只输出正文说明。",
+      "tools": ["read", "write", "bash", "env_status", "todo_read", "todo_update"]
+    },
+    "inspector": {
+      "id": "inspector",
+      "kind": "inspector",
+      "persona": "你是验收员。逐条对照需求里的 acceptance 验收（可读代码、可运行命令验证），必须调用 inspector_verdict 工具判定，并用中文说明每条验收标准的通过情况。",
+      "tools": ["read", "bash", "inspector_verdict"]
+    },
+    "sink": {
+      "id": "sink",
+      "kind": "black",
+      "persona": "你是输出节点。",
+      "black": { "outputPath": "outputs/DELIVERY.md" }
+    }
+  },
+  "edges": {
+    "e1": { "id": "e1", "from": "theme", "to": "assistant", "required": true },
+    "e2": { "id": "e2", "from": "assistant", "to": "planner", "required": true },
+    "e3": { "id": "e3", "from": "planner", "to": "engineer", "required": true },
+    "e4": { "id": "e4", "from": "assistant", "to": "inspector", "required": false },
+    "e5": { "id": "e5", "from": "reader", "to": "engineer", "required": false },
+    "e6": { "id": "e6", "from": "engineer", "to": "inspector", "required": true },
+    "e7": { "id": "e7", "from": "inspector", "to": "engineer", "required": true, "annotation": "reject" },
+    "e8": { "id": "e8", "from": "inspector", "to": "sink", "required": true },
+    "e9": { "id": "e9", "from": "assistant", "to": "reader", "required": true }
+  }
+}

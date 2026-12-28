@@ -1,0 +1,662 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+ * Calcite Terminal Grid Pro · 全量跟随方解石全局主题、UI 风格与密度的终端网格样式
+ *
+ * - 100% 消费全局语义 Token（--surface-0/1/2、--canvas-bg、--border、--text-1/2/3、--theme-accent）
+ * - 兼容全 7 套浅色/暗色主题、[data-ui-style="studio|sharp|glass"]、[data-density="comfortable|compact"]
+ * - 零硬编码纯白/纯黑
+ * ═══════════════════════════════════════════════════════════════════════════ */
+
+.tg-root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: var(--canvas-bg, var(--surface-0));
+  color: var(--text-1);
+  overflow: hidden;
+  user-select: none;
+}
+
+.tg-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 38px;
+  padding: 0 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+
+[data-density="compact"] .tg-topbar {
+  height: 34px;
+  padding: 0 8px;
+}
+
+[data-ui-style="glass"] .tg-topbar,
+[data-ui-style="glass"] .tg-sidebar,
+[data-ui-style="glass"] .tg-statusbar {
+  background: color-mix(in srgb, var(--surface-2) 84%, transparent);
+  backdrop-filter: blur(12px) saturate(125%);
+}
+
+.tg-topbar-left,
+.tg-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tg-topbar-left {
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tg-topbar-left::-webkit-scrollbar {
+  display: none;
+}
+
+.tg-tab-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease;
+}
+
+[data-ui-style="sharp"] .tg-tab,
+[data-ui-style="sharp"] .tg-icon-btn,
+[data-ui-style="sharp"] .tg-preset-group,
+[data-ui-style="sharp"] .tg-card,
+[data-ui-style="sharp"] .tg-cell,
+[data-ui-style="sharp"] .tg-quick-chip,
+[data-ui-style="sharp"] .tg-broadcast-input {
+  border-radius: 4px;
+}
+
+.tg-tab:hover {
+  background: color-mix(in srgb, var(--text-1) 6%, transparent);
+  color: var(--text-1);
+}
+
+.tg-tab.is-active {
+  background: var(--surface-1);
+  border-color: color-mix(in srgb, var(--theme-accent) 48%, var(--border-strong, var(--border)));
+  color: var(--text-1);
+  font-weight: 600;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text-1) 6%, transparent);
+}
+
+.tg-tab-badge {
+  font-size: 9.5px;
+  font-family: var(--mono, monospace);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.tg-tab-close {
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  padding: 2px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tg-tab-close:hover {
+  background: color-mix(in srgb, var(--text-1) 10%, transparent);
+  color: var(--text-1);
+}
+
+.tg-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 110ms ease, color 110ms ease, border-color 110ms ease;
+}
+
+.tg-icon-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text-1) 5%, var(--surface-1));
+  border-color: var(--border-strong, var(--border));
+  color: var(--text-1);
+}
+
+.tg-icon-btn.is-active {
+  background: color-mix(in srgb, var(--theme-accent) 16%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--theme-accent) 55%, var(--border));
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.tg-icon-btn.is-danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--danger, #dc2626) 55%, var(--border));
+  color: var(--danger, #dc2626);
+  background: color-mix(in srgb, var(--danger, #dc2626) 10%, var(--surface-1));
+}
+
+.tg-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.tg-preset-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 8px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+
+.tg-preset-pill {
+  height: 21px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 10.5px;
+  font-family: var(--mono, monospace);
+  cursor: pointer;
+}
+
+.tg-preset-pill:hover {
+  color: var(--text-1);
+  background: color-mix(in srgb, var(--text-1) 6%, transparent);
+}
+
+.tg-preset-pill.is-active {
+  background: color-mix(in srgb, var(--theme-accent) 20%, var(--surface-2));
+  color: var(--text-1);
+  font-weight: 700;
+}
+
+/* ── Broadcast Strip ───────────────────────────────────────────────────── */
+
+.tg-broadcast-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: color-mix(in srgb, var(--theme-accent) 10%, var(--surface-2));
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+
+.tg-broadcast-input {
+  flex: 1;
+  min-width: 0;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong, var(--border));
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: 12px;
+  outline: none;
+}
+
+.tg-broadcast-input:focus {
+  border-color: var(--theme-accent);
+}
+
+/* ── Main Workspace Body (Left Control Panel + Right Grid Stage) ───────── */
+
+.tg-body {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+.tg-sidebar {
+  width: 248px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  background: var(--surface-2);
+  border-right: 1px solid var(--border);
+}
+
+[data-density="compact"] .tg-sidebar {
+  width: 232px;
+  padding: 8px;
+  gap: 8px;
+}
+
+.tg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--text-1) 4%, transparent);
+}
+
+.tg-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+}
+
+/* 4x4 Interactive Grid Picker */
+.tg-matrix-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  width: 128px;
+  margin: 0 auto;
+}
+
+.tg-matrix-cell {
+  width: 28px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: background-color 80ms ease, border-color 80ms ease;
+}
+
+.tg-matrix-cell.is-in-range {
+  background: color-mix(in srgb, var(--theme-accent) 26%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--theme-accent) 70%, var(--border));
+}
+
+.tg-matrix-dim {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--mono, monospace);
+  color: var(--text-1);
+}
+
+/* Merge / Split Blueprint Preview */
+.tg-blueprint-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tg-blueprint-grid {
+  display: grid;
+  gap: 3px;
+  width: 98px;
+  height: 76px;
+  padding: 4px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.tg-blueprint-tile {
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: 10px;
+  font-family: var(--mono, monospace);
+  cursor: pointer;
+  padding: 0;
+}
+
+.tg-blueprint-tile.is-merged {
+  background: color-mix(in srgb, #3b82f6 16%, var(--surface-1));
+  border-color: color-mix(in srgb, #3b82f6 52%, var(--border));
+  color: var(--text-1);
+}
+
+.tg-blueprint-tile.is-selected {
+  background: color-mix(in srgb, var(--theme-accent) 26%, var(--surface-1));
+  border-color: var(--theme-accent);
+  color: var(--text-1);
+  font-weight: 700;
+}
+
+.tg-blueprint-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tg-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tg-quick-chip {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 11px;
+  font-family: var(--mono, monospace);
+  cursor: pointer;
+}
+
+.tg-quick-chip:hover {
+  border-color: var(--theme-accent);
+  background: color-mix(in srgb, var(--theme-accent) 14%, var(--surface-1));
+}
+
+.tg-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+/* ── Grid Stage & Upgraded Terminal Cells ──────────────────────────────── */
+
+.tg-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  background: var(--canvas-bg, var(--surface-0));
+  overflow: hidden;
+}
+
+[data-density="compact"] .tg-stage {
+  gap: 4px;
+  padding: 4px;
+}
+
+.tg-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--text-1) 5%, transparent);
+  transition: border-color 110ms ease, box-shadow 110ms ease;
+}
+
+.tg-cell.is-active {
+  border-color: color-mix(in srgb, var(--theme-accent) 72%, var(--border-strong, var(--border)));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--theme-accent) 28%, transparent);
+}
+
+.tg-cell-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+
+[data-density="compact"] .tg-cell-header {
+  height: 24px;
+  padding: 0 6px;
+}
+
+.tg-cell-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tg-cell-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono, monospace);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.tg-cell.is-active .tg-cell-index {
+  background: color-mix(in srgb, var(--theme-accent) 20%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--theme-accent) 55%, var(--border));
+  color: var(--text-1);
+}
+
+.tg-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex: none;
+  background: #10b981;
+}
+
+.tg-status-dot.is-exited {
+  background: #f59e0b;
+}
+
+.tg-status-dot.is-idle {
+  background: #3b82f6;
+}
+
+.tg-cell-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: text;
+}
+
+.tg-cell-title-input {
+  width: 132px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid var(--theme-accent);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: 11px;
+  outline: none;
+}
+
+.tg-cell-shell-tag {
+  font-size: 9.5px;
+  font-weight: 600;
+  font-family: var(--mono, monospace);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  text-transform: uppercase;
+  flex: none;
+}
+
+.tg-cell-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  opacity: 0.72;
+  transition: opacity 110ms ease;
+}
+
+.tg-cell:hover .tg-cell-actions,
+.tg-cell.is-active .tg-cell-actions {
+  opacity: 1;
+}
+
+.tg-cell-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.tg-cell-btn:hover {
+  background: color-mix(in srgb, var(--text-1) 8%, transparent);
+  color: var(--text-1);
+}
+
+.tg-cell-btn.is-warn {
+  color: #d97706;
+}
+
+.tg-cell-btn.is-danger:hover {
+  background: color-mix(in srgb, var(--danger, #dc2626) 14%, transparent);
+  color: var(--danger, #dc2626);
+}
+
+/* xterm.js Canvas Container —— 仅画布内景跟随 xtermTheme.background */
+.tg-xterm-host {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  padding: 6px 8px 4px;
+  background: var(--tg-xterm-bg, var(--surface-1));
+  overflow: hidden;
+  user-select: text;
+}
+
+.tg-xterm-host .xterm {
+  width: 100%;
+  height: 100%;
+}
+
+.tg-xterm-host .xterm-viewport {
+  scrollbar-width: thin;
+}
+
+/* 中文 IME 预输入浮层跟随当前终端画布主题与强调色下划线，替代 xterm 默认黑底白字硬编码 */
+.tg-xterm-host .xterm .xterm-helpers {
+  z-index: 20;
+}
+
+.tg-xterm-host .xterm .composition-view {
+  background: var(--tg-xterm-bg, var(--surface-1));
+  color: var(--tg-xterm-fg, var(--text-1));
+  border-bottom: 1.5px solid var(--theme-accent, #2563eb);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--text-1) 14%, transparent);
+  padding: 0 2px;
+  border-radius: 2px;
+  z-index: 21;
+}
+
+/* ── Bottom Micro Status Bar ───────────────────────────────────────────── */
+
+.tg-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 24px;
+  padding: 0 12px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  font-size: 10.5px;
+  color: var(--text-3);
+  flex: none;
+}
+
+.tg-statusbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tg-cwd-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--mono, monospace);
+  font-size: 10.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 440px;
+}
+
+.tg-cwd-btn:hover {
+  color: var(--text-1);
+}

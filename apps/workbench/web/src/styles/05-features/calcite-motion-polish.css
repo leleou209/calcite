@@ -1,0 +1,218 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Calcite Hardware-Accelerated Micro-Animations, Welcome Studio & Zen Focus
+   Wave 3 Track W3-A — 100% pure var(--*, ...) tokens, ZERO bare hex,
+   dark glareWhite === 0, full prefers-reduced-motion compliance.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes calcite-surface-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes calcite-menu-pop {
+  from { opacity: 0; transform: scale(0.97) translateY(-2px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes calcite-drawer-slide {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes calcite-tab-underline {
+  from { transform: scaleX(0.3); opacity: 0.4; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes calcite-welcome-stagger {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes calcite-edge-flow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ─── Surface, Menu, Drawer & Active Tab Micro-Motion ─── */
+.doc-surface,
+.editor-office-pane,
+.ide-editor-pane {
+  animation: calcite-surface-enter calc(160ms * var(--fx-motion-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.resource-context-menu,
+.wb-tab-ctx-menu {
+  transform-origin: top left;
+  animation: calcite-menu-pop calc(120ms * var(--fx-motion-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.doc-md-toc,
+.office-ebook-toc,
+.office-pdf-editor,
+.office-pdf-inspector,
+.canvas-nodes-drawer {
+  animation: calcite-drawer-slide calc(160ms * var(--fx-motion-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.editor-doc-tab { position: relative; }
+.editor-doc-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 8px; right: 8px; bottom: 0; height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--accent-solid);
+  transform-origin: center;
+  animation: calcite-tab-underline calc(180ms * var(--fx-motion-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.react-flow__edge.animated path,
+.calcite-edge-flowing path {
+  animation: calcite-edge-flow calc(900ms * var(--fx-motion-scale, 1)) linear infinite;
+}
+
+/* ─── Flagship Editor Welcome Studio ─── */
+.editor-welcome-studio-card {
+  width: min(740px, 100%);
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 26px 26px 24px;
+  border-radius: var(--ui-radius-card, 12px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  box-shadow: var(--node-shadow);
+}
+.editor-welcome-hero {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+}
+.editor-welcome-section { display: flex; flex-direction: column; gap: 8px; }
+.editor-welcome-section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11.5px; font-weight: 600; color: var(--text-2); padding: 0 2px;
+}
+.editor-welcome-recent-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.editor-welcome-recent-chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 220px;
+  padding: 5px 9px; border-radius: var(--ui-radius-control, 8px);
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-1);
+  font-size: 11.5px; cursor: pointer;
+  transition:
+    background calc(140ms * var(--fx-motion-scale, 1)) ease,
+    border-color calc(140ms * var(--fx-motion-scale, 1)) ease,
+    transform calc(140ms * var(--fx-motion-scale, 1)) ease;
+}
+.editor-welcome-recent-chip:hover {
+  background: var(--surface-hover); border-color: var(--accent-border); transform: translateY(-1px);
+}
+.editor-welcome-recent-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.editor-welcome-tpl-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px;
+}
+@container editor-welcome (max-width: 640px) {
+  .editor-welcome-tpl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container editor-welcome (max-width: 440px) {
+  .editor-welcome-studio-card { padding: 16px 14px; gap: 12px; }
+  .editor-welcome-tpl-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .editor-welcome-tpl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.editor-tpl-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  min-width: 0;
+  padding: 11px 12px; border-radius: var(--ui-radius-control, 8px);
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-1);
+  text-align: left; cursor: pointer;
+  animation: calcite-welcome-stagger calc(180ms * var(--fx-motion-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--tpl-idx, 0) * 26ms * var(--fx-motion-scale, 1));
+  transition:
+    background calc(140ms * var(--fx-motion-scale, 1)) ease,
+    border-color calc(140ms * var(--fx-motion-scale, 1)) ease,
+    transform calc(140ms * var(--fx-motion-scale, 1)) ease,
+    box-shadow calc(140ms * var(--fx-motion-scale, 1)) ease;
+}
+.editor-tpl-card:hover:not(:disabled) {
+  background: var(--surface-hover); border-color: var(--accent-border);
+  transform: translateY(-2px); box-shadow: var(--node-shadow);
+}
+.editor-tpl-card:focus-visible,
+.editor-welcome-recent-chip:focus-visible,
+.editor-welcome-action:focus-visible {
+  outline: 2px solid var(--accent-solid); outline-offset: 1px;
+}
+.editor-tpl-card:disabled { opacity: 0.6; cursor: progress; }
+.editor-tpl-card-top {
+  width: 100%; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+}
+.editor-tpl-path {
+  min-width: 0; font-size: 10.5px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.editor-tpl-title { font-size: 12.5px; font-weight: 600; color: var(--text-1); word-break: keep-all; overflow-wrap: break-word; }
+.editor-tpl-desc { font-size: 11px; color: var(--text-2); line-height: 1.4; overflow-wrap: break-word; }
+
+/* ─── Zen Focus Mode (Alt+Z / Esc) ─── */
+.editor-wb-surface.is-zen-focus {
+  position: fixed; inset: 0; z-index: 60; background: var(--surface-0);
+}
+html[data-desktop="true"] .editor-wb-surface.is-zen-focus {
+  top: 38px;
+  border-top: 1px solid var(--border);
+}
+.editor-wb-surface.is-zen-focus .editor-doc-strip,
+.editor-wb-surface.is-zen-focus .editor-new-file-bar {
+  display: none;
+}
+.editor-wb-surface.is-zen-focus .doc-md-preview-inner,
+.editor-wb-surface.is-zen-focus .office-word-page,
+.editor-wb-surface.is-zen-focus .office-ebook-page {
+  max-width: 820px; margin-left: auto; margin-right: auto;
+}
+.editor-zen-exit-pill {
+  position: fixed; bottom: 18px; right: 20px; z-index: 65;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface-2) 88%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--text-1); font-size: 11.5px; font-weight: 500;
+  cursor: pointer; box-shadow: var(--node-shadow);
+  transition:
+    background calc(140ms * var(--fx-motion-scale, 1)) ease,
+    border-color calc(140ms * var(--fx-motion-scale, 1)) ease,
+    transform calc(140ms * var(--fx-motion-scale, 1)) ease;
+}
+.editor-zen-exit-pill:hover {
+  background: var(--surface-hover); border-color: var(--accent-border); transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc-surface, .editor-office-pane, .ide-editor-pane,
+  .resource-context-menu, .wb-tab-ctx-menu,
+  .doc-md-toc, .office-ebook-toc, .office-pdf-editor, .office-pdf-inspector, .canvas-nodes-drawer,
+  .editor-doc-tab.is-active::after, .editor-tpl-card, .editor-welcome-recent-chip, .editor-zen-exit-pill,
+  .react-flow__edge.animated path, .calcite-edge-flowing path {
+    animation: none !important; transition: none !important;
+  }
+  .editor-tpl-card:hover:not(:disabled),
+  .editor-welcome-recent-chip:hover,
+  .editor-zen-exit-pill:hover {
+    transform: none !important;
+  }
+}
+[data-fx-motion="reduced"] .doc-surface,
+[data-fx-motion="reduced"] .editor-office-pane,
+[data-fx-motion="reduced"] .ide-editor-pane,
+[data-fx-motion="reduced"] .resource-context-menu,
+[data-fx-motion="reduced"] .wb-tab-ctx-menu,
+[data-fx-motion="reduced"] .doc-md-toc,
+[data-fx-motion="reduced"] .office-ebook-toc,
+[data-fx-motion="reduced"] .office-pdf-editor,
+[data-fx-motion="reduced"] .office-pdf-inspector,
+[data-fx-motion="reduced"] .canvas-nodes-drawer,
+[data-fx-motion="reduced"] .editor-doc-tab.is-active::after,
+[data-fx-motion="reduced"] .editor-tpl-card,
+[data-fx-motion="reduced"] .editor-welcome-recent-chip,
+[data-fx-motion="reduced"] .editor-zen-exit-pill,
+[data-fx-motion="reduced"] .react-flow__edge.animated path,
+[data-fx-motion="reduced"] .calcite-edge-flowing path {
+  animation: none !important; transition: none !important;
+}
+[data-fx-motion="reduced"] .editor-tpl-card:hover:not(:disabled),
+[data-fx-motion="reduced"] .editor-welcome-recent-chip:hover,
+[data-fx-motion="reduced"] .editor-zen-exit-pill:hover {
+  transform: none !important;
+}

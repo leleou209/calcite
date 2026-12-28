@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "piVersion": "1.12.0",
+  "totalProviders": 44,
+  "totalModels": 1767,
+  "apis": [
+    "anthropic-messages",
+    "azure-openai-responses",
+    "bedrock-converse-stream",
+    "google-generative-ai",
+    "google-interactions",
+    "google-vertex",
+    "mistral-conversations",
+    "openai-codex-responses",
+    "openai-completions",
+    "openai-responses",
+    "pi-messages"
+  ],
+  "oauthProviders": [
+    "anthropic",
+    "github-copilot",
+    "google-ai-ultra",
+    "kimi-coding",
+    "meta",
+    "openai",
+    "openai-codex",
+    "openrouter",
+    "radius",
+    "xai"
+  ],
+  "providers": {
+    "amazon-bedrock": {
+      "modelCount": 209,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "bedrock-converse-stream"
+      ]
+    },
+    "ant-ling": {
+      "modelCount": 5,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "anthropic": {
+      "modelCount": 18,
+      "oauth": true,
+      "apiKey": true,
+      "apis": [
+        "anthropic-messages"
+      ],
+      "modelIds": [
+        "claude-fable-5",
+        "claude-fable-5-1",
+        "claude-fable-5-2",
+        "claude-haiku-4-5",
+        "claude-haiku-4-5-20251001",
+        "claude-haiku-5-5",
+        "claude-opus-4-5",
+        "claude-opus-4-5-20251101",
+        "claude-opus-4-6",
+        "claude-opus-4-7",
+        "claude-opus-4-8",
+        "claude-opus-5",
+        "claude-opus-5-5",
+        "claude-opus-5-6",
+        "claude-sonnet-4-6",
+        "claude-sonnet-5",
+        "claude-sonnet-5-5",
+        "claude-sonnet-5-6"
+      ]
+    },
+    "azure": {
+      "modelCount": 40,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "azure-openai-responses",
+        "openai-completions"
+      ]
+    },
+    "baseten": {
+      "modelCount": 16,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "cerebras": {
+      "modelCount": 3,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "cloudflare-ai-gateway": {
+      "modelCount": 52,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "anthropic-messages",
+        "openai-completions",
+        "openai-responses"
+      ]
+    },
+    "cloudflare-workers-ai": {
+      "modelCount": 14,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "deepseek": {
+      "modelCount": 2,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ],
+      "modelIds": [
+        "deepseek-flash",
+        "deepseek-v4-pro"
+      ]
+    },
+    "fireworks": {
+      "modelCount": 75,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "anthropic-messages",
+        "openai-completions"
+      ]
+    },
+    "github-copilot": {
+      "modelCount": 32,
+      "oauth": true,
+      "apiKey": true,
+      "apis": [
+        "anthropic-messages",
+        "openai-completions",
+        "openai-responses"
+      ]
+    },
+    "google": {
+      "modelCount": 25,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "google-generative-ai"
+      ],
+      "modelIds": [
+        "deep-research-max-preview-04-2026",
+        "deep-research-preview-04-2026",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-pro",
+        "gemini-3-flash-preview",
+        "gemini-3.1-flash-lite",
+        "gemini-3.1-pro-preview",
+        "gemini-3.1-pro-preview-customtools",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash",
+        "gemini-3.7-flash",
+        "gemini-3.8-flash",
+        "gemini-4-argon",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
+        "gemini-flash-latest",
+        "gemini-flash-lite-latest",
+        "gemini-helium",
+        "gemini-pro-latest",
+        "gemini-robotics-er-2-preview",
+        "gemma-4-26b-a4b-it",
+        "gemma-4-31b-it"
+      ]
+    },
+    "google-ai-ultra": {
+      "modelCount": 5,
+      "oauth": true,
+      "apiKey": false,
+      "apis": [
+        "google-interactions"
+      ],
+      "modelIds": [
+        "gemini-3.5-flash-lite",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen",
+        "gemini-4-neon",
+        "gemini-helium"
+      ]
+    },
+    "google-vertex": {
+      "modelCount": 14,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "google-vertex"
+      ]
+    },
+    "groq": {
+      "modelCount": 4,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "huggingface": {
+      "modelCount": 95,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "kimi-coding": {
+      "modelCount": 7,
+      "oauth": true,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "meta": {
+      "modelCount": 6,
+      "oauth": true,
+      "apiKey": true,
+      "apis": [
+        "openai-responses"
+      ]
+    },
+    "minimax": {
+      "modelCount": 7,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "anthropic-messages"
+      ]
+    },
+    "minimax-cn": {
+      "modelCount": 7,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "anthropic-messages"
+      ]
+    },
+    "mistral": {
+      "modelCount": 24,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "mistral-conversations"
+      ]
+    },
+    "moonshotai": {
+      "modelCount": 6,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "moonshotai-cn": {
+      "modelCount": 6,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "nvidia": {
+      "modelCount": 13,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "openai": {
+      "modelCount": 39,
+      "oauth": true,
+      "apiKey": true,
+      "apis": [
+        "openai-responses"
+      ],
+      "modelIds": [
+        "chat-latest",
+        "gpt-4.1",
+        "gpt-4.1-mini",
+        "gpt-4o",
+        "gpt-4o-2024-08-06",
+        "gpt-4o-2024-11-20",
+        "gpt-4o-mini",
+        "gpt-5.1",
+        "gpt-5.2",
+        "gpt-5.2-pro",
+        "gpt-5.3-codex",
+        "gpt-5.4",
+        "gpt-5.4-mini",
+        "gpt-5.4-nano",
+        "gpt-5.4-pro",
+        "gpt-5.5",
+        "gpt-5.5-pro",
+        "gpt-5.6-cyber",
+        "gpt-5.6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-6-astra",
+        "gpt-6-astra-healthcare",
+        "gpt-6-cyber",
+        "gpt-6-luna",
+        "gpt-6-luna-healthcare",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.1-sol-healthcare",
+        "gpt-6.1-terra",
+        "gpt-6.1-terra-healthcare",
+        "gpt-6.2-astra",
+        "gpt-6.2-astra-healthcare",
+        "gpt-6.2-sol",
+        "gpt-6.2-sol-healthcare",
+        "gpt-6.3-astra",
+        "gpt-6.3-astra-healthcare",
+        "gpt-daybreak-blue-latest",
+        "gpt-daybreak-red-latest"
+      ]
+    },
+    "openai-codex": {
+      "modelCount": 11,
+      "oauth": true,
+      "apiKey": false,
+      "apis": [
+        "openai-codex-responses"
+      ],
+      "modelIds": [
+        "gpt-5.6-luna",
+        "gpt-5.6-sol",
+        "gpt-5.6-terra",
+        "gpt-6-astra",
+        "gpt-6-luna",
+        "gpt-6-sol",
+        "gpt-6.1-sol",
+        "gpt-6.1-terra",
+        "gpt-6.2-astra",
+        "gpt-6.2-sol",
+        "gpt-6.3-astra"
+      ]
+    },
+    "opencode": {
+      "modelCount": 95,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "anthropic-messages",
+        "google-generative-ai",
+        "openai-completions",
+        "openai-responses"
+      ]
+    },
+    "opencode-go": {
+      "modelCount": 34,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "anthropic-messages",
+        "google-generative-ai",
+        "openai-completions",
+        "openai-responses"
+      ]
+    },
+    "openrouter": {
+      "modelCount": 435,
+      "oauth": true,
+      "apiKey": true,
+      "apis": [
+        "anthropic-messages",
+        "openai-completions"
+      ]
+    },
+    "qwen-token-plan": {
+      "modelCount": 21,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "qwen-token-plan-cn": {
+      "modelCount": 21,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "qwen-token-plan-individual": {
+      "modelCount": 13,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "qwen-token-plan-individual-cn": {
+      "modelCount": 13,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "radius": {
+      "modelCount": 43,
+      "oauth": true,
+      "apiKey": true,
+      "apis": [
+        "pi-messages"
+      ]
+    },
+    "together": {
+      "modelCount": 22,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "typesafe": {
+      "modelCount": 0,
+      "oauth": false,
+      "apiKey": true,
+      "apis": []
+    },
+    "vercel-ai-gateway": {
+      "modelCount": 313,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "anthropic-messages"
+      ]
+    },
+    "xai": {
+      "modelCount": 4,
+      "oauth": true,
+      "apiKey": true,
+      "apis": [
+        "openai-responses"
+      ]
+    },
+    "xiaomi": {
+      "modelCount": 3,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "xiaomi-token-plan-ams": {
+      "modelCount": 3,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "xiaomi-token-plan-cn": {
+      "modelCount": 3,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "xiaomi-token-plan-sgp": {
+      "modelCount": 3,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "zai": {
+      "modelCount": 3,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    },
+    "zai-coding-cn": {
+      "modelCount": 3,
+      "oauth": false,
+      "apiKey": true,
+      "apis": [
+        "openai-completions"
+      ]
+    }
+  }
+}

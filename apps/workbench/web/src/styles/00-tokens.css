@@ -1,0 +1,103 @@
+@import "@xyflow/react/dist/style.css";
+
+/* calcite workbench — 暖纸明镜（Warm Calcite × Dify Unified Light Studio） */
+@font-face { font-family: "EF Sans"; src: url("/assets/fonts/HarmonyOS_Sans_SC_Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "EF Sans"; src: url("/assets/fonts/HarmonyOS_Sans_SC_Medium.woff2") format("woff2"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "EF Sans"; src: url("/assets/fonts/HarmonyOS_Sans_SC_Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "EF Sans"; src: url("/assets/fonts/HarmonyOS_Sans_SC_Black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  accent-color: var(--accent-solid);
+  /* 全站主题变量默认值（晴空淡蓝；水合前即与 sky-blue 冷中性表面/边框严格对齐，避免暖纸闪烁） */
+  --calcite-canvas-bg: #EAF2FB;
+  --calcite-dot-color: #8FAAC8;
+  --calcite-topbar-bg: #F4F8FD;
+  --theme-accent: #2563EB;
+
+  /* 晴空冷中性语义基线（背景随主题变量联动，保留 --canvas-bg/--canvas-dot 兼容基线） */
+  --shell-bg: var(--calcite-canvas-bg, #EAF2FB);
+  --topbar-bg: var(--calcite-topbar-bg, #F4F8FD);
+  --drawer-bg: var(--calcite-topbar-bg, #F4F8FD);
+  --console-bg: var(--calcite-topbar-bg, #F4F8FD);
+  --surface-0: var(--calcite-canvas-bg, #EAF2FB);
+  --surface-1: #FFFFFF;
+  --surface-2: #F3F7FC;
+  --surface-3: var(--surface-hover, #E6EEF7);
+  --surface-hover: color-mix(in oklab, var(--text-1) 5.5%, var(--surface-2));
+  --scrollbar-thumb: color-mix(in oklab, var(--text-3) 44%, transparent);
+  --scrollbar-thumb-hover: color-mix(in oklab, var(--text-2) 66%, transparent);
+  --editor-hl-keyword: #9A4A00;
+  --editor-hl-string: #0F7A4D;
+  --editor-hl-number: #7C3AED;
+  --editor-hl-fn: #1D4ED8;
+  --editor-hl-prop: #B45309;
+  --border: #D3DFEE;
+  --border-strong: #B5C7DD;
+  --text-1: #17171A;
+  --text-2: #4E5663;
+  --text-3: #636E7E;
+  --brand-badge-bg: #17171A;
+  --brand-badge-fg: #F5CE00;
+  --primary-bg: #17171A;
+  --primary-fg: #FFFDF9;
+  --accent: var(--theme-accent, #2563EB);
+  --accent-solid: var(--theme-accent, #2563EB);
+  --accent-on-solid: #FFFFFF;
+  --accent-soft: color-mix(in srgb, var(--theme-accent, #2563EB) 13%, var(--surface-1));
+  --accent-border: color-mix(in srgb, var(--theme-accent, #2563EB) 42%, var(--border));
+  --accent-ink: color-mix(in srgb, var(--theme-accent, #2563EB) 78%, var(--text-1));
+  --accent-glow: color-mix(in srgb, var(--theme-accent, #2563EB) 22%, transparent);
+  --warn-ink: #9A5B00;
+  --pill-bg: #F3F7FC;
+  /* Legacy compat vars (actual canvas uses --calcite-canvas-bg / --calcite-dot-color first) */
+  --canvas-bg: #F2EFE6;
+  --canvas-dot: #D5CEBE;
+  --edge-default: #9BAAC0;
+  --node-bg: #FFFFFF;
+  --node-border: #D3DFEE;
+  --node-border-hover: #B5C7DD;
+  --node-shadow: 0 2px 8px rgba(23, 23, 26, 0.05), 0 1px 2px rgba(23, 23, 26, 0.04);
+  --node-shadow-hover: 0 10px 26px rgba(23, 23, 26, 0.10);
+  --node-text-1: #17171A;
+  --node-text-2: #4E5663;
+  --node-chip-bg: #F3F7FC;
+  --node-chip-border: #D3DFEE;
+  --node-preview-bg: #F4F8FD;
+  --node-divider: #E6EEF7;
+  --handle-color: #8FAAC8;
+  --float-bg: rgba(255, 255, 255, 0.92);
+  --float-border: #D3DFEE;
+  --float-fg: #17171A;
+  --float-muted: #636E7E;
+  --float-hover: color-mix(in oklab, var(--text-1) 5.5%, var(--surface-2));
+
+  /* 旧变量名保持兼容（与晴空冷中性默认值同步；文字警示色统一走 --warn-ink） */
+  --yellow: #EAB308;
+  --ink: #17171A;
+  --ink-2: #24211D;
+  --ink-3: #2E2A24;
+  --paper: #EAF2FB;
+  --paper-2: #F4F8FD;
+  --white: #FFFFFF;
+  --line: #D3DFEE;
+  --line-2: color-mix(in oklab, var(--border) 55%, var(--surface-1));
+  --gray-1: #636E7E;
+  --gray-2: #B5C7DD;
+  --gray-3: #4E5663;
+  --green: #059669;
+  --blue: #2563EB;
+  --red: #DC2626;
+  --coral: #EF4444;
+  --violet: #7C3AED;
+  --sans: "Inter", "EF Sans", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --wide: "DIN Condensed", "Arial Narrow", "EF Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  /* 彻底废除 45° 斜切角 */
+  --cut: none;
+  --cut-sm: none;
+  --rail: 0px;
+  --top: 38px;
+  --foot: 0px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}

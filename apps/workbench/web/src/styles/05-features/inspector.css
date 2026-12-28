@@ -1,0 +1,1113 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Per-Class Node Visual Identity（全类统一骨架 × 语义色带识别）
+   - 外壳圆角、顶栏骨架、背景 Token 与 5 态执行环全类统一（含 shape="media" 图片节点展开/折叠完全一致）
+   - 节点大类通过顶栏色带、图标色彩及主体专用工作区（取景器/胶片孔/终端代码块/笔记本/闸门）区分
+   ═══════════════════════════════════════════════════════════════════════ */
+.calcite-flow-node-card {
+  border: 1px solid var(--node-border, #DDD6C5);
+  box-shadow: var(--node-shadow, 0 6px 18px rgba(58, 48, 24, 0.08));
+}
+/* 画布节点内图片禁止浏览器原生幽灵拖拽，确保直接拖动图片卡片可流畅位移节点而非误触复制 */
+.calcite-flow-node-card img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.calcite-node[data-node-class="resource"]:not(.shape-compact) {
+  position: relative;
+  background-color: var(--node-bg);
+}
+.calcite-node[data-node-class="resource"]:not(.shape-compact) > .calcite-node-clip {
+  padding-left: 3.5px;
+  box-sizing: border-box;
+}
+.calcite-node[data-node-class="resource"]:not(.shape-compact) > .calcite-node-clip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3.5px;
+  background: #0EA5E9;
+  pointer-events: none;
+  z-index: 1;
+}
+.calcite-node[data-node-class="delivery"]:not(.shape-compact) {
+  background-color: var(--node-bg);
+}
+.calcite-node[data-node-class="agent"]:not(.shape-compact) {
+  background-color: var(--node-bg);
+}
+.calcite-node[data-node-class="verifier"]:not(.shape-compact) {
+  background-color: var(--node-bg);
+}
+.calcite-node[data-node-class="media_image"]:not(.shape-compact) {
+  background-color: var(--node-bg);
+}
+.calcite-viewfinder-canvas {
+  background-color: #171422;
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.13) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.calcite-viewfinder-canvas .vf-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgba(196, 181, 253, 0.85);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.calcite-viewfinder-canvas .vf-corner.tl { top: 6px; left: 6px; border-top-width: 2px; border-left-width: 2px; }
+.calcite-viewfinder-canvas .vf-corner.tr { top: 6px; right: 6px; border-top-width: 2px; border-right-width: 2px; }
+.calcite-viewfinder-canvas .vf-corner.bl { bottom: 6px; left: 6px; border-bottom-width: 2px; border-left-width: 2px; }
+.calcite-viewfinder-canvas .vf-corner.br { bottom: 6px; right: 6px; border-bottom-width: 2px; border-right-width: 2px; }
+.calcite-node[data-node-class="media_video"]:not(.shape-compact) {
+  background-color: var(--node-bg);
+}
+.calcite-film-sprockets {
+  height: 6px;
+  flex: none;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #271729 0px,
+      #271729 7px,
+      #FCE7F3 7px,
+      #FCE7F3 13px,
+      #271729 13px,
+      #271729 20px
+    );
+}
+.calcite-film-sprockets.bottom {
+  opacity: 0.92;
+}
+.calcite-node[data-node-class="bundle_ops"]:not(.shape-compact) {
+  background-color: var(--node-bg);
+}
+.calcite-node[data-node-class="bundle_ops"][data-bundle-mode="switch"]:not(.shape-compact) {
+  background-color: var(--node-bg);
+}
+.calcite-node[data-node-class="knowledge"]:not(.shape-compact) {
+  background-color: var(--node-bg);
+}
+.calcite-node[data-node-class="knowledge"]:not(.shape-compact) > .calcite-node-clip {
+  padding-left: 4px;
+  box-sizing: border-box;
+}
+.calcite-node[data-node-class="knowledge"]:not(.shape-compact) > .calcite-node-clip::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #D97706 0%, #B45309 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.calcite-notebook-list {
+  background-color: color-mix(in srgb, #D97706 5%, var(--surface-2, #FEFBF0));
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 23px,
+    rgba(180, 83, 9, 0.08) 23px,
+    rgba(180, 83, 9, 0.08) 24px
+  );
+}
+.calcite-node[data-node-class="script"]:not(.shape-compact) {
+  background-color: var(--node-bg);
+}
+.calcite-node[data-node-class="gate"]:not(.shape-compact) {
+  background-color: var(--node-bg);
+}
+.calcite-gate-hazard-bar {
+  height: 4px;
+  flex: none;
+  background: repeating-linear-gradient(
+    -45deg,
+    #F97316 0 7px,
+    #FFEDD5 7px 14px
+  );
+  opacity: 0.9;
+}
+.calcite-gate-hazard-bar.bottom {
+  opacity: 0.85;
+}
+.calcite-node-collapse-btn:hover {
+  background: color-mix(in srgb, var(--text-1, #17171A) 10%, transparent) !important;
+  color: var(--text-1, #17171A) !important;
+}
+.calcite-node[data-node-class="chamber"]:not(.shape-compact) {
+  background-color: var(--node-bg);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Unified 5-State Pipeline Execution Chrome（全类统一 5 态执行环 · 琥珀金运行态 × 钴蓝选中环）
+   ═══════════════════════════════════════════════════════════════════════ */
+.calcite-node.selected:not([data-run-state="running"]):not([data-run-state="waiting"]):not([data-run-state="failed"]) {
+  border-color: var(--accent-solid) !important;
+  box-shadow: 0 0 0 3.5px var(--accent-glow), 0 12px 28px color-mix(in srgb, var(--accent-solid) 16%, transparent) !important;
+}
+.calcite-node.selected[data-run-state="running"],
+.calcite-node.selected[data-run-state="waiting"],
+.calcite-node.selected[data-run-state="failed"] {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 3px;
+}
+.react-flow__node.run-running .calcite-flow-node-card {
+  border: 2px solid #D97706 !important;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.26), 0 14px 32px rgba(217, 119, 6, 0.20) !important;
+}
+.react-flow__node.run-complete .calcite-flow-node-card {
+  border: 1.5px solid #10B981 !important;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.16), var(--node-shadow, 0 8px 20px rgba(16, 185, 129, 0.10)) !important;
+}
+.react-flow__node.run-waiting .calcite-flow-node-card {
+  border: 2px solid #EA580C !important;
+  box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.22), 0 12px 28px rgba(234, 88, 12, 0.14) !important;
+}
+.react-flow__node.run-failed .calcite-flow-node-card {
+  border: 2px solid #EF4444 !important;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.20), 0 12px 28px rgba(239, 68, 68, 0.14) !important;
+}
+.react-flow__node.run-pending .calcite-flow-node-card,
+.react-flow__node.run-skipped .calcite-flow-node-card {
+  opacity: 0.62;
+}
+/* 管理位（AI 助手 / 指挥官）不跟生产节点的琥珀/翠绿/红色状态边框，
+   始终保留自己的特征色整环；忙碌时环加粗并向外发同色光。 */
+.react-flow__node .calcite-node.calcite-flow-node-card.is-management[data-management="true"] {
+  border-width: 2.5px !important;
+  border-style: solid !important;
+  border-color: var(--management-ring, #7C3AED) !important;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--management-ring, #7C3AED) 18%, transparent),
+    0 10px 22px color-mix(in srgb, var(--management-ring, #7C3AED) 16%, transparent) !important;
+}
+.react-flow__node .calcite-node.calcite-flow-node-card.is-management.is-management-busy[data-management="true"] {
+  border-width: 3px !important;
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--management-ring, #7C3AED) 26%, transparent),
+    0 0 28px color-mix(in srgb, var(--management-ring, #7C3AED) 58%, transparent),
+    0 12px 26px color-mix(in srgb, var(--management-ring, #7C3AED) 22%, transparent) !important;
+}
+.calcite-node.is-management.selected {
+  outline: 2px solid color-mix(in srgb, var(--management-ring, #7C3AED) 52%, #FFFFFF);
+  outline-offset: 4px;
+}
+
+/* 运行中卡片顶部不确定琥珀金流光进度条 */
+.calcite-node-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  overflow: hidden;
+  background: rgba(245, 158, 11, 0.18);
+  pointer-events: none;
+  z-index: 6;
+}
+.calcite-node-progress-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 44%;
+  background: linear-gradient(90deg, transparent 0%, #F59E0B 30%, #FCD34D 55%, #D97706 80%, transparent 100%);
+  animation: calcite-progress-shimmer 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes calcite-progress-shimmer {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(330%); }
+}
+
+/* 5 态连线动画：传输中琥珀金滚动虚线 / 已通过翠绿实线 / 人工阻塞珊瑚虚线 / 失败朱红 */
+@keyframes calcite-edge-march {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+.react-flow__edge.edge-flow-flowing .react-flow__edge-path {
+  stroke: #D97706 !important;
+  stroke-width: 2.6px !important;
+  stroke-dasharray: 8 6 !important;
+  animation: calcite-edge-march 0.55s linear infinite !important;
+}
+.react-flow__edge.edge-flow-traversed .react-flow__edge-path {
+  stroke: #10B981 !important;
+  stroke-width: 2.2px !important;
+  stroke-dasharray: none !important;
+  animation: none !important;
+}
+.react-flow__edge.edge-flow-blocked .react-flow__edge-path {
+  stroke: #EA580C !important;
+  stroke-width: 2.2px !important;
+  stroke-dasharray: 6 5 !important;
+}
+.react-flow__edge.edge-flow-failed .react-flow__edge-path {
+  stroke: #EF4444 !important;
+  stroke-width: 2.2px !important;
+}
+.react-flow__edge.edge-flow-pending .react-flow__edge-path {
+  opacity: 0.45;
+}
+
+/* 纯图标悬浮节点快捷条（30×30 圆角独立按钮） */
+.calcite-quickbar-icon-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  box-shadow: 0 3px 10px rgba(23, 23, 26, 0.10);
+  transition:
+    transform 0.14s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+.calcite-quickbar-icon-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  pointer-events: none;
+}
+.calcite-quickbar-icon-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--surface-hover);
+  border-color: var(--accent-border);
+  color: var(--text-1);
+  box-shadow: 0 5px 14px rgba(23, 23, 26, 0.14);
+}
+.calcite-quickbar-icon-btn:active:not(:disabled) {
+  transform: scale(0.93);
+  box-shadow: 0 2px 6px rgba(23, 23, 26, 0.10);
+}
+.calcite-quickbar-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.calcite-quickbar-icon-btn.is-run:hover:not(:disabled) {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-fg);
+  box-shadow: 0 5px 14px rgba(23, 23, 26, 0.22);
+}
+.calcite-quickbar-icon-btn.is-pinned {
+  background: #FEF3C7;
+  border-color: #F59E0B;
+  color: #92400E;
+}
+.calcite-quickbar-icon-btn.is-pinned:hover:not(:disabled) {
+  background: #FDE68A;
+  border-color: #D97706;
+  color: #78350F;
+}
+.calcite-quickbar-icon-btn.is-reset:hover:not(:disabled) {
+  background: #FFF1F2;
+  border-color: #FDA4AF;
+  color: #BE123C;
+}
+.calcite-quickbar-icon-btn.is-primary {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+.calcite-quickbar-icon-btn.is-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-solid) 24%, var(--surface-1));
+  border-color: var(--accent-solid);
+  color: var(--accent-ink);
+}
+
+/* ComfyUI 风格卡片内联直改控件 */
+.calcite-inline-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.calcite-inline-widget-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.calcite-inline-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.calcite-inline-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  border-radius: 6px;
+  padding: 1.5px 6px;
+  font-family: var(--mono, monospace);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.calcite-inline-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--text-1);
+}
+.calcite-inline-pill.active {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-fg);
+}
+.calcite-inline-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  border-radius: 6px;
+  padding: 1px 3px;
+  font-family: var(--mono, monospace);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.calcite-inline-stepper button {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.calcite-inline-stepper button:hover {
+  background: var(--surface-hover);
+}
+.calcite-inline-textarea {
+  width: 100%;
+  resize: none;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 10px;
+  line-height: 1.45;
+  padding: 5px 7px;
+  outline: none;
+  font-family: inherit;
+}
+.calcite-inline-textarea:focus {
+  border-color: var(--accent-solid);
+  background: var(--surface-1);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+.calcite-inline-input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-family: var(--mono, monospace);
+  font-size: 9px;
+  padding: 2px 6px;
+  outline: none;
+}
+.calcite-inline-input:focus {
+  border-color: var(--accent-solid);
+  background: var(--surface-1);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+/* ComfyUI 风格半透明阶段分组底框 */
+.calcite-group-frame {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 16px;
+  border: 1.5px dashed rgba(100, 116, 139, 0.42);
+  background: rgba(100, 116, 139, 0.06);
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.calcite-group-frame-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px 6px;
+  border-bottom: 1px solid rgba(100, 116, 139, 0.14);
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  user-select: none;
+  cursor: grab;
+}
+.calcite-group-frame-head:active {
+  cursor: grabbing;
+}
+.calcite-group-frame-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #334155;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calcite-group-frame-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+.calcite-group-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  padding: 0;
+  cursor: pointer;
+}
+.calcite-group-ungroup-btn {
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #57534E;
+  font-size: 12px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.calcite-group-ungroup-btn:hover {
+  background: #FFFFFF;
+  color: #DC2626;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   UI Layout Standards · 表单控件与面板防漂移规范底座
+   详见 apps/workbench/UI_GUIDELINES.md 与 ui-layout-standards.test.ts
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* 0. 文本输入基线：任何没有显式样式的裸 <input>/<textarea> 自动获得暖纸圆角输入框外观，
+      不再出现浏览器原生的粗黑内凹边框与橙色焦点框。
+      选择器写成 `input:where(...)`，特异性只有一个元素选择器（0,0,1），并且在第 106/108 行的
+      全局 font/background 重置之后，因此表单上下文规则、组件自带 class、内联 style
+      永远可以覆盖它；聚焦只改 border-color（不加 box-shadow 光环），因此 border:none 的内嵌搜索框聚焦时不会冒出多余的框。 */
+input:where(:not([type]), [type="text"], [type="search"], [type="number"], [type="password"], [type="email"], [type="url"], [type="tel"], [type="date"], [type="time"], [type="datetime-local"]),
+textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color .14s ease, box-shadow .14s ease, background .14s ease;
+}
+textarea {
+  min-height: 64px;
+  line-height: 1.5;
+  resize: vertical;
+}
+input:where(:not([type]), [type="text"], [type="search"], [type="number"], [type="password"], [type="email"], [type="url"], [type="tel"], [type="date"], [type="time"], [type="datetime-local"])::placeholder,
+textarea::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+input:where(:not([type]):hover:not(:focus):not(:disabled), [type="text"]:hover:not(:focus):not(:disabled), [type="search"]:hover:not(:focus):not(:disabled), [type="number"]:hover:not(:focus):not(:disabled), [type="password"]:hover:not(:focus):not(:disabled), [type="email"]:hover:not(:focus):not(:disabled), [type="url"]:hover:not(:focus):not(:disabled), [type="tel"]:hover:not(:focus):not(:disabled), [type="date"]:hover:not(:focus):not(:disabled), [type="time"]:hover:not(:focus):not(:disabled), [type="datetime-local"]:hover:not(:focus):not(:disabled)),
+textarea:where(:hover:not(:focus):not(:disabled)) {
+  border-color: var(--border-strong);
+}
+input:where(:not([type]):focus, [type="text"]:focus, [type="search"]:focus, [type="number"]:focus, [type="password"]:focus, [type="email"]:focus, [type="url"]:focus, [type="tel"]:focus, [type="date"]:focus, [type="time"]:focus, [type="datetime-local"]:focus),
+textarea:where(:focus) {
+  border-color: var(--accent-solid);
+}
+input:where(:not([type]):disabled, [type="text"]:disabled, [type="search"]:disabled, [type="number"]:disabled, [type="password"]:disabled, [type="email"]:disabled, [type="url"]:disabled, [type="tel"]:disabled, [type="date"]:disabled, [type="time"]:disabled, [type="datetime-local"]:disabled),
+textarea:where(:disabled) {
+  background: var(--surface-2);
+  color: var(--text-3);
+  cursor: not-allowed;
+}
+/* 组件里大量使用的 className="input" / "textarea" 原先没有任何对应样式（即“裸奔”输入框），在此补齐：
+   与下拉触发器一致的 32px 高、8px 圆角，撑满所在列宽。 */
+.input {
+  width: 100%;
+  height: 32px;
+}
+.textarea {
+  width: 100%;
+  min-height: 64px;
+}
+
+/* 1. 复选框 / 单选框全局隔离：绝不被表单输入框的 width: 100% 与内边距规则污染 */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  min-height: 15px;
+  padding: 0;
+  margin: 0;
+  flex: none;
+  accent-color: var(--accent-solid);
+  cursor: pointer;
+}
+
+/* 2. 满高滚动容器防 Grid 纵向拉伸：任何 flex:1 面板绝不把隐式行拉满视口 */
+.insp-pane,
+.modal-body,
+.focus-col-body {
+  align-content: start;
+}
+
+/* 3. 表单内下拉选择器默认 100% 撑满所属列/容器，消除右侧空白与双列中间裂缝 */
+.field .calcite-select-trigger:not(.compact),
+.insp-pane .calcite-select-trigger:not(.compact),
+.modal-body .calcite-select-trigger:not(.compact),
+.focus-col-body .calcite-select-trigger:not(.compact),
+.io-port-grid-2 .calcite-select-trigger {
+  width: 100%;
+  max-width: 100%;
+}
+.calcite-select-value {
+  text-overflow: ellipsis;
+}
+
+/* 4. 布尔开关字段统一横向一行（左文案、右勾选），严禁上下两行孤立漂移 */
+.field.field-bool {
+  gap: 4px;
+}
+.field-bool-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-1);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color .14s ease, background .14s ease;
+}
+.field-bool-row:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+}
+.field-bool-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-1);
+  line-height: 1.35;
+}
+
+/* 5. NodeIoPane 统一卡片与端口行规范（零内联散装样式、零纵向拉伸） */
+.io-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+.io-summary-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #FAF8F2;
+  border: 1px solid #E4DEC9;
+  flex: none;
+}
+.io-summary-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.io-summary-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #17171A;
+  line-height: 1.35;
+}
+.io-summary-desc {
+  font-size: 11px;
+  color: #7C776B;
+  line-height: 1.4;
+}
+.io-summary-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.io-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: none;
+}
+.io-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.io-section-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #575247;
+  letter-spacing: .01em;
+}
+.io-section-btns {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.io-empty-box {
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px dashed #DFD8C4;
+  font-size: 11.5px;
+  color: #7C776B;
+  line-height: 1.45;
+}
+.io-port-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid #E4DEC9;
+  background: #FFFFFF;
+  flex: none;
+}
+.io-port-card.is-reject {
+  border-color: #FECACA;
+  background: #FFFBFB;
+}
+.io-port-card.is-error {
+  border-color: #FDE68A;
+}
+.io-port-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.io-port-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border-width: 2.5px;
+  border-style: solid;
+  flex: none;
+}
+.io-port-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  box-sizing: border-box;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid #E4DEC9;
+  border-radius: 8px;
+  padding: 0 9px;
+  background: #FAF8F3;
+  color: #17171A;
+}
+.io-port-input-id {
+  flex: none;
+  width: 78px;
+  height: 32px;
+  box-sizing: border-box;
+  font-size: 11px;
+  color: #575247;
+  border: 1px solid #E4DEC9;
+  border-radius: 8px;
+  padding: 0 7px;
+  background: #FAF8F3;
+}
+.io-port-input-desc {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  box-sizing: border-box;
+  font-size: 12px;
+  border: 1px solid #E4DEC9;
+  border-radius: 8px;
+  padding: 0 9px;
+  background: #FFFFFF;
+  color: #17171A;
+}
+.io-port-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+.io-port-desc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.io-check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #575247;
+  white-space: nowrap;
+  flex: none;
+  cursor: pointer;
+  user-select: none;
+}
+.io-wired-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding-top: 2px;
+}
+.io-wired-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #F4F1E8;
+  color: #575247;
+  border: 1px solid #E4DEC9;
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  align-self: flex-start;
+}
+
+/* ── Inspector Theme Overrides (migrated from Inspector.tsx) ── */
+.insp-body .insp-head.clean-head {
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-1);
+}
+.insp-body .insp-inline-title {
+  color: var(--text-1);
+}
+.insp-body .insp-inline-title:hover {
+  border-color: var(--border);
+  background: var(--surface-2);
+}
+.insp-body .insp-inline-title:focus {
+  border-color: var(--theme-accent, #EAB308);
+  background: var(--surface-2);
+}
+.insp-body .insp-save-dot {
+  color: var(--text-2);
+}
+.insp-body .insp-save-dot.saving {
+  color: color-mix(in srgb, #D97706 40%, var(--text-1));
+}
+.insp-body .insp-save-dot.error {
+  color: color-mix(in srgb, #EF4444 42%, var(--text-1));
+}
+.insp-body .field-dirty-bolt {
+  color: #92400E;
+}
+[data-color-scheme="dark"] .insp-body .field-dirty-bolt {
+  color: #FBBF24;
+}
+.insp-body .prim.script {
+  color: color-mix(in srgb, #0D9488 38%, var(--text-1));
+  background: color-mix(in srgb, #0D9488 14%, var(--surface-2));
+  border-color: color-mix(in srgb, #0D9488 42%, var(--border));
+}
+.insp-body .run-error-box {
+  background: color-mix(in srgb, #EF4444 12%, var(--surface-1));
+  border-color: color-mix(in srgb, #EF4444 42%, var(--border));
+  color: var(--text-1);
+}
+.insp-body .run-error-box strong,
+.insp-body .run-error-box b {
+  color: color-mix(in srgb, #EF4444 38%, var(--text-1));
+}
+.insp-body .run-error-box pre {
+  background: var(--surface-2);
+  border-color: color-mix(in srgb, #EF4444 35%, var(--border));
+  color: var(--text-1);
+}
+.insp-body .timetravel-banner {
+  background: color-mix(in srgb, #F59E0B 14%, var(--surface-2));
+  color: var(--text-1);
+}
+
+/* ── Wave UX-2 · Inspector Inheritance Header, Core Override Dot & 2-Line Prefab Tree ── */
+.insp-body .insp-head.clean-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.insp-head-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.inspector-inheritance-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--text-3);
+  padding: 0 2px;
+}
+.inspector-inheritance-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.inspector-inheritance-origin {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.inspector-inheritance-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0 3px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+.inspector-inheritance-pill:hover {
+  color: var(--text-1);
+  background: var(--surface-2);
+}
+.inspector-inheritance-pill.has-overrides {
+  color: var(--accent-ink);
+}
+.inspector-inheritance-pill.has-overrides:hover {
+  background: var(--accent-soft);
+}
+.inspector-factory-micro-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  padding: 0 2px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.35;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+.inspector-factory-micro-link:hover {
+  color: var(--text-1);
+  background: var(--surface-2);
+}
+.inspector-field-override-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-solid);
+  flex: none;
+}
+
+/* ── NodePrefabLinkSection 2-Line Parent-Child Tree ── */
+.prefab-link-section {
+  display: grid;
+  gap: 8px;
+}
+.prefab-link-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.prefab-link-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.prefab-link-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+.prefab-link-badge.is-subflow {
+  color: color-mix(in srgb, var(--violet) 38%, var(--text-1));
+  background: color-mix(in srgb, var(--violet) 14%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--violet) 40%, var(--border));
+}
+.prefab-link-badge.is-variant {
+  color: color-mix(in srgb, var(--blue) 38%, var(--text-1));
+  background: color-mix(in srgb, var(--blue) 14%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--blue) 40%, var(--border));
+}
+.prefab-link-badge.is-updated {
+  padding: 1px 7px;
+  color: color-mix(in srgb, var(--yellow) 45%, var(--text-1));
+  background: color-mix(in srgb, var(--yellow) 16%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--yellow) 45%, var(--border));
+}
+.prefab-link-badge.is-synced {
+  padding: 1px 7px;
+  color: color-mix(in srgb, var(--green) 38%, var(--text-1));
+  background: color-mix(in srgb, var(--green) 14%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--green) 40%, var(--border));
+}
+.prefab-link-badge.is-override {
+  padding: 1px 7px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+.prefab-link-tree {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  font-size: 11.5px;
+}
+.prefab-link-tree-parent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.prefab-link-tree-parent-label {
+  font-weight: 600;
+  color: var(--text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.prefab-link-tree-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  padding: 1px 4px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+.prefab-link-tree-action:hover:not(:disabled) {
+  color: var(--text-1);
+  background: var(--surface-hover);
+}
+.prefab-link-tree-action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.prefab-link-tree-child {
+  position: relative;
+  margin-left: 6px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border-strong);
+  display: grid;
+  gap: 4px;
+}
+.prefab-link-tree-child-summary {
+  font-size: 11px;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+.prefab-link-tree-child-summary.has-overrides {
+  color: var(--text-1);
+  font-weight: 500;
+}
+.prefab-link-override-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.prefab-link-standalone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.prefab-link-standalone-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}

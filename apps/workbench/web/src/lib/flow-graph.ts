@@ -1,0 +1,81 @@
+/**
+ * W5-5 · `@xyflow/react` 统一画布的纯逻辑层（透明门面）。
+ * 核心实现已拆分至 `units/canvas/model/flow-graph-*.ts`（纯 TS，单文件 <= 780 行）。
+ */
+export {
+  FLOW_NODE_COLLAPSED_HEIGHT,
+  FLOW_NODE_HEIGHT,
+  FLOW_NODE_WIDTH,
+  isExecutablePrimitive,
+  quickbarActionsForNode,
+  type BuildFlowGraphInput,
+  type BuildFlowGraphResult,
+  type FlowCategory,
+  type FlowDiffState,
+  type FlowEdgeRunState,
+  type FlowGraphEdge,
+  type FlowGraphNode,
+  type FlowNodeData,
+  type FlowResizeParams,
+  type FlowRunState,
+  type FlowScopeOverlay,
+  type QuickbarActionId,
+  type QuickbarActionSpec,
+  type RailInsertIndicator,
+  type StageHoveredPart,
+} from "../units/canvas/model/flow-graph-types.ts";
+export {
+  GOVERNANCE_LEGEND,
+  analyzeGovernanceOwnership,
+  buildGovernanceOverlayModel,
+  type GovernanceEdgeClassification,
+  type GovernanceEdgeRole,
+  type GovernanceInferenceHint,
+  type GovernanceLegendItem,
+  type GovernanceNodeOwnership,
+  type GovernanceOverlayModel,
+  type GovernanceOwnershipAnalysis,
+  type GovernanceOwnershipBand,
+  type GovernanceOwnershipInput,
+  type GovernanceOwnershipSource,
+} from "../units/canvas/model/flow-graph-governance.ts";
+export {
+  CATEGORY_COLORS,
+  CATEGORY_LABELS,
+  EDGE_KIND_LABELS,
+  PORT_ROLE_COLORS,
+  PORT_ROLE_LABELS,
+  PORT_TYPE_COLORS,
+  categoryForNode,
+  checkPortTypeCompatibility,
+  defaultPortsForNode,
+  edgeKindForOutputPort,
+  edgeKindForSourceHandle,
+  handlesForNode,
+  planAutoInputPortOnConnect,
+  resolveEdgeSourceHandle,
+  resolveEdgeTargetHandle,
+  sourceHandleForEdge,
+  sourceHandleForEdgeKind,
+  type FlowHandleSpec,
+  type PlanAutoInputPortInput,
+  type PlanAutoInputPortResult,
+} from "../units/canvas/model/flow-graph-ports.ts";
+export {
+  buildClassCardMeta,
+  edgeFlowStateFor,
+  emptySummaryForPrimitive,
+  isEdgeActive,
+  previewDiffMaps,
+  runStateFor,
+  runStateLabel,
+  summarizeNodeClassMeta,
+} from "../units/canvas/model/flow-graph-state.ts";
+export { buildFlowGraph } from "../units/canvas/model/flow-graph-builder.ts";
+export {
+  buildHitlPayload,
+  classifyGateKind,
+  pickPendingGate,
+  type HitlKind,
+  type HitlPayload,
+} from "../units/canvas/model/flow-graph-hitl.ts";

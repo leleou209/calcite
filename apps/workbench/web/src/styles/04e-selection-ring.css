@@ -1,0 +1,171 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Selected Node Refinement · Airy Rotating Dashed Halo Ring & Soft Card Focus
+   - Replaces heavy double solid amber frame with a larger, soft, continuously
+     orbiting dashed SVG ring outside the node card & port rails.
+   - Zero hardcoded pure white/black hex; fully token-driven in OKLAB for both
+     light and dark themes (including OLED black & Amber Graphite).
+   - Respects prefers-reduced-motion, [data-fx-motion="reduced"],
+     [data-fx-halo="off"], [data-fx-glow="off"], and large-graph degrade.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@keyframes calcite-selection-ring-orbit {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.calcite-selection-ring {
+  position: absolute;
+  inset: -11px;
+  pointer-events: none;
+  z-index: 0;
+  box-sizing: border-box;
+}
+
+.calcite-selection-ring-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.calcite-selection-ring-dash {
+  fill: none;
+  stroke: color-mix(
+    in oklab,
+    var(--selection-ring-accent, var(--theme-accent, var(--accent-solid))) 48%,
+    transparent
+  );
+  stroke-width: 1.4px;
+  stroke-dasharray: 8 6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  animation: calcite-selection-ring-orbit 2.4s linear infinite;
+  transition: stroke 160ms ease, stroke-opacity 160ms ease;
+}
+
+[data-color-scheme="dark"] .calcite-selection-ring-dash {
+  stroke: color-mix(
+    in oklab,
+    var(--selection-ring-accent, var(--theme-accent, var(--accent-solid))) 54%,
+    transparent
+  );
+}
+
+.calcite-selection-ring.is-editing .calcite-selection-ring-dash {
+  stroke: color-mix(
+    in oklab,
+    var(--selection-ring-accent, var(--theme-accent, var(--accent-solid))) 64%,
+    transparent
+  );
+  stroke-width: 1.5px;
+}
+
+[data-fx-radius="sharp"] .calcite-selection-ring[data-ring-shape="card"] .calcite-selection-ring-dash {
+  rx: 8px;
+  ry: 8px;
+}
+
+[data-fx-radius="medium"] .calcite-selection-ring[data-ring-shape="card"] .calcite-selection-ring-dash {
+  rx: 14px;
+  ry: 14px;
+}
+
+/* ─── Soften inner node card & v2 geometry selection border (no heavy glowing wall) ─── */
+.calcite-node-geo-svg.pass-shaded.is-selected:not(.state-running):not(.state-waiting):not(.state-complete):not(.state-failed):not(.state-editing) .calcite-geo-stroke,
+.calcite-node-geo-svg.pass-shaded.state-selected .calcite-geo-stroke {
+  stroke: color-mix(in oklab, var(--theme-accent, var(--accent-solid)) 42%, var(--node-border));
+  stroke-width: 1.5px;
+  filter: none;
+}
+
+.calcite-node-geo-svg.is-selected .calcite-geo-rail-pod:not(.is-stage-highlighted) {
+  stroke: color-mix(in oklab, var(--theme-accent, var(--accent-solid)) 26%, var(--border-strong));
+}
+
+.calcite-node-geo-svg.is-selected .calcite-geo-bridge-brace-group:not(.is-highlighted) .calcite-geo-bridge-hairline {
+  stroke: color-mix(in oklab, var(--theme-accent, var(--accent-solid)) 26%, var(--border-strong));
+}
+
+.calcite-node.selected:not(.has-v2-geometry):not(.is-management):not([data-run-state="running"]):not([data-run-state="waiting"]):not([data-run-state="failed"]) {
+  border-color: color-mix(in oklab, var(--theme-accent, var(--accent-solid)) 46%, var(--node-border)) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--theme-accent, var(--accent-solid)) 16%, transparent),
+    var(--node-shadow, 0 6px 18px rgba(15, 23, 42, 0.08)) !important;
+}
+
+/* Outer rotating dashed ring replaces harsh solid outlines on selected running/management nodes */
+.calcite-node.selected[data-run-state="running"],
+.calcite-node.selected[data-run-state="waiting"],
+.calcite-node.selected[data-run-state="failed"],
+.calcite-node.is-management.selected {
+  outline: none;
+}
+
+/* Give selected node's floating quickbar clean breathing room above the outer dashed ring */
+.calcite-node.selected > .flow-node-quickbar:not(.quickbar-flipped-bottom) {
+  padding-bottom: 17px !important;
+}
+
+.calcite-node.selected > .flow-node-quickbar.quickbar-flipped-bottom {
+  padding-top: 17px !important;
+}
+
+/* ─── Appearance Preview miniature rotating dashed selection ring ─── */
+.appearance-preview-node-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.appearance-preview-selection-ring {
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.appearance-preview-selection-ring svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.appearance-preview-selection-ring-dash {
+  fill: none;
+  stroke: color-mix(in oklab, var(--preview-accent, var(--theme-accent, var(--accent-solid))) 50%, transparent);
+  stroke-width: 1.35px;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+  animation: calcite-selection-ring-orbit 2.4s linear infinite;
+}
+
+/* ─── Reduced-motion, Soft-FX toggles, and large-graph degrade ─── */
+[data-fx-glow="off"] .calcite-selection-ring-dash,
+[data-fx-glow="off"] .appearance-preview-selection-ring-dash {
+  filter: none !important;
+  stroke: color-mix(
+    in oklab,
+    var(--selection-ring-accent, var(--theme-accent, var(--accent-solid))) 36%,
+    transparent
+  );
+}
+
+[data-fx-halo="off"] .calcite-selection-ring-dash,
+[data-fx-halo="off"] .appearance-preview-selection-ring-dash,
+[data-fx-motion="reduced"] .calcite-selection-ring-dash,
+[data-fx-motion="reduced"] .appearance-preview-selection-ring-dash,
+.calcite-flow-canvas[data-fx-large-degrade="true"] .calcite-selection-ring-dash {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calcite-selection-ring-dash,
+  .appearance-preview-selection-ring-dash {
+    animation: none !important;
+  }
+}

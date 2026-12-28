@@ -1,0 +1,187 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   外观引擎扩展：动态 Logo 渐变变量、滚动条标准与新增 UI 组件风格
+   ([data-ui-style="editorial"] 人文纸本 / [data-ui-style="brutalist"] 反重力线框)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: light;
+  /* Light mode: crisp mineral squircle tile + luminous accent-tinted crystal */
+  --calcite-logo-tile-1: color-mix(in oklab, var(--text-1) 88%, var(--accent) 12%);
+  --calcite-logo-tile-2: color-mix(in oklab, var(--text-1) 96%, var(--calcite-canvas-bg) 4%);
+  --calcite-logo-rim: color-mix(in oklab, var(--accent) 52%, #F5D98E 48%);
+  --calcite-logo-stop-1: color-mix(in oklab, #FFFBF0 78%, var(--accent) 22%);
+  --calcite-logo-stop-2: color-mix(in oklab, #F3D487 58%, var(--accent) 42%);
+  --calcite-logo-stop-3: color-mix(in oklab, var(--accent) 62%, #9A7228 38%);
+  --calcite-logo-core-1: color-mix(in oklab, var(--accent) 34%, #2B2418 66%);
+  --calcite-logo-core-2: color-mix(in oklab, var(--calcite-canvas-bg) 14%, #12100E 86%);
+  --calcite-logo-ridge: color-mix(in oklab, #FFFDF8 76%, var(--accent) 24%);
+}
+
+[data-color-scheme="dark"] {
+  color-scheme: dark;
+  /* Dark mode: elevated mineral tile with crisp rim contrast against pure #000000 OLED */
+  --calcite-logo-tile-1: color-mix(in oklab, var(--surface-2) 84%, var(--accent) 16%);
+  --calcite-logo-tile-2: color-mix(in oklab, var(--calcite-canvas-bg) 78%, var(--surface-1) 22%);
+  --calcite-logo-rim: color-mix(in oklab, var(--accent) 68%, #FFE7A8 32%);
+  --calcite-logo-stop-1: color-mix(in oklab, #F1F5F9 72%, var(--accent) 28%);
+  --calcite-logo-stop-2: color-mix(in oklab, var(--accent) 54%, #F7DF9E 46%);
+  --calcite-logo-stop-3: color-mix(in oklab, var(--accent) 70%, var(--surface-2) 30%);
+  --calcite-logo-core-1: color-mix(in oklab, var(--accent) 26%, var(--surface-1) 74%);
+  --calcite-logo-core-2: color-mix(in oklab, var(--calcite-canvas-bg) 82%, var(--accent) 18%);
+  --calcite-logo-ridge: color-mix(in oklab, #F1F5F9 82%, var(--accent) 18%);
+}
+
+/* 非动画标准滚动条 + WebKit 回退（统一语义令牌与 5px 细滑轮尺寸） */
+:root * {
+  scrollbar-color: var(--scrollbar-thumb, color-mix(in oklab, var(--text-3) 44%, transparent)) transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb, color-mix(in oklab, var(--text-3) 44%, transparent));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover, color-mix(in oklab, var(--text-2) 66%, transparent));
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   [data-ui-style="editorial"] 人文纸本（平坦无阴影、细腻柔边、温润纸面层次）
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-ui-style="editorial"] {
+  --ui-radius-panel: 10px;
+  --ui-radius-card: 10px;
+  --ui-radius-control: 7px;
+  --ui-radius-chip: 5px;
+  --node-shadow: none;
+  --node-shadow-hover: 0 2px 10px color-mix(in oklab, var(--text-1) 7%, transparent);
+  --fx-shadow-float: 0 6px 20px color-mix(in oklab, var(--text-1) 9%, transparent);
+}
+
+[data-ui-style="editorial"] .paper-panel,
+[data-ui-style="editorial"] .graph-card,
+[data-ui-style="editorial"] .prefab-card,
+[data-ui-style="editorial"] .artifact-card,
+[data-ui-style="editorial"] .modal,
+[data-ui-style="editorial"] .hub-subbar,
+[data-ui-style="editorial"] .calcite-flow-node-card,
+[data-ui-style="editorial"] .wiring-box-node,
+[data-ui-style="editorial"] .theme-preset-card,
+[data-ui-style="editorial"] .ui-style-card,
+[data-ui-style="editorial"] .personality-pack-card,
+[data-ui-style="editorial"] .backdrop-pattern-card {
+  border-radius: var(--ui-radius-card, 10px);
+  box-shadow: none;
+  border-color: var(--border);
+}
+
+[data-ui-style="editorial"] .btn,
+[data-ui-style="editorial"] .calcite-select-trigger,
+[data-ui-style="editorial"] .seg,
+[data-ui-style="editorial"] .seg-control,
+[data-ui-style="editorial"] .seg-btn {
+  border-radius: var(--ui-radius-control, 7px);
+  box-shadow: none;
+}
+
+[data-ui-style="editorial"] .topbar,
+[data-ui-style="editorial"] .inspector,
+[data-ui-style="editorial"] .resource-drawer,
+[data-ui-style="editorial"] .assistant-drawer,
+[data-ui-style="editorial"] .bottom-console {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+[data-ui-style="editorial"] .paper-panel:hover,
+[data-ui-style="editorial"] .graph-card:hover,
+[data-ui-style="editorial"] .prefab-card:hover,
+[data-ui-style="editorial"] .artifact-card:hover,
+[data-ui-style="editorial"] .calcite-flow-node-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   [data-ui-style="brutalist"] 反重力线框（6px 建筑级极细线框、高对比零阴影平面）
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-ui-style="brutalist"] {
+  --ui-radius-panel: 6px;
+  --ui-radius-card: 6px;
+  --ui-radius-control: 4px;
+  --ui-radius-chip: 3px;
+  --node-shadow: none;
+  --node-shadow-hover: none;
+  --fx-shadow-float: none;
+}
+
+[data-ui-style="brutalist"] .paper-panel,
+[data-ui-style="brutalist"] .graph-card,
+[data-ui-style="brutalist"] .prefab-card,
+[data-ui-style="brutalist"] .artifact-card,
+[data-ui-style="brutalist"] .modal,
+[data-ui-style="brutalist"] .hub-launch-modal,
+[data-ui-style="brutalist"] .hub-subbar,
+[data-ui-style="brutalist"] .calcite-flow-node-card,
+[data-ui-style="brutalist"] .wiring-box-node,
+[data-ui-style="brutalist"] .theme-preset-card,
+[data-ui-style="brutalist"] .ui-style-card,
+[data-ui-style="brutalist"] .personality-pack-card,
+[data-ui-style="brutalist"] .backdrop-pattern-card,
+[data-ui-style="brutalist"] .calcite-select-content,
+[data-ui-style="brutalist"] .calcite-menu-content,
+[data-ui-style="brutalist"] .ctx-menu,
+[data-ui-style="brutalist"] .canvas-hud,
+[data-ui-style="brutalist"] .react-flow__controls,
+[data-ui-style="brutalist"] .react-flow__minimap {
+  border-radius: 6px;
+  border-width: 1px;
+  border-color: var(--border-strong);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-ui-style="brutalist"] .btn,
+[data-ui-style="brutalist"] .icon-btn,
+[data-ui-style="brutalist"] .calcite-select-trigger,
+[data-ui-style="brutalist"] .seg,
+[data-ui-style="brutalist"] .seg-control,
+[data-ui-style="brutalist"] .seg-btn,
+[data-ui-style="brutalist"] .ui-density-btn,
+[data-ui-style="brutalist"] .locale-card {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+[data-ui-style="brutalist"] .calcite-node-clip {
+  border-radius: 4px;
+}
+
+[data-ui-style="brutalist"] .topbar,
+[data-ui-style="brutalist"] .inspector,
+[data-ui-style="brutalist"] .resource-drawer,
+[data-ui-style="brutalist"] .assistant-drawer,
+[data-ui-style="brutalist"] .bottom-console {
+  border-color: var(--border-strong);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+[data-color-scheme="dark"][data-ui-style="brutalist"] .btn:hover:not(:disabled),
+[data-color-scheme="dark"][data-ui-style="brutalist"] .graph-card:hover,
+[data-color-scheme="dark"][data-ui-style="brutalist"] .prefab-card:hover,
+[data-color-scheme="dark"][data-ui-style="brutalist"] .calcite-flow-node-card:hover {
+  border-color: color-mix(in oklab, var(--accent) 68%, var(--border-strong));
+  box-shadow: none;
+}

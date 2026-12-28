@@ -1,0 +1,99 @@
+/* ── 通用三栏设置内子导航布局（主区域 + 上下双副区域 + 右置侧边栏菜单） ── */
+
+.settings-subnav-shell {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(340px, 1.15fr) minmax(320px, 1fr) 204px;
+  align-items: start;
+}
+
+.settings-subnav-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-subnav-subcolumn {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-subnav-subtop,
+.settings-subnav-subbottom {
+  min-width: 0;
+}
+
+.settings-subnav-sidebar {
+  min-width: 0;
+  position: sticky;
+  top: 12px;
+  max-height: var(--settings-subnav-max-h, calc(100vh - var(--topbar-h, 48px) - var(--bottom-dock-h, 30px) - 188px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+.app-main-content:has(.settings-subnav-shell) {
+  max-height: calc(100vh - var(--topbar-h, 48px) - var(--bottom-dock-h, 30px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-bottom: calc(var(--bottom-dock-h, 30px) + 28px);
+}
+
+.page:has(.settings-subnav-shell) {
+  padding-bottom: calc(var(--bottom-dock-h, 30px) + 44px);
+}
+
+.settings-subnav-item:hover {
+  border-color: color-mix(in srgb, var(--accent, var(--primary-bg)) 55%, var(--border)) !important;
+}
+
+/* 中等宽度：左侧主区 + 副区纵向堆叠，右侧侧边栏菜单仍保持锚定 */
+@media (max-width: 1120px) {
+  .settings-subnav-shell {
+    grid-template-columns: minmax(0, 1fr) 196px;
+  }
+
+  .settings-subnav-main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .settings-subnav-subcolumn {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .settings-subnav-sidebar {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* 窄屏：侧边栏菜单折到顶部作为横向标签条 */
+@media (max-width: 780px) {
+  .settings-subnav-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-subnav-sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    position: static;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  .settings-subnav-main {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .settings-subnav-subcolumn {
+    grid-column: 1;
+    grid-row: 3;
+  }
+}

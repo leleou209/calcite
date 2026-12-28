@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方解石 · 节点设计图鉴</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:dark;--paper:#16181d;--base:#101216;--bg:#101216;--deck:#1e2127;--tile:#22252c;--hover:#2c3038;--line:#2c3038;--rim:#3b404a;--ink:#eff1f6;--sub:#afb5c0;--dim:#89909d;--gold:#ffd171;--mint:#65d9b2;--sky:#87bdff;--lilac:#c2a0ff;--rose:#f89ba7;--dot:#2e323b;--shadow:0 8px 20px #0003,0 2px 5px #0003;--mono:'Cascadia Mono',Consolas,monospace;--right:clamp(306px,23vw,364px);--rail:58px;--top:59px;--foot:26px;--ease:cubic-bezier(.2,.7,.3,1)}
+body.day{color-scheme:light;--paper:#fff;--base:#f3f4f6;--bg:#eef0f3;--deck:#fff;--tile:#f3f5f7;--hover:#e7ebf1;--line:#e0e3e8;--rim:#ccd2db;--ink:#20242b;--sub:#505a6a;--dim:#657083;--gold:#96600c;--mint:#0f8869;--sky:#2769b9;--lilac:#7947bd;--rose:#bb385d;--dot:#d0d5de;--shadow:0 8px 20px #29395409,0 2px 5px #1d2d4a0b}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--base);color:var(--ink);font:13px/1.48 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+body{display:grid;grid-template-rows:var(--top) minmax(0,1fr) var(--foot)}
+button,input,textarea{font:inherit;color:inherit}button{background:none;border:none;cursor:pointer;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;min-height:32px;color:var(--sub);white-space:nowrap;transition:background .14s,color .14s,border-color .14s}
+button:hover:not(:disabled){background:var(--hover);color:var(--ink)}button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.36;cursor:default}button:focus-visible,[tabindex]:focus-visible,input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+svg.ico{display:inline-block;flex:none;width:17px;height:17px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round}
+strong,b,h1,h2,h3{font-weight:600}h1,h2,h3,p{margin:0}p{line-height:1.72;color:var(--sub)}
+small,.small{font-size:12px;color:var(--dim)}.mono,time,kbd{font-family:var(--mono);font-weight:400;font-size:12px;font-variant-numeric:tabular-nums}
+*{scrollbar-width:thin;scrollbar-color:var(--rim) transparent}kbd{display:inline-flex;padding:1px 5px;border:1px solid var(--rim);border-radius:4px;font-size:11px;color:var(--dim)}
+.flex,.row,.spread,header,footer,.tabs,.seg,nav{display:flex;align-items:center;gap:9px}.row{gap:6px}.spread{justify-content:space-between}.grow{flex:1;min-width:0}.cut{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.sub{color:var(--sub)}.dim{color:var(--dim)}.gold{color:var(--gold)}.mint{color:var(--mint)}.sky{color:var(--sky)}.rose{color:var(--rose)}.b{font-weight:600}.full{width:100%}.center{justify-content:center}.col{display:flex;flex-direction:column;gap:11px}
+.sep{height:19px;width:1px;background:var(--line);margin:0 4px;flex:none}hr{border:none;border-top:1px solid var(--line);width:100%;margin:8px 0}
+.icoBtn{padding:0;width:32px;flex:none}.tiny{min-height:25px;padding:0 6px;font-size:12px;gap:4px}.tiny svg.ico,.smico svg.ico,footer svg.ico{width:14px;height:14px}
+.outline{border:1px solid var(--rim);background:var(--deck);color:var(--ink)}
+button.primary{background:#ffcf6a;color:#281d0a;font-weight:650;border:1px solid #ffe29d66;box-shadow:0 1px 4px #0002}button.primary:hover:not(:disabled){background:#ffdc90;color:#24190b}.selected,.active{color:var(--ink);background:var(--hover)}
+.tone{color:var(--c,var(--gold));background:color-mix(in srgb,var(--c,var(--gold)) 11%,transparent)}
+.pin{width:7px;height:7px;display:inline-block;border-radius:50%;background:currentColor;flex:none}
+
+html,body{overflow:auto;height:auto;min-height:100vh}body{display:block;font-size:14px;--c:var(--sky);--edge:var(--rim)}
+header{height:64px;background:var(--paper);border-bottom:1px solid var(--line);padding:0 3%;gap:14px}header svg{width:32px}
+article{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1520px;margin:auto;padding:28px 3% 48px;gap:32px}
+aside{border-right:1px solid var(--line);padding-right:20px}aside button{width:100%;justify-content:start;min-height:38px;padding:0 12px;margin:2px 0}
+button.on{color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+main,.left,.right{min-width:0}h1{font-size:25px}h2{font-size:17px}h3{font-size:14px}
+input,textarea{width:100%;min-width:0;padding:10px 12px;background:var(--base);border:1px solid var(--rim);border-radius:8px;resize:vertical}
+#matches{display:grid;gap:4px;max-height:60vh;overflow:auto}#matches button{display:block;text-align:left;white-space:normal;background:var(--tile);padding:9px 12px;overflow-wrap:anywhere}
+#matches button:hover{background:var(--hover)}#matches span{display:block;font-size:11px;color:var(--dim)}
+#variants{margin:17px 0 20px}.wrap{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#variants button,#states button{border:1px solid var(--line);padding:6px 11px;font-size:13px;white-space:normal}#variants .on,#states .on{border-color:color-mix(in srgb,var(--gold) 36%,transparent)}
+.sigil{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);flex:none}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:20px;align-items:start;margin:18px 0}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--paper);overflow:hidden}
+.pad{padding:18px 20px}.graph{position:relative;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:19px 19px;min-height:344px;display:grid;place-items:center;padding:32px 22px;overflow:hidden}
+.card{position:relative;width:min(306px,96%);background:var(--deck);border:1.5px solid var(--edge);border-radius:14px;box-shadow:var(--shadow),0 0 12px color-mix(in srgb,var(--edge) 9%,transparent);min-width:0}
+.clip{overflow:hidden;border-radius:12px}
+.heading{display:flex;align-items:center;gap:9px;padding:14px;font-size:15px}.badge{font-size:12px;color:var(--edge);font-weight:500;white-space:nowrap}
+.port{position:absolute;top:50%;height:11px;width:11px;background:var(--deck);border:2px solid var(--sky);border-radius:50%}
+.port:before{content:'';width:125px;height:1.5px;position:absolute;background:var(--sky);opacity:.7;top:3px}
+.in{left:-6px}.out{right:-6px}.in:before{right:9px}.out:before{left:9px}
+.flag{position:absolute;width:13px;height:13px;border-color:var(--gold);border-style:solid}.tl{left:-7px;top:-7px;border-width:2px 0 0 2px;border-radius:7px 0 0 0}.br{bottom:-7px;right:-7px;border-width:0 2px 2px 0;border-radius:0 0 7px}
+.evidence{padding:0 15px 12px;line-height:1.7;color:var(--sub);overflow-wrap:anywhere}
+.meta{font-size:12px;margin:0 15px;padding:11px 0;border-top:1px solid var(--rim);color:var(--sub)}
+.image{height:150px;border-radius:6px;overflow:hidden}.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pair .image{height:100px}
+.stack{display:flex;gap:6px}.stack .image{height:96px;flex:1}
+.miniLine{border:1px solid var(--line);background:var(--base);padding:9px 10px;border-radius:6px;color:var(--ink);font-size:13px}
+.example{padding:14px 18px;border-top:1px solid var(--line);color:var(--sub);line-height:1.7;font-size:13px}
+#live{padding:14px 20px;border-bottom:1px solid var(--line)}.right{padding:18px 20px}.right h3{margin-bottom:5px;font-size:13px;color:var(--gold)}
+.right p{font-size:13.5px;margin:0 0 14px}.right .mono{overflow-wrap:anywhere;letter-spacing:.1px}
+.box hr{margin:14px 0}.section{margin:12px 0}.note{padding:11px 0;color:var(--dim);font-size:12px}
+#brief{font:13px/1.75 var(--mono),"Microsoft YaHei";margin-top:12px}
+#copy{color:#211909}#copy:hover{color:#211909}.chip{font-size:12px;background:var(--tile);border-radius:5px;padding:4px 8px}
+.headRow{align-items:flex-start;gap:12px}#meta{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:1110px){.cols{grid-template-columns:1fr}article{grid-template-columns:202px minmax(0,1fr);gap:20px}}
+@media(max-width:710px){article{display:block;padding:16px}aside{border:none;padding:0}#classes{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}aside button{width:auto;padding:0 9px;min-height:30px;font-size:12px}aside .ico,header .hd,.hide{display:none!important}.graph{padding:32px 14px}.pad{padding:14px}.headRow{display:block}header{gap:6px;height:54px}header button{padding:4px 8px;font-size:12px}h1{font-size:21px}h2{font-size:15px}.heading{font-size:14px}#matches{max-height:25vh;margin:4px 0}.card{width:min(96%,300px)}}
+</style></head><body>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="方解石 Calcite">
+  <defs>
+    <linearGradient id="gemLight" x1="10" y1="5" x2="21" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF9E2"/>
+      <stop offset=".46" stop-color="#F7DFA0"/>
+      <stop offset="1" stop-color="#D8B05A"/>
+    </linearGradient>
+    <linearGradient id="gemMid" x1="8" y1="9" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3D98C"/>
+      <stop offset="1" stop-color="#B98A2E"/>
+    </linearGradient>
+    <linearGradient id="gemDeep" x1="12" y1="12" x2="20" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8A6422"/>
+      <stop offset="1" stop-color="#3D2A0A"/>
+    </linearGradient>
+    <linearGradient id="gemEdge" x1="16" y1="2" x2="16" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE9A8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#C89A36" stop-opacity=".25"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="8.2" fill="#151517"/>
+  <rect x="1.55" y="1.55" width="28.9" height="28.9" rx="7.7" fill="none" stroke="url(#gemEdge)" stroke-width="1.1"/>
+  <path d="M16 4.2 7.1 10.4l4.1 12.1L16 27.8l4.8-5.3 4.1-12.1L16 4.2Z" fill="url(#gemMid)"/>
+  <path d="M16 4.2 12.1 10.4l1.9 12.2 2 5.2 2-5.2 1.9-12.2L16 4.2Z" fill="url(#gemLight)"/>
+  <path d="M12.1 10.4 7.1 10.4l4.1 12.1 2.8-2.1-1.9-10Z" fill="#E6C36A" opacity=".72"/>
+  <path d="M19.9 10.4h5l-4.1 12.1-2.8-2.1 1.9-10Z" fill="#8F6722" opacity=".55"/>
+  <path d="m12.1 10.4 3.9 2.1 3.9-2.1-1.9 12.2-2 5.2-2-5.2-1.9-12.2Z" fill="url(#gemDeep)" opacity=".88"/>
+  <path d="m12.1 10.4 3.9 2.1 3.9-2.1M16 12.5v10.1" fill="none" stroke="#FFEFC0" stroke-width=".7" opacity=".55"/>
+  <path d="M7.1 10.4h17.8" fill="none" stroke="#FFF4CB" stroke-width=".7" opacity=".4"/>
+</svg><strong style="font-size:16px">方解石</strong><i class="sep"></i><strong>节点设计图鉴</strong><span class="grow"></span><span class="hd small">ATELIER　/　UI 06　·　教学样例</span><button id="theme" class="outline">切换亮暗</button></header>
+<article><aside>
+<input id="query" placeholder="搜索名称、ID 或原语" aria-label="搜索名称、ID 或原语"><div id="matches"></div>
+<div class="note">节点大类　/　14</div><div id="classes"></div>
+<div class="note hide">2026-12-13 注册表快照<br>56 个内置预制件 · 7 个原语<br>数字为每个大类的内置件数</div>
+</aside><main>
+<div class="spread headRow"><div><h1 id="name"></h1><div class="mono dim" id="meta"></div></div><span class="small hide">01　选同类样本　　 02　切换状态　　 03　复制交接单</span></div>
+<div id="variants" class="wrap"></div>
+<p id="desc"></p>
+<div class="cols"><div class="left box">
+<div id="live" class="spread wrap"><b>卡片解剖</b><div class="wrap"><button id="detail" class="outline tiny">缩为摘要</button><button id="pick" class="outline tiny">叠加选中</button></div></div>
+<div id="diagram" class="graph"></div>
+<div class="example" id="explain"></div>
+<div id="states" class="wrap pad"></div>
+</div>
+<div class="right box" id="recipe"></div></div>
+<div class="box pad"><div class="spread wrap"><div><h2>交给实现者</h2><p class="small">可编辑。更换节点会重建说明，修改后请先复制。</p></div><button class="primary" id="copy">复制交接单</button></div>
+<textarea rows="11" id="brief" aria-label="可编辑的 AI 交接单"></textarea><div role="status" id="message" class="small"></div></div>
+<p class="note">配套阅读　06-atelier-ui-playbook.md　·　大类、原语与页签取自仓库。卡片为视觉配方，示例内容、状态、接点和动作不表示真实运行或已接线能力。</p>
+</main></article>
+<script>
+const snapshot={"classes":[["resource","素材 / 资源",["素材与预览","输出端口"],false,true,false],["delivery","交付 / 预览",["最新产出","保存文件","接收口"],true,false,false],["media_image","绘图节点",["绘图参数","参考图设置","生成画廊"],true,true,false],["media_video","视频生成节点",["视频参数","首尾帧设置","成片记录"],true,true,false],["bundle_ops","打包与分流",["打包与分流","输入输出","流转记录"],true,true,true],["knowledge","知识 / 记忆库",["知识 / 记忆库","接入与输出","检索记录"],true,true,false],["collection","集合 / 篮",["集合与预览","接入与输出"],true,true,false],["verifier","验收 / 对比台",["验收与达标","输入输出","评审记录"],true,true,true],["agent","AI 角色",["角色与能力","输入输出","运行"],true,true,true],["script","工具与脚本",["工具与脚本","输入输出","执行日志"],true,true,true],["gate","人工闸门",["审批单设置","输入输出","待批与记录"],true,true,true],["chamber","组合子流程",["子流程概览","输入输出接口","试跑结果"],true,true,true],["subgraph","引用子流程",["引用子流程","输入输出","运行记录"],true,true,true],["wiring","布线元件",["布线与线头"],false,false,false]],"items":[["source-task","任务输入","source","resource","接收任务目标 / 参数 / 文件清单的纯边界输入源"],["assistant-spec","需求助手","worker","agent","只读分析需求并输出结构化需求规格（submit_spec），必要时向人类提问澄清"],["planner","规划器","worker","agent","只读规划，输出可展开子任务清单（submit_plan，可配 fan-out）"],["reader","检索器","worker","agent","强制只读检索，为下游供素材"],["engineer","代码工程师","worker","agent","读写文件、执行命令；执行前自动留存工作区快照"],["inspector","验收官","judge","verifier","结构化判定 PASS / REJECT，支持逐字冻结验收标准，唯一可提问角色"],["router","路由官","judge","verifier","结构化路由判定，驱动 conditional 分支"],["script-test","测试脚本","script","script","确定性执行测试命令，按退出码与具名框架计数产出 PASS / REJECT"],["gate-approve","人工闸门","gate","gate","暂停挂起，等待人工审批、修改负载或选择下一分支"],["sink-artifact","产物输出","sink","delivery","汇聚上游内容并原子版本化写入工作区文件"],["agent","通用 Agent","worker","agent","通用 AI 节点：自由编写提示词并调用已授权工具完成分析、写作或任务编排"],["ai-assistant","AI 助手","worker","agent","全局秘书/总协调：翻译意图、创建芯片与预制件、维护共享节点、监督多个指挥官并行"],["commander","指挥官","worker","agent","辖区管理者：按编号与层级管理子节点、分配任务、调整架构、确定区域方向并做绩效考察"],["assistant-listener","AI 监听器","worker","agent","监听器：接收外部事件并转交给绑定的侧边栏 AI 助手会话，回传处理结果；用于芯片内代理 AI 助手"],["assistant-controller","AI 控制器","worker","agent","控制器：把上游要求转交给绑定的侧边栏 AI 助手会话，并以其回复驱动芯片下游；用于代理 AI 助手"],["resource-shelf","资源栏","script","collection","混合集合：把多个资源引用收进一个栏位，统一管理、排序并向下游供料"],["folder","文件夹","script","collection","目录驱动的混合集合：绑定挂载目录并同步文件清单，统一管理与供料"],["album","相册","script","collection","媒体集合：统一以图片/视频/音频预览体系管理媒体文件"],["document-basket","文档篮","script","collection","文档集合：统一以 Office/PDF/文本预览体系管理 Word、PPT、Excel、PDF 与文本"],["output-basket","产物篮","script","collection","产物集合：汇总多路上游产物，展示画廊与清单，并可继续向下游供料"],["source-media","参考图 / 媒体素材","source","resource","引用工作区或挂载目录中的图片 / 视频素材，向下游注入多模态上下文"],["source-text","文本 / 片段素材","source","resource","向下游提供一段文本 / 代码片段作为只读素材"],["sink-preview","画布预览卡","sink","delivery","在画布上预览上游 Markdown / 图片 / JSON，默认不落盘"],["source-video","视频素材","source","resource","以视频画框形态展示并向下游传递视频素材（支持内联播放）"],["source-audio","音频素材","source","resource","以音频播放器形态展示并向下游传递音频素材"],["source-document","文档 / 数据文件","source","resource","引用 Markdown / JSON / CSV / 代码文档作为结构化素材输入"],["script-js","自定义 JS 脚本","script","script","内置 Node 24 零依赖执行自定义 JS/TS 函数，支持多输入聚合与多输出分发"],["script-split-json","JSON 多路拆分器","script","script","解析上游 JSON 并按字段拆分为两路具名输出散布给不同下游"],["script-merge-text","多路内容合并","script","script","将多路输入端口内容按模板拼装合并为单路输出"],["source-board","Excalidraw 画板","source","resource","手绘草图、架构图、视觉拼板或红圈标注截图，运行自动同步输出高清 PNG 图像与语义文本给下游 AI"],["sys-doc-parse","文档解析格","script","script","零代码结构化解析 PDF / Word (.docx) / PPT (.pptx) / Excel (.xlsx) / CSV 为干净 Markdown 与 JSON"],["sys-table-ops","表格处理格","script","script","零代码对 CSV / Excel / JSON 表格做列筛选、关键字过滤、去重并输出 JSON / CSV / Markdown 表"],["sys-template-merge","模板聚合格","script","script","零代码按 {{in_1}} / {{in_2}} 模板拼接多路输入文本或上下文，零 Token 消耗"],["sys-rule-router","规则路由格","script","script","零代码按包含/正则/非空/JSON 字段值做确定性 PASS / REJECT 分流，不消耗模型费用"],["sys-http-request","HTTP 请求格","script","script","零代码可视化发起 GET/POST 请求调用外部 Webhook 或 API，自动输出 JSON 与状态码"],["sys-file-export","文件导出格","script","script","零代码将上游产出按路径模板（支持 {{date}}/{{timestamp}}）安全落盘到工作区文件"],["script-py","Python 脚本","script","script","执行自定义 Python 3 脚本，内置 calcite_io.read_inputs() / write_outputs() 支持多输入聚合与多输出分发"],["chamber","室节点（芯片封装）","subgraph","chamber","可展开的芯片式内联子图容器，支持任意层级嵌套、独立输入/输出总排与局部封装复用"],["media-image","绘图节点","worker","media_image","参数化图像生成节点：独立参考图槽位、正反向提示词、画幅比例、分辨率、张数与 Seed 锁定"],["media-video","视频生成节点","worker","media_video","参数化视频创作节点：支持首尾帧参考槽位、时长、帧率、画幅与风格控制"],["bundle-pack","封包 / 闭包合包器","script","bundle_ops","零模型确定性合包：将多路输入打包为同类合并闭包（collection）或异构封包（packet）透传下游"],["bundle-unpack","封包拆包器","script","bundle_ops","零模型确定性拆包：将封包按数据类型（文本/图像/文档/JSON）或 JSON 字段拆分为多路独立输出"],["bundle-switch","条件分流器","script","bundle_ops","零模型条件分流闸：按关键词 / 正则 / 数据类型 / JSON 字段把数据精准路由到对应分支出口"],["judge-compare","对比择优验收台","judge","verifier","加强验收器：接收多路并行产出并排对比（文本 Diff / 图像画廊），人工择优或达标配额累计后放行下游"],["knowledge-rag","知识检索 / RAG 库","script","knowledge","持久化知识检索容器：绑定工作区或挂载文档目录，按上游查询实时检索 Top-K 相关片段注入上下文"],["knowledge-memory","记忆仓库 / 错题本","script","knowledge","可累积、可回写的持久记忆与错题本容器：保存规则、历史教训与避坑清单，支持运行结果自动沉淀"],["knowledge-dir","环境文件目录容器","script","knowledge","挂载并索引工作区或外部环境目录结构与关键文件摘要，作为显式上下文节点连入任意下游"],["wiring-reroute","线头（过线点）","script","wiring","纯布线过线折点与就近扇出点（1 进 N 出，in→out 透传任意类型与边语义）；编译期透明缝合为直连边，零运行开销"],["wiring-hub","集线器（排线盒）","script","wiring","多路并行有线排线过桥：wiring.channels 中每条通道 ch_* 按 ID 严格 1:1 映射同名输入/输出端口，内核自动补齐 ports，把乱线束成整齐排线槽"],["wiring-relay-in","收线盒（传线盒·接收端）","script","wiring","无线传线盒接收端（只收不出）：按 wiring.groupId 与同画布所有出线盒（relay_out）配对，wiring.channels 变更时内核自动向同组出线盒镜像通道与端口"],["wiring-relay-out","出线盒（传线盒·引出端）","script","wiring","无线传线盒引出端（只出不收）：通过相同 wiring.groupId 绑定收线盒（relay_in），自动镜像同组所有通道 ch_* 与输出端口，彻底消除跨图飞线"],["source-web","网页资源","source","resource","抓取静态或动态渲染网页，输出干净 Markdown 正文、页面快照截图与结构化元信息"],["browser-operator","浏览器操作员","worker","agent","驱动内置 WebView 浏览器访问网页、读取无障碍元素树、点击填写与截屏采集"],["desktop-operator","电脑操控员","worker","agent","通过 Windows UI Automation 控件树与键鼠驱动操控本地桌面应用（内置窗口锁与急停护栏）"],["terminal-shell","内置终端节点","script","script","在工作区内置持久化终端中运行命令行指令，实时输出流并与顶部终端面板共享会话"],["collab-table","协同数据表","source","resource","共享结构化工作板与轻量数据表（读写工作区 .calcite/tables、CSV 与 JSONL，无需写 SQL）"]]};
+const graph={strength:78};
+const $=id=>document.getElementById(id), html=(id,s)=>$(id).innerHTML=s, esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={
+flow:'M3 4h6v6H3z M15 14h6v6h-6z M9 7h6a3 3 0 0 1 3 3v4M6 10v5a2 2 0 0 0 2 2h7',version:'M6 3v12m0 0a3 3 0 1 0 0 6 3 3 0 1 0 0-6M6 15c0-5 12 0 12-6m0 0a3 3 0 1 0 0-6 3 3 0 1 0 0 6',cube:'M12 2 3 7v10l9 5 9-5V7Zm0 20V12L3 7m9 5 9-5M7.5 4.5l9 5',play:'M6 4v16l13-8z',pause:'M8 5v14m8-14v14',stop:'M5 5h14v14H5z',run:'M2 12h5l3-8 4 16 3-8h5',down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',up:'m6 15 6-6 6 6',check:'m5 12 4 4L19 6',ok:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0m-15 0 3 3 7-7',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',more:'M5 12h.1m6.8 0h.2m6.8 0h.1',add:'M12 5v14M5 12h14',minus:'M5 12h14',close:'M6 6l12 12M18 6 6 18',fit:'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6',expand:'M4 10V4h6m10 10v6h-6M4 4l6 6m4 4 6 6',stack:'m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5',undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',redo:'m15 5 6 6-6 6m6-6H10q-7 0-7 8',
+settings:'m10 3 .6-1h3L15 5l3 1 2.5.2 1.4 3-2.1 2.4v1.6l2 2.1-1.6 3-2.9-.1-2.2 1.5-.9 2.3h-4l-1.1-2.5-2.3-1.4-2.8.1-1.7-3 2-2.5v-1.6L2.1 9l1.7-3.1L7 6l2-1Zm6 9a4 4 0 1 1-8 0 4 4 0 1 1 8 0',pointer:'M4 3 21 13l-8 1-4 7Z',hand:'M7 13V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 9-11 9-13 4l-3-6q-1-4 4 0Z',
+grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',folder:'M2 7a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z',magic:'M10 4Q10 12 2 13q8 1 8 9 1-8 9-9-8-1-9-9M18 2v6m-3-3h6',map:'M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16',panel:'M4 4h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V5q0-1 1-1m10 0v16',
+file:'M5 3h9l5 5v13H5zm9 0v6h5M8 13h8m-8 4h6',image:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M3 17l5-5 5 5 3-3 5 5M16 8a2 2 0 1 1-4 0 2 2 0 1 1 4 0',pen:'M4 15 16 3l5 5L9 20l-6 1zm9-9 5 5M3 21l5-5',bot:'M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2M12 7V3H9m0 9v3m6-3v3M1 12v3m22-3v3',shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zm-4 10 3 3 5-6',box:'M3 4h18v5H3zM5 9v11h14V9M9 13h6',terminal:'M4 5l7 7-7 7m10-1h7',search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.2',tree:'M9 3h6v5H9zM3 16h6v5H3zm12 0h6v5h-6zM12 8v4m-6 4v-4h12v4',tune:'M3 7h4m5 0h9M3 17h9m5 0h4M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',save:'M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8',download:'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5',cost:'M3 20h18M6 16v-5m6 5V4m6 12V8',send:'M3 3l19 9-19 9 4-9Zm4 9h14',arrange:'M3 3h6v6H3zm12 12h6v6h-6zM3 15h6v6H3zm12-12h6v6h-6zM12 2v20',
+trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',link:'M10 7l2-2a5 5 0 1 1 7 7l-2 2M7 10l-2 2a5 5 0 1 0 7 7l2-2m-6 2 10-10',eye:'M2 12Q12-3 22 12 12 27 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0',diamond:'M3 8l5-5h8l5 5-9 13zm0 0h18M8 3l-1 5 5 13 5-13-1-5',arrow:'M4 12h16m-6-6 6 6-6 6'
+};
+const I=k=>k?'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" '+(k==='more'?'style="stroke-width:4"':'')+'><path d="'+paths[k]+'"/></svg>':'';
+const B=(a,k='',t='',cl='',title='')=>'<button data-a="'+a+'" class="'+cl+'" '+(title?'title="'+esc(title)+'" aria-label="'+esc(title)+'"':'')+'>'+I(k)+t+'</button>';
+const ic=(a,k,title,cl='')=>B(a,k,'','icoBtn '+cl,title);
+const S=(k,c)=>'<span class="sigil" style="--c:var(--'+c+')">'+I(k)+'</span>';
+const line='<i class="sep"></i>',pin='<i class="pin"></i>',on=v=>v?'on':'',show=(id,v=true)=>$(id).hidden=!v;
+let aid=0;
+function art(n=0,poster=false,ratio=1){
+ const id='im'+(++aid),u=k=>'url(#'+id+k+')', p=[
+ ['#090f2c','#154364','#f7bb8d','#44edc5','#a1ffe4','#536bc9','#203656','#07162c','#8dbce0'],
+ ['#251c48','#835482','#ffb166','#fb827d','#ffe8a2','#f8ae97','#7b3e55','#241b37','#f9c2a7'],
+ ['#291c4d','#43549e','#f5b5cb','#b18afd','#a5e3ff','#e398d9','#363369','#151736','#c6beff'],
+ ['#0c2035','#1e6079','#c1dddd','#12bbad','#e9ffe2','#88d6dd','#185061','#052536','#94d4dd']
+ ][n];
+ let seed=112334+n*855; const r=()=> (seed=seed*16807%2147483647)/2147483647;
+ const grad=(k,colors,a='x1="0%" x2="0%" y1="0%" y2="100%"')=>'<linearGradient id="'+id+k+'" '+a+'>'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>';
+ const path=(d,c,o=1)=>'<path d="'+d+'" fill="'+c+'" opacity="'+o+'"/>', circle=(x,y,z,c,o)=>'<circle cx="'+x+'" cy="'+y+'" r="'+z+'" fill="'+c+'" opacity="'+o+'"/>';
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="'+Math.round(1600*ratio)+'" height="1600" preserveAspectRatio="xMidYMid slice"><defs>'+grad('s',[p[0],p[1],p[2]])+grad('w',[p[1],p[6],p[7]])+grad('a',[p[5],p[3],p[4],p[3]],'x1="0%" y1="0%" x2="100%" y2="25%"')+'<filter id="'+id+'f" x="-60%" width="220%" y="-90%" height="320%"><feGaussianBlur stdDeviation="24"/></filter><filter id="'+id+'n"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter></defs><rect width="800" height="580" fill="'+u('s')+'"/>';
+ for(let i=0;i<260;i++)s+=circle(~~(r()*800),~~(r()*397),.4+r()*1.6,'#fff',(.28+r()*.7).toFixed(2));
+ let arc='M-80 120 C180 80 610 42 405 163 S376 296 885 85';
+ s+='<g fill="none" stroke="'+u('a')+'" filter="'+u('f')+'"><path d="'+arc+'" stroke-width="64" opacity=".67"/><path d="M-50 52Q520 -70 350 120T880 -10" opacity=".42" stroke-width="76"/></g>';
+ for(let j=0;j<39;j++)s+='<path d="'+arc+'" fill="none" stroke="'+u('a')+'" stroke-width="'+(j/8+1)+'" opacity="'+(.007+j*.003).toFixed(3)+'" transform="translate('+(j-37)+' '+((j-34)*3)+')"/>';
+ for(let i=0;i<270;i++){let x=~~(r()*820),y=~~(286-x*.2-Math.sin(x/109)*34);s+=path('M'+x+' '+y+'l'+~~(40*r()+30)+' -'+~~(50+r()*120)+'L'+(x+3)+' '+(y+1),p[3],.042)}
+ s+='<g filter="'+u('f')+'">'+circle(558,381,83,'#fff3ce',.48)+'</g>'+circle(558,381,40,'#ffedc5',.98);
+ for(let i=0;i<31;i++)s+=path('M'+~~(r()*815)+' '+~~(379+r()*94)+'l-'+~~(r()*210)+' 5 34 2',p[2],.29);
+ function mt(x,y,w,h,shadow,snow){
+ let a='M'+(x-w)+' '+(y+h),b='L'+x+' '+y,shape=a;for(let j=1;j<32;j++)shape+='L'+~~(x-w+j*w/32)+' '+~~(y+h*(32-j)/32+r()*17);shape+=b;for(let j=1;j<=32;j++)shape+='L'+~~(x+j*w/32)+' '+~~(y+j*h/32+r()*18);
+ let t=path(shape+'Z',shadow)+path('M'+x+' '+y+'l'+~~(.09*w)+' '+~~(.26*h)+' -'+~~(.05*w)+' -2 '+~~(.32*w)+' '+~~(.36*h)+' -'+~~(.16*w)+' -'+~~(.05*h)+' '+~~(.28*w)+' '+~~(.32*h)+' -'+~~(.54*w)+' -'+~~(.27*h)+'Z',snow,.64);
+ for(let j=0;j<29;j++){let z=r(),d=~~(z*w),e=~~(z*h+r()*12);t+=path('M'+(x-d)+' '+(y+e)+'l-'+~~(r()*w*.28)+' '+~~(r()*h*.37)+' '+~~(w*.14)+' -'+~~(h*.1)+'Z',snow,(r()*.47).toFixed(2))}
+ return t}
+ s+=mt(418,405,178,137,p[6],p[8])+mt(680,326,225,211,p[6],p[8])+mt(290,346,257,194,p[6],p[8])+mt(95,256+n*38,337,290-n*38,p[7],p[8])+mt(816,358,264,187,p[7],p[8]);
+ s+='<rect y="534" width="800" height="266" fill="'+u('w')+'"/>'+path('M400 534h246l-38 32-66 185Z',p[2],.25)+path('M0 532h377L115 752 0 782M800 532H637l163 136Z',p[7],.75);
+ for(let j=0;j<290;j++){let y=~~(r()*244),x=~~(r()*800);s+=path('M'+x+' '+(535+y)+'h'+~~(r()*(y/2+8))+'l-9 2',x>395&&x<562?p[2]:p[8],(.04+r()*.35).toFixed(2))}
+ for(let j=0;j<100;j++){let x=~~(r()*362),h=~~(r()*138*(1-x/380)+25),y=559-~~((360-x)*.14);s+=path('M'+x+' '+(y-h)+'l-'+~~(h*.17)+' '+h+'h'+~~(h*.34)+'Z',p[7])}
+ s+=path('M0 510L354 550 427 570 302 584 182 630 0 685Z',p[7])+path('M0 667Q234 559 428 568L227 623 123 738 0 812Z',p[8],.47)+path('M800 577L636 612 467 705 0 799H800Z',p[7]);
+ s+='<g transform="translate(290 490)"><path d="M0 30L24 0 73 10 98 40 88 40V67H3Z" fill="#161e30"/><path d="M-9 35L23 -5 78 6 104 41 54 32 23 2 0 36Z" fill="'+p[8]+'"/><path fill="#ffbd55" d="M9 36h11v19H9zm15 0h11v19H24zm34 4h9v12h-9zm12 0h9v12h-9z"/></g><g filter="'+u('f')+'">'+circle(322,537,33,'#ff9e39',.68)+'</g><rect width="800" height="800" filter="'+u('n')+'" opacity=".1" style="mix-blend-mode:screen"/>';
+ if(poster)s+='<g text-anchor="middle" fill="#fffffa"><text x="408" y="270" font-family="SimSun,serif" font-size="63" font-weight="bold" letter-spacing="18">极境回响</text><text x="403" y="311" font-family="Georgia,serif" font-size="17" letter-spacing="8">POLAR ECHOES</text><path d="M385 183h30M400 168v30" stroke="#ffffff" stroke-width="1.8"/><text x="400" y="661" font-size="13" font-family="Georgia" letter-spacing="5">66° 34′ N   /   2026</text></g>';
+ return s.replace('</defs>','<filter id="'+id+'sat"><feColorMatrix type="saturate" values="'+(.52+graph.strength/140)+'"/></filter></defs><g filter="'+u('sat')+'">')+'</g></svg>'
+}
+const cache=new Map();
+function pic(n,poster=false,ratio=1){
+ let key=n+'-'+poster+'-'+ratio+'-'+graph.strength;
+ if(!cache.has(key)) cache.set(key,URL.createObjectURL(new Blob([art(n,poster,ratio)],{type:'image/svg+xml'})));
+ return '<img draggable="false" alt="'+(poster?'极境回响海报':'极地风景参考图')+'" style="object-fit:cover;width:100%;height:100%;display:block" src="'+cache.get(key)+'">'
+}
+
+// [图标、家族色、证据、动作、错误示例、设计提醒]
+const recipes={
+resource:['file','sky','一个可核查的输入，优先原始内容片段和来源','检查来源','源文件已移走，请重新选择文件并核对原绑定。','只读输入不要出现模型设置或通用输入端口。'],
+delivery:['box','mint','实际产物、文件名和保存状态分开显示','查看产物','目标目录不可写，请选择获准的输出位置。','预览成功不能替代写入回执。'],
+media_image:['image','lilac','优先被选中的成图，附真实尺寸、张数和版本','放大原图','参考图已不可用，请定位缺失槽并重新绑定。','保留完整画幅查看入口，参数变化后标出上次结果。'],
+media_video:['play','rose','首尾帧或成片封面，附时长、帧率和方向','查看成片','尾帧比例不匹配，请核对输入帧和目标画幅。','不在缩略图中同时播放多个视频。'],
+bundle_ops:['grid','sky','突出包内命名通道、数量和本次走向','检查映射','目标通道缺失，请检查上下游端口映射。','不可依靠列表索引恢复接线。'],
+knowledge:['stack','lilac','说明来源范围，显示命中摘要、引用或写入结果','查看来源','目录超出授权范围，请选择可读目录。','零命中不等于故障，不能展示未获授权的条目。'],
+collection:['folder','sky','总数、排序和前几个成员。按素材类型选择缩略图或清单','展开清单','某个引用已失效，请定位成员并重新绑定。','不要因原语是 script 就展示命令行。'],
+verifier:['shield','rose','标明标准、判定及下一条路径；候选图使用相同缩放和裁切','核对证据','缺少必需的候选项，请返回上游补齐输入。','判定打回是业务结果，要与执行失败分开。'],
+agent:['bot','lilac','角色、当前任务和最近有效动作。详情再显示完整提示词与授权','查看任务','所选模型当前不可用，请检查连接或替换已配置模型。','等待时显示真实等待对象，不用常亮动画假装运行。'],
+script:['terminal','mint','工具名称和真实结果摘要。原始日志只露关键一行，细节进入控制台','查看执行日志','步骤未完成，请检查脱敏日志和输入，再决定能否重试。','避免复制完整脚本。发生外部操作时优先核对副作用。'],
+gate:['shield','gold','待决定的对象、版本及影响，按钮使用明确动词','检查审批单','报告已更新，请重新打开最新版本再决定。','执行批准前检查权限与版本，不允许重复提交。'],
+chamber:['cube','lilac','总排引脚、内部规模、局部异常，提供可返回的下钻入口','进入执行室','内层的素材输入丢失，请定位到具体室内节点。','不得因折叠隐藏失败。内部布局不改变外部引脚身份。'],
+subgraph:['version','sky','显示引用目标、绑定版本及映射关系','打开引用','目标图不可用，请重新绑定或检查访问权限。','与内联室区分，避免用户误改外部原件。'],
+wiring:['link','sky','保留接点、类型和通道名。方向与配对比卡片外框重要','定位另一端','对应通道已断开，请检查同组配对和通道 ID。','纯布线元件不显示模型、费用或虚构的执行进度。']
+};
+const overrides={
+commander:['tree','gold','职责代替重复编号。显示直属任务、待决事项和最后有效事件','查看直属任务','任务状态尚未同步，请核对当前分支与最后回执。','不以节点距离推断权属，不按子树总数冒充直属人数。'],
+'desktop-operator':['panel','lilac','目标设备、控制范围、会话状态与接管出口','查看控制范围','控制会话已中断，请先检查设备当前状态。','不自动恢复敏感操作，不显示未授权画面。'],
+'browser-operator':['eye','lilac','当前页来源、当前动作和操作范围','查看浏览器','目标标签页已关闭，请选择可见目标。','地址和页面摘要都需脱敏。'],
+'terminal-shell':['terminal','mint','会话和目录，最近一条可公开输出与退出状态','查看终端','会话已断开，请先核对命令是否已经生效。','断线不等于执行失败，避免重复提交命令。'],
+'collab-table':['grid','sky','表名、字段和有限行预览，区分已保存与本地草稿','打开数据表','行已被更新，请对比最新记录并合并。','不将大表完全渲染在卡片里。'],
+'source-web':['link','sky','来源域名、抓取时间与一条正文摘要','检查网页来源','网页尚未抓取成功，请检查来源与访问范围。','明确标注缓存快照，不回显授权信息。'],
+'judge-compare':['shield','rose','同一视口下比较候选 A 和 B，附判定标准和被选对象','核对差异','候选 B 暂不可读，请补齐后再比较。','避免用不同缩放和裁切影响判断。'],
+'knowledge-memory':['stack','lilac','本次写入对象、可见范围与记录回执','查看记录','未确认写入结果，请先检查记录。','不能把已提交请求写成已保存。'],
+'sys-http-request':['link','mint','显示请求方法、脱敏域名、真实状态码与耗时','查看请求摘要','连接中断，写入结果未知，请先检查服务记录。','隐藏密钥与敏感请求体，禁止直接自动重放。'],
+'sink-preview':['eye','mint','清楚区分当前预览和实际落盘的文件','放大预览','源产物已失效，请核对本次运行的输出。','仅提供预览时不可显示保存成功。']
+};
+const specimen={
+'source-task':'创作一张北极圈冬季海报，保留雪山、极光与小屋。',
+'source-text':'极境回响　/　POLAR ECHOES','source-audio':'海岸风声.wav　　00:38','source-document':'旅行简报.pdf　　6 页','source-web':'example.org　/　极地旅行指南','source-board':'分镜草图　·　6 个图形',
+'collab-table':'主题　　负责人　　交付日','planner':'已整理 3 项需求，生成 2 条工作路径。',reader:'检索到 4 条来源，已整理摘要。',engineer:'完成标题布局调整，提交 2 处修改。',inspector:'通过 4 / 5 项　·　缺少来源标注',router:'路线 B　·　需要进一步复核',
+commander:'前端复核　·　3 项直属任务均已验收','assistant-listener':'监听范围　·　当前会话','assistant-controller':'会话指令　·　已提交本轮决定','assistant-spec':'已整理目标、约束和验收条件。','ai-assistant':'对话摘要已写入当前步骤。',agent:'已整理输入，输出处理摘要。','browser-operator':'example.org　·　已提取标题','desktop-operator':'设备 A　·　会话已释放',
+'script-test':'通过 18 项　·　跳过 1 项','gate-approve':'交付海报　·　版本 03','sink-artifact':'极境回响.svg　·　已保存',
+'resource-shelf':'12 个资源　·　按导入顺序',folder:'旅行项目　·　4 个子目录','document-basket':'调研报告.pdf　+ 3 份资料','output-basket':'本次交付　·　5 项成果',
+'script-js':'返回 12 条记录','script-py':'已生成 3 个输出文件','script-split-json':'3 个字段　→　3 路输出','script-merge-text':'4 个文本片段　→　1 份摘要','sys-doc-parse':'brief.pdf　·　提取正文 6 页','sys-table-ops':'筛选结果　·　18 / 120 行','sys-template-merge':'6 个变量已替换','sys-rule-router':'规则 02 命中　·　走复核分支','sys-http-request':'GET　example.org　·　200','sys-file-export':'报告.csv　·　写入完成','terminal-shell':'工作区终端　·　退出码 0',
+chamber:'内联图　·　8 节点　·　2 入 1 出',external:'引用　·　素材清洗 v3','bundle-pack':'图像、标题、来源　→　素材包','bundle-unpack':'素材包　→　3 个命名字段','bundle-switch':'已选通道　·　海报方案 B','knowledge-rag':'命中 3 条　·　极地气候笔记','knowledge-memory':'新记录　·　构图复盘 #12','knowledge-dir':'素材目录　·　可见 18 个文件',
+'wiring-hub':'集线器　·　3 路','wiring-reroute':'文本','wiring-relay-in':'接收　·　主图 A','wiring-relay-out':'引出　·　主图 A'
+};
+const states=['静息','运行中','已完成','等待人工','失败','未达'],colors=['sub','gold','mint','gold','rose','dim'];
+let cid='media_image',pid='media-image',state=2,short=false,selected=false;
+const items=snapshot.items.concat([['external','引用子流程','subgraph','subgraph','大类示例。当前快照中没有单独的内置预制件。']]);
+const pill=(a,t,s)=>B(a,'',esc(t),s?'on':'');
+const picBox=(n,p=false)=>'<div class="image">'+pic(n,p)+'</div>';
+function sample(id){
+ if(['media-image','sink-preview'].includes(id))return picBox(0,true)+'<div class="spread small" style="margin-top:6px"><span>1600 × 1600　·　v3</span><span>1 / 2</span></div>';
+ if(id==='source-media')return picBox(3);
+ if(id==='album')return '<div class="stack">'+[1,0,2].map(i=>picBox(i)).join('')+'</div>';
+ if(['media-video','source-video','judge-compare'].includes(id))return '<div class="pair">'+picBox(0,true)+picBox(2,true)+'</div><div class="spread small">'+(id==='judge-compare'?'<span>A　候选</span><span>B　已选</span>':'<span>首帧</span><span>尾帧 · 00:06</span>')+'</div>';
+ return '<div class="miniLine">'+esc(specimen[id]||'查看本次结果')+'</div>'
+}
+function draw(update=true){
+ const [id,name,kind,c,desc]=items.find(t=>t[0]===pid),[key,label,tabs,inp,out,branch]=snapshot.classes.find(t=>t[0]===c), [icon,color,proof,act,fail,bad]=overrides[id]||recipes[c],wire=c==='wiring',st=wire?['未接线','已连接','通道异常']:states,j=wire?[0,2,4].indexOf(state):state,edge=wire?'sky':colors[state];
+ let port=wire?'使用专用通道和配对规则':(inp?'可配置输入':'无通用输入')+' · '+(out?'可配置输出':'无通用输出')+(branch?' · 允许分支角色':'');
+ html('classes',snapshot.classes.map(([id,l])=>B('class:'+id,recipes[id][0],'<span class="grow cut" style="text-align:left">'+esc(l)+'</span><span class="mono dim">'+snapshot.items.filter(p=>p[3]===id).length+'</span>',id===c?'on':'')).join(''));
+ $('name').textContent=name;$('meta').textContent=(id==='external'?'大类示意':'builtin:'+id)+'　/　'+kind+'　/　'+c;
+ $('variants').hidden=items.filter(p=>p[3]===c).length<2;
+ html('variants',items.filter(p=>p[3]===c).map(([i,n])=>pill('pick:'+i,n,i===id)).join(''));
+ $('desc').textContent=desc;
+ html('states',st.map((v,i)=>pill('state:'+(wire?[0,2,4][i]:i),v,j===i)).join(''));
+ $('pick').textContent=selected?'取消选中':'叠加选中';$('detail').textContent=short?'展开卡片':'缩为摘要';
+ let txt=st[j],inner=['显示缺少的输入和真实入口','仅展示已确认的阶段，避免伪进度','以本次真实结果为准','标明等待对象和可处理者',fail,'上游条件未满足'][state];
+ let advice=['静息不等于成功。已配置的节点保留来源摘要。','有真实事件才显示运行态。没有进度数据时不生成百分比。','核对输入、版本与结果。没有可验证产物时不沿用本例的完成文案。','仅在真实等待人工的流程出现。如果决定由别处的闸门负责，定位该闸门即可。','保留可识别的来源与恢复出口。选中角标不得覆盖错误边框。','未到达与运行失败分开。路径弱化，名称仍须可读。'][state];
+ if(wire)advice=state===4?fail:'线头只表示通道连接情况。异常需说明受影响的来源和接收端。';
+ if(id==='commander'&&state===3)inner='前端复核　·　3 项直属任务，1 项待你验收';
+ if(id==='gate-approve'&&state===3)inner='海报 v3 待确认。签收后将进入归档。';
+ let detail=state===2?sample(id):'<div class="miniLine">'+esc(inner)+'</div>';
+ const corners=selected?'<span class="flag tl"></span><span class="flag br"></span>':'';
+ const ports=(inp||wire?'<i class="port in"></i>':'')+(out||wire?'<i class="port out"></i>':'');
+ let shell=wire?'<div class="spread" style="padding:12px 15px;font-size:13px">'+I(icon)+'<b>'+esc(specimen[id])+'</b><span class="'+colors[state]+'">'+txt+'</span></div>':'<div class="clip"><div class="heading">'+S(icon,color)+'<b class="grow cut" title="'+esc(name)+'">'+esc(name)+'</b><span class="row badge smico">'+I(['clock','run','ok','clock','help','pause'][state])+txt+'</span></div>'+(short?'':'<div class="evidence">'+detail+'</div><div class="meta spread"><span>'+esc(label)+'</span><span>'+esc(state===4?'查看原因':act)+'</span></div>')+'</div>';
+ html('diagram','<div class="card" style="--edge:var(--'+(state===4?'rose':edge)+');'+(wire?'max-width:225px;border-radius:9px;':'')+'">'+shell+corners+ports+'</div>');
+ html('explain','<strong class="gold">'+txt+'</strong>　'+esc(advice)+(selected?' 角标表示选中，边框仍表达原有状态。':'')+(short?' 摘要态仍保留状态信号。':''));
+ html('recipe','<h3>卡片先给什么</h3><p>'+esc(proof)+'</p><h3>优先动作</h3><p>'+esc(act)+'</p><h3>属性栏分区</h3><div class="wrap">'+tabs.map(t=>'<span class="chip">'+esc(t)+'</span>').join('')+'</div><hr><h3>通用端口编辑能力</h3><p>'+port+'。实际端口以合并配置为准。</p><h3>异常时怎样恢复</h3><p>'+esc(fail)+'</p><h3>设计提醒</h3><p>'+esc(bad)+'</p>');
+ if(update){
+ $('message').textContent='';
+ $('brief').value=['请按方解石 docs/standards/02、03、06 设计并验收「'+name+'」的同类扩展。','用户目标及新增差异 = 待填写','参照对象 = '+$('meta').textContent,'首屏证据 = '+proof,'优先动作 = '+act+'，先核实数据源、授权和真实执行入口。','详情分区 = '+tabs.join(' / '),'通用能力 = '+port+'。核实每个端口 ID、类型和方向。','异常示例 = '+fail,'设计提醒 = '+bad,'核对原语与大类、旧图兼容、用户主题、连线、草稿、焦点恢复和长文本。','交付时分别报告实际支持、未接线项、已测场景和实机证据。示例内容不可硬编码。'].join('\n')
+ }
+}
+function choose(id){pid=id;cid=items.find(p=>p[0]===id)[3];state=cid==='gate'||id==='commander'?3:2;draw()}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('[data-a]');if(!b)return;
+ let [k,v]=b.dataset.a.split(':');
+ if(k==='state'){state=+v;draw(false);return}
+ $('query').value='';html('matches','');choose(k==='class'?items.find(p=>p[3]===v)[0]:v);
+ if(innerWidth<=710)document.querySelector('main').scrollIntoView()
+});
+$('query').oninput=e=>{let q=e.target.value.toLowerCase().trim();html('matches',q?items.filter(t=>t.slice(0,4).join(' ').toLowerCase().includes(q.replace(/^builtin:/,''))).map(([id,n])=>B('pick:'+id,'',esc(n)+'<span class="mono">'+id+'</span>')).join('')||'<p class="note">未找到，请换个名称或原语</p>':'')};
+$('pick').onclick=()=>{selected=!selected;draw(false)};$('detail').onclick=()=>{short=!short;draw(false)};
+$('theme').onclick=()=>document.body.classList.toggle('day');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('brief').value);$('message').textContent='交接单已复制'}catch{$('brief').select();$('message').textContent='已选中全文，按 Ctrl+C 或长按复制'}};
+draw();
+</script></body></html>

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 查看更新日志（CHANGELOG）
+    url: https://github.com/leleou209/calcite/blob/main/CHANGELOG.md
+    about: 反馈前可先确认问题是否已在最新版本中修复
+  - name: 3 天发版节奏与上游更新规范
+    url: https://github.com/leleou209/calcite/blob/main/docs/MAINTENANCE_AND_RELEASE_PLAYBOOK.md
+    about: 了解方解石的收集、修复、全检与发布周期
+  - name: 上游依赖三层清单与模型适配台账
+    url: https://github.com/leleou209/calcite/blob/main/docs/UPSTREAM_TRACKING.md
+    about: 查看 Pi / CUA Driver / Electron 等上游跟进策略

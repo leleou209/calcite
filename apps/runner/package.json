@@ -1,0 +1,22 @@
+{
+  "name": "@calcite/runner",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "run": "node src/main.ts"
+  },
+  "dependencies": {
+    "@calcite/artifacts": "workspace:*",
+    "@calcite/contract": "workspace:*",
+    "@calcite/graph": "workspace:*",
+    "@calcite/node-agent": "workspace:*",
+    "@calcite/runtime": "workspace:*",
+    "@calcite/store": "workspace:*",
+    "@earendil-works/pi-ai": "catalog:",
+    "@earendil-works/pi-coding-agent": "catalog:",
+    "@calcite/prefab": "workspace:*",
+    "@calcite/archive": "workspace:*",
+    "@calcite/vcs": "workspace:*"
+  }
+}

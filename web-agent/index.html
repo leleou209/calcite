@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calcite Web Agent</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0e14;
+    --surface: #121722;
+    --surface-2: #182030;
+    --surface-hover: #202a3d;
+    --border: #243045;
+    --text: #e6ebf5;
+    --muted: #8a99b3;
+    --accent: #4f7cff;
+    --accent-hover: #3d69eb;
+    --accent-soft: rgba(79, 124, 255, 0.14);
+    --user-bg: #274bdb;
+    --user-text: #ffffff;
+    --ok: #34d399;
+    --ok-soft: rgba(52, 211, 153, 0.14);
+    --warn: #fbbf24;
+    --warn-soft: rgba(251, 191, 36, 0.14);
+    --err: #f87171;
+    --err-soft: rgba(248, 113, 113, 0.14);
+    --code-bg: #0a0d13;
+    --radius: 12px;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --surface-2: #eef2f8;
+    --surface-hover: #e3e9f4;
+    --border: #d5deec;
+    --text: #151c29;
+    --muted: #5a677d;
+    --accent: #2c5be8;
+    --accent-hover: #2149c4;
+    --accent-soft: rgba(44, 91, 232, 0.1);
+    --user-bg: #2c5be8;
+    --user-text: #ffffff;
+    --ok: #059669;
+    --ok-soft: rgba(5, 150, 105, 0.12);
+    --warn: #b45309;
+    --warn-soft: rgba(180, 83, 9, 0.12);
+    --err: #dc2626;
+    --err-soft: rgba(220, 38, 38, 0.1);
+    --code-bg: #f0f3f9;
+    --shadow: 0 6px 20px rgba(21, 28, 41, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    padding: 10px 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+  .dot.on { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+  .dot.streaming { background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 1.2s infinite; }
+  .dot.err { background: var(--err); }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  header h1 {
+    font-size: 14px;
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .status-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .badge.ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+  .badge.info { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+  .badge.warn { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
+  .badge.err { color: var(--err); background: var(--err-soft); border-color: transparent; }
+  .toolbar-btn {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .toolbar-btn:hover { background: var(--surface-hover); }
+  .config-panel {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px 12px;
+    font-size: 12px;
+  }
+  .config-panel.collapsed { display: none; }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .field input, .field select {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 8px;
+    font: inherit;
+    font-size: 12px;
+    outline: none;
+  }
+  .field input:focus, .field select:focus { border-color: var(--accent); }
+  .layout {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+  }
+  #log {
+    flex: 1;
+    min-width: 0;
+    overflow-y: auto;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .msg {
+    max-width: min(82%, 780px);
+    padding: 12px 15px;
+    border-radius: var(--radius);
+    line-height: 1.6;
+    word-break: break-word;
+    font-size: 14px;
+    box-shadow: var(--shadow);
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: var(--user-bg);
+    color: var(--user-text);
+    border-bottom-right-radius: 4px;
+    white-space: pre-wrap;
+  }
+  .msg.agent {
+    align-self: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+  }
+  .msg.agent.err { border-color: var(--err); }
+  .msg.agent.aborted { border-color: var(--warn); }
+  .md-body p { margin: 0 0 8px; }
+  .md-body p:last-child { margin-bottom: 0; }
+  .md-body h1, .md-body h2, .md-body h3 { margin: 10px 0 6px; font-size: 15px; line-height: 1.35; }
+  .md-body h1 { font-size: 16px; }
+  .md-body ul, .md-body ol { margin: 6px 0; padding-left: 20px; }
+  .md-body li { margin: 3px 0; }
+  .md-body blockquote {
+    margin: 8px 0;
+    padding: 4px 10px;
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+    background: var(--surface-2);
+    border-radius: 0 6px 6px 0;
+  }
+  .md-body code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+  .md-body pre {
+    margin: 8px 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .md-body pre code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 12px;
+  }
+  .md-body a { color: var(--accent); text-decoration: underline; }
+  .stream-caret {
+    display: inline-block;
+    width: 7px;
+    height: 14px;
+    margin-left: 3px;
+    vertical-align: -2px;
+    background: var(--accent);
+    border-radius: 2px;
+    animation: pulse 0.8s infinite;
+  }
+  .artifact-gallery {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+  }
+  .artifact-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .artifact-card img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    display: block;
+    background: var(--code-bg);
+  }
+  .artifact-card video {
+    width: 100%;
+    max-height: 220px;
+    display: block;
+    background: #000;
+  }
+  .artifact-card audio {
+    width: 100%;
+    padding: 8px;
+  }
+  .artifact-caption {
+    padding: 7px 9px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .artifact-caption a {
+    color: var(--accent);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  aside#artifact-drawer {
+    width: 300px;
+    border-left: 1px solid var(--border);
+    background: var(--surface);
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  aside#artifact-drawer.hidden { display: none; }
+  aside#artifact-drawer h2 {
+    margin: 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  footer {
+    padding: 12px 18px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  textarea {
+    flex: 1;
+    resize: none;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 13px;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    min-height: 44px;
+    max-height: 180px;
+  }
+  textarea:focus { border-color: var(--accent); }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 0 18px;
+    height: 44px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-danger {
+    background: var(--err-soft);
+    color: var(--err);
+    border: 1px solid var(--err);
+    border-radius: 10px;
+    padding: 0 14px;
+    height: 44px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-danger.hidden { display: none; }
+  @media (max-width: 720px) {
+    .msg { max-width: 94%; }
+    aside#artifact-drawer { position: fixed; right: 0; top: 52px; bottom: 68px; z-index: 20; box-shadow: var(--shadow); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="dot" id="dot" aria-hidden="true"></span>
+    <h1>Calcite Web Agent</h1>
+    <span class="badge" id="status-badge">就绪</span>
+    <span class="badge hidden" id="node-badge"></span>
+    <span class="badge hidden" id="run-badge"></span>
+  </div>
+  <div class="status-bar">
+    <button type="button" class="toolbar-btn" id="toggle-config">连接配置</button>
+    <button type="button" class="toolbar-btn" id="toggle-gallery">产物库 (0)</button>
+    <button type="button" class="toolbar-btn" id="toggle-theme">浅色/深色</button>
+  </div>
+</header>
+
+<section class="config-panel collapsed" id="config-panel" aria-label="图与端点配置">
+  <div class="field">
+    <label for="cfg-mode">传输通道</label>
+    <select id="cfg-mode">
+      <option value="bridge">App Bridge v2（工作浏览器托管）</option>
+      <option value="webhook">自定义 Webhook SSE/JSON 端点</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="cfg-graph">目标图 ID / Action</label>
+    <input id="cfg-graph" type="text" placeholder="自动识别（默认 action=chat）" />
+  </div>
+  <div class="field">
+    <label for="cfg-node">响应节点 UID（可选）</label>
+    <input id="cfg-node" type="text" placeholder="留空自动捕获输出节点" />
+  </div>
+  <div class="field">
+    <label for="cfg-bb">响应黑板槽（可选）</label>
+    <input id="cfg-bb" type="text" placeholder="如 final_reply" />
+  </div>
+  <div class="field">
+    <label for="cfg-endpoint">Webhook 端点（Webhook 模式）</label>
+    <input id="cfg-endpoint" type="text" placeholder="http://127.0.0.1:4173/hooks/chat" />
+  </div>
+</section>
+
+<div class="layout">
+  <main id="log" aria-live="polite"></main>
+  <aside id="artifact-drawer" class="hidden" aria-label="本会话产物画廊">
+    <h2>多媒体产物画廊</h2>
+    <div id="drawer-gallery" class="artifact-gallery"></div>
+  </aside>
+</div>
+
+<footer>
+  <textarea id="input" placeholder="输入指令或问题…（Enter 发送，Shift+Enter 换行）"></textarea>
+  <button type="button" class="btn-danger hidden" id="abort">中止</button>
+  <button type="button" class="btn-primary" id="send">发送</button>
+</footer>
+
+<script src="/__calcite_bridge__/client.js"></script>
+<script>
+(function () {
+  var STORAGE_CFG_KEY = "calcite.webAgent.config.v2";
+  var STORAGE_THEME_KEY = "calcite.webAgent.theme.v2";
+
+  var logEl = document.getElementById("log");
+  var inputEl = document.getElementById("input");
+  var sendBtn = document.getElementById("send");
+  var abortBtn = document.getElementById("abort");
+  var dotEl = document.getElementById("dot");
+  var statusBadge = document.getElementById("status-badge");
+  var nodeBadge = document.getElementById("node-badge");
+  var runBadge = document.getElementById("run-badge");
+  var configPanel = document.getElementById("config-panel");
+  var toggleConfigBtn = document.getElementById("toggle-config");
+  var toggleGalleryBtn = document.getElementById("toggle-gallery");
+  var toggleThemeBtn = document.getElementById("toggle-theme");
+  var drawerEl = document.getElementById("artifact-drawer");
+  var drawerGalleryEl = document.getElementById("drawer-gallery");
+
+  var cfgModeEl = document.getElementById("cfg-mode");
+  var cfgGraphEl = document.getElementById("cfg-graph");
+  var cfgNodeEl = document.getElementById("cfg-node");
+  var cfgBbEl = document.getElementById("cfg-bb");
+  var cfgEndpointEl = document.getElementById("cfg-endpoint");
+
+  var busy = false;
+  var activeTurn = null;
+  var bridgeSub = null;
+  var sessionArtifacts = [];
+
+  // ── 1. 严格 XSS 转义与 URL 消毒 ───────────────────────────────
+  function escapeHtml(raw) {
+    return String(raw == null ? "" : raw)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function sanitizeLinkUrl(raw) {
+    var trimmed = String(raw || "").trim();
+    if (!trimmed) return "";
+    if (/^(https?:\/\/|\/|\.\/|#)/i.test(trimmed)) return trimmed;
+    return "";
+  }
+
+  function sanitizeMediaUrl(raw) {
+    var trimmed = String(raw || "").trim();
+    if (!trimmed) return "";
+    if (/^(https?:\/\/|\/|\.\/|blob:|data:(image|audio|video)\/)/i.test(trimmed)) return trimmed;
+    return "";
+  }
+
+  function formatInlineMarkdown(escapedLine) {
+    var s = escapedLine;
+    s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (_m, label, url) {
+      var safe = sanitizeLinkUrl(url.replace(/&amp;/g, "&"));
+      if (!safe) return label;
+      return '<a href="' + escapeHtml(safe) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+    });
+    return s;
+  }
+
+  function renderMarkdownSafe(raw) {
+    var text = String(raw == null ? "" : raw).replace(/\r\n/g, "\n");
+    var fenceParts = text.split(/```([^\n]*)\n([\s\S]*?)```/g);
+    var htmlParts = [];
+    for (var i = 0; i < fenceParts.length; i += 3) {
+      var block = fenceParts[i] || "";
+      if (block) {
+        var lines = block.split("\n");
+        var inUl = false;
+        var inOl = false;
+        var paraBuf = [];
+        var flushPara = function () {
+          if (paraBuf.length === 0) return;
+          htmlParts.push("<p>" + paraBuf.join("<br />") + "</p>");
+          paraBuf = [];
+        };
+        var closeLists = function () {
+          if (inUl) { htmlParts.push("</ul>"); inUl = false; }
+          if (inOl) { htmlParts.push("</ol>"); inOl = false; }
+        };
+        for (var j = 0; j < lines.length; j += 1) {
+          var rawLine = lines[j];
+          var trimmed = rawLine.trim();
+          if (!trimmed) {
+            flushPara();
+            closeLists();
+            continue;
+          }
+          var esc = escapeHtml(rawLine);
+          var heading = esc.match(/^(#{1,3})\s+(.+)$/);
+          if (heading) {
+            flushPara();
+            closeLists();
+            var level = heading[1].length;
+            htmlParts.push("<h" + level + ">" + formatInlineMarkdown(heading[2]) + "</h" + level + ">");
+            continue;
+          }
+          var quote = esc.match(/^&gt;\s?(.*)$/);
+          if (quote) {
+            flushPara();
+            closeLists();
+            htmlParts.push("<blockquote>" + formatInlineMarkdown(quote[1]) + "</blockquote>");
+            continue;
+          }
+          var ulItem = esc.match(/^\s*[-*]\s+(.+)$/);
+          if (ulItem) {
+            flushPara();
+            if (inOl) { htmlParts.push("</ol>"); inOl = false; }
+            if (!inUl) { htmlParts.push("<ul>"); inUl = true; }
+            htmlParts.push("<li>" + formatInlineMarkdown(ulItem[1]) + "</li>");
+            continue;
+          }
+          var olItem = esc.match(/^\s*\d+\.\s+(.+)$/);
+          if (olItem) {
+            flushPara();
+            if (inUl) { htmlParts.push("</ul>"); inUl = false; }
+            if (!inOl) { htmlParts.push("<ol>"); inOl = true; }
+            htmlParts.push("<li>" + formatInlineMarkdown(olItem[1]) + "</li>");
+            continue;
+          }
+          closeLists();
+          paraBuf.push(formatInlineMarkdown(esc));
+        }
+        flushPara();
+        closeLists();
+      }
+      if (i + 2 < fenceParts.length) {
+        var lang = escapeHtml((fenceParts[i + 1] || "").trim());
+        var code = escapeHtml(fenceParts[i + 2] || "");
+        htmlParts.push('<pre><code data-lang="' + lang + '">' + code + "</code></pre>");
+      }
+    }
+    return htmlParts.join("");
+  }
+
+  // ── 2. 主题与动态配置 ──────────────────────────────────────────
+  function applyTheme(theme) {
+    var next = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem(STORAGE_THEME_KEY, next); } catch (_) {}
+  }
+
+  function initTheme() {
+    var saved = "";
+    try { saved = localStorage.getItem(STORAGE_THEME_KEY) || ""; } catch (_) {}
+    if (saved === "light" || saved === "dark") {
+      applyTheme(saved);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
+      applyTheme("light");
+    } else {
+      applyTheme("dark");
+    }
+  }
+
+  function hasBridgeV2() {
+    return typeof window.calciteBridge !== "undefined" && window.calciteBridge.version >= 2;
+  }
+
+  function loadConfig() {
+    var params = new URLSearchParams(window.location.search || "");
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_CFG_KEY) || "{}") || {}; } catch (_) {}
+    var defaultMode = params.get("mode") || saved.mode || (hasBridgeV2() ? "bridge" : "webhook");
+    cfgModeEl.value = defaultMode === "webhook" ? "webhook" : "bridge";
+    cfgGraphEl.value = params.get("graphId") || params.get("action") || saved.graphId || "";
+    cfgNodeEl.value = params.get("node") || params.get("responseNodeUid") || saved.responseNodeUid || "";
+    cfgBbEl.value = params.get("blackboard") || params.get("responseBlackboardKey") || saved.responseBlackboardKey || "";
+    cfgEndpointEl.value = params.get("endpoint") || saved.endpoint || "";
+  }
+
+  function saveConfig() {
+    var cfg = {
+      mode: cfgModeEl.value,
+      graphId: cfgGraphEl.value.trim(),
+      responseNodeUid: cfgNodeEl.value.trim(),
+      responseBlackboardKey: cfgBbEl.value.trim(),
+      endpoint: cfgEndpointEl.value.trim()
+    };
+    try { localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify(cfg)); } catch (_) {}
+    return cfg;
+  }
+
+  function setRunStatus(kind, label, runId, activeNode) {
+    statusBadge.className = "badge" + (kind ? " " + kind : "");
+    statusBadge.textContent = label;
+    dotEl.className =
+      kind === "info" ? "dot streaming" :
+      kind === "ok" ? "dot on" :
+      kind === "err" ? "dot err" : "dot";
+    if (runId) {
+      runBadge.textContent = "run: " + runId;
+      runBadge.classList.remove("hidden");
+    } else if (runId === "") {
+      runBadge.classList.add("hidden");
+    }
+    if (activeNode) {
+      nodeBadge.textContent = "节点: " + activeNode;
+      nodeBadge.classList.remove("hidden");
+    } else if (activeNode === "") {
+      nodeBadge.classList.add("hidden");
+    }
+  }
+
+  // ── 3. 多媒体产物归一化与渲染 ──────────────────────────────────
+  function inferMediaKind(att) {
+    var kind = String((att && att.kind) || "").toLowerCase();
+    var mime = String((att && att.mimeType) || "").toLowerCase();
+    var uri = String((att && (att.url || att.uri || att.src)) || "").toLowerCase();
+    if (kind === "image" || mime.indexOf("image/") === 0 || /\.(png|jpe?g|webp|gif|svg)(\?|$)/.test(uri)) return "image";
+    if (kind === "video" || mime.indexOf("video/") === 0 || /\.(mp4|webm|mov|m4v)(\?|$)/.test(uri)) return "video";
+    if (kind === "audio" || mime.indexOf("audio/") === 0 || /\.(mp3|wav|ogg|m4a|flac)(\?|$)/.test(uri)) return "audio";
+    return "file";
+  }
+
+  function normalizeArtifact(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var safeUrl = sanitizeMediaUrl(raw.url || raw.uri || raw.src || "");
+    if (!safeUrl) return null;
+    return {
+      url: safeUrl,
+      name: String(raw.name || raw.label || safeUrl.split("/").pop() || "artifact"),
+      mimeType: String(raw.mimeType || ""),
+      kind: inferMediaKind(raw),
+      nodeUid: typeof raw.nodeUid === "string" ? raw.nodeUid : ""
+    };
+  }
+
+  function extractArtifactsFromPayload(payload) {
+    var list = [];
+    if (!payload || typeof payload !== "object") return list;
+    var candidates = [];
+    if (Array.isArray(payload.attachments)) candidates = candidates.concat(payload.attachments);
+    if (Array.isArray(payload.artifacts)) candidates = candidates.concat(payload.artifacts);
+    if (Array.isArray(payload.media)) candidates = candidates.concat(payload.media);
+    if (payload.data && typeof payload.data === "object") {
+      if (Array.isArray(payload.data.attachments)) candidates = candidates.concat(payload.data.attachments);
+      if (Array.isArray(payload.data.artifacts)) candidates = candidates.concat(payload.data.artifacts);
+    }
+    for (var i = 0; i < candidates.length; i += 1) {
+      var norm = normalizeArtifact(candidates[i]);
+      if (norm) list.push(norm);
+    }
+    return list;
+  }
+
+  function createArtifactCardEl(art) {
+    var card = document.createElement("div");
+    card.className = "artifact-card";
+    if (art.kind === "image") {
+      var img = document.createElement("img");
+      img.src = art.url;
+      img.alt = art.name;
+      img.loading = "lazy";
+      card.appendChild(img);
+    } else if (art.kind === "video") {
+      var vid = document.createElement("video");
+      vid.src = art.url;
+      vid.controls = true;
+      vid.preload = "metadata";
+      card.appendChild(vid);
+    } else if (art.kind === "audio") {
+      var aud = document.createElement("audio");
+      aud.src = art.url;
+      aud.controls = true;
+      aud.preload = "metadata";
+      card.appendChild(aud);
+    }
+    var cap = document.createElement("div");
+    cap.className = "artifact-caption";
+    var link = document.createElement("a");
+    link.href = art.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = art.name;
+    cap.appendChild(link);
+    var tag = document.createElement("span");
+    tag.textContent = art.kind.toUpperCase();
+    cap.appendChild(tag);
+    card.appendChild(cap);
+    return card;
+  }
+
+  function recordArtifacts(turn, arts) {
+    if (!arts || arts.length === 0) return;
+    for (var i = 0; i < arts.length; i += 1) {
+      var art = arts[i];
+      var dup = sessionArtifacts.some(function (a) { return a.url === art.url; });
+      if (!dup) {
+        sessionArtifacts.push(art);
+        drawerGalleryEl.appendChild(createArtifactCardEl(art));
+      }
+      if (turn) {
+        var turnDup = turn.artifacts.some(function (a) { return a.url === art.url; });
+        if (!turnDup) {
+          turn.artifacts.push(art);
+          if (!turn.galleryEl) {
+            turn.galleryEl = document.createElement("div");
+            turn.galleryEl.className = "artifact-gallery";
+            turn.bubbleEl.insertBefore(turn.galleryEl, turn.metaEl);
+          }
+          turn.galleryEl.appendChild(createArtifactCardEl(art));
+        }
+      }
+    }
+    toggleGalleryBtn.textContent = "产物库 (" + sessionArtifacts.length + ")";
+  }
+
+  // ── 4. 消息气泡与流式渲染 ──────────────────────────────────────
+  function addUserBubble(text) {
+    var el = document.createElement("div");
+    el.className = "msg user";
+    el.textContent = text;
+    logEl.appendChild(el);
+    logEl.scrollTop = logEl.scrollHeight;
+    return el;
+  }
+
+  function addAgentBubble(initialMarkdown, extraClass) {
+    var el = document.createElement("div");
+    el.className = "msg agent" + (extraClass ? " " + extraClass : "");
+    var body = document.createElement("div");
+    body.className = "md-body";
+    body.innerHTML = renderMarkdownSafe(initialMarkdown || "");
+    var meta = document.createElement("div");
+    meta.className = "meta";
+    el.appendChild(body);
+    el.appendChild(meta);
+    logEl.appendChild(el);
+    logEl.scrollTop = logEl.scrollHeight;
+    return { bubbleEl: el, bodyEl: body, metaEl: meta, galleryEl: null, buffer: initialMarkdown || "", artifacts: [] };
+  }
+
+  function updateTurnBody(turn, streaming) {
+    if (!turn) return;
+    var rendered = renderMarkdownSafe(turn.buffer || (streaming ? "等待流式响应…" : "（未获得回复内容）"));
+    turn.bodyEl.innerHTML = rendered + (streaming ? '<span class="stream-caret"></span>' : "");
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  function setTurnMeta(turn, text) {
+    if (!turn) return;
+    turn.metaEl.textContent = text;
+  }
+
+  function extractFinalText(res, preferredNodeUid) {
+    if (!res || typeof res !== "object") return "";
+    if (typeof res.output === "string" && res.output.trim()) return res.output;
+    if (typeof res.blackboardValue === "string" && res.blackboardValue.trim()) return res.blackboardValue;
+    if (res.blackboardValue && typeof res.blackboardValue === "object") return JSON.stringify(res.blackboardValue, null, 2);
+    if (res.nodeOutputs && typeof res.nodeOutputs === "object") {
+      if (preferredNodeUid && typeof res.nodeOutputs[preferredNodeUid] === "string" && res.nodeOutputs[preferredNodeUid].trim()) {
+        return res.nodeOutputs[preferredNodeUid];
+      }
+      var keys = Object.keys(res.nodeOutputs);
+      for (var i = keys.length - 1; i >= 0; i -= 1) {
+        var val = res.nodeOutputs[keys[i]];
+        if (typeof val === "string" && val.trim()) return val;
+      }
+    }
+    return "";
+  }
+
+  // ── 5. App Bridge SSE 实时流订阅 ───────────────────────────────
+  function handleStreamEvent(ev) {
+    if (!ev || !ev.event) return;
+    var data = ev.data || {};
+    var evName = ev.event;
+    if (evName === "ready") {
+      if (!busy) setRunStatus("ok", "Bridge 已连接", "", "");
+      return;
+    }
+    if (!activeTurn || activeTurn.aborted) return;
+    if (data.runId && !activeTurn.runId) {
+      activeTurn.runId = String(data.runId);
+      setRunStatus("info", "流式运行中", activeTurn.runId, activeTurn.currentNode || "");
+    }
+    if (evName === "node_started") {
+      activeTurn.currentNode = String(data.nodeUid || data.nodeId || "");
+      setRunStatus("info", "运行中", activeTurn.runId || "", activeTurn.currentNode);
+      setTurnMeta(activeTurn, "执行节点: " + (activeTurn.currentNode || "…"));
+      return;
+    }
+    if (evName === "node_stream_delta" || evName === "node_delta") {
+      var targetNode = cfgNodeEl.value.trim();
+      var evNode = String(data.nodeUid || data.nodeId || "");
+      if (targetNode && evNode && evNode !== targetNode) return;
+      var delta = typeof data.delta === "string" ? data.delta : typeof data.text === "string" ? data.text : typeof data.chunk === "string" ? data.chunk : "";
+      if (delta) {
+        activeTurn.receivedStreamDelta = true;
+        activeTurn.buffer += delta;
+        if (evNode) activeTurn.currentNode = evNode;
+        setRunStatus("info", "流式输出中", activeTurn.runId || "", activeTurn.currentNode || "");
+        updateTurnBody(activeTurn, true);
+      }
+      return;
+    }
+    if (evName === "node_completed") {
+      var completedArts = extractArtifactsFromPayload(data);
+      recordArtifacts(activeTurn, completedArts);
+      var completedNode = String(data.nodeUid || data.nodeId || "");
+      if (completedNode) setTurnMeta(activeTurn, "节点完成: " + completedNode);
+      return;
+    }
+    if (evName === "run_ended") {
+      var finalStatus = String(data.status || "completed");
+      setRunStatus(finalStatus === "failed" ? "err" : "ok", finalStatus === "failed" ? "运行失败" : "已完成", activeTurn.runId || "", "");
+    }
+  }
+
+  function ensureBridgeStream() {
+    if (!hasBridgeV2() || bridgeSub) return;
+    if (typeof window.calciteBridge.subscribeStream === "function") {
+      bridgeSub = window.calciteBridge.subscribeStream(handleStreamEvent, {
+        events: [
+          "ready",
+          "node_stream_delta",
+          "node_delta",
+          "node_started",
+          "node_completed",
+          "node_sustained",
+          "blackboard_written",
+          "run_ended",
+          "bridge_event"
+        ],
+        onError: function () {
+          if (!busy) setRunStatus("warn", "SSE 重连中", "", "");
+        }
+      });
+    }
+  }
+
+  // ── 6. Webhook SSE/JSON 通道（非工作浏览器直连支持） ───────────
+  async function invokeWebhookEndpoint(cfg, text, turn) {
+    var endpoint = cfg.endpoint;
+    if (!endpoint) throw new Error("请先在「连接配置」中填写 Webhook 端点 URL");
+    var res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "text/event-stream, application/json" },
+      body: JSON.stringify({
+        message: text,
+        ...(cfg.graphId ? { graphId: cfg.graphId } : {}),
+        ...(cfg.responseNodeUid ? { responseNodeUid: cfg.responseNodeUid } : {}),
+        ...(cfg.responseBlackboardKey ? { responseBlackboardKey: cfg.responseBlackboardKey } : {})
+      }),
+      signal: turn.controller.signal
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    var ct = (res.headers.get("content-type") || "").toLowerCase();
+    if (ct.indexOf("text/event-stream") >= 0 && res.body) {
+      var reader = res.body.getReader();
+      var decoder = new TextDecoder();
+      var pending = "";
+      var currentEv = "message";
+      while (true) {
+        var step = await reader.read();
+        if (step.done) break;
+        pending += decoder.decode(step.value, { stream: true });
+        var lines = pending.split(/\r?\n/);
+        pending = lines.pop() || "";
+        for (var i = 0; i < lines.length; i += 1) {
+          var line = lines[i];
+          if (line.indexOf("event:") === 0) currentEv = line.slice(6).trim();
+          else if (line.indexOf("data:") === 0) {
+            var rawData = line.slice(5).trim();
+            if (!rawData || rawData === "[DONE]") continue;
+            var parsed = null;
+            try { parsed = JSON.parse(rawData); } catch (_) { parsed = { delta: rawData }; }
+            handleStreamEvent({ event: currentEv === "message" ? "node_stream_delta" : currentEv, data: parsed });
+          }
+        }
+      }
+      return { ok: true, status: "completed", runId: turn.runId, output: turn.buffer };
+    }
+    return await res.json();
+  }
+
+  // ── 7. 发送与中止控制 ──────────────────────────────────────────
+  function setBusyState(nextBusy) {
+    busy = nextBusy;
+    sendBtn.disabled = nextBusy;
+    if (nextBusy) abortBtn.classList.remove("hidden");
+    else abortBtn.classList.add("hidden");
+  }
+
+  function abortCurrentRun() {
+    if (!activeTurn || activeTurn.aborted) return;
+    activeTurn.aborted = true;
+    try { activeTurn.controller.abort(); } catch (_) {}
+    if (hasBridgeV2() && activeTurn.runId && typeof window.calciteBridge.sendEvent === "function") {
+      try {
+        window.calciteBridge.sendEvent("cancel_run", { runId: activeTurn.runId });
+      } catch (_) {}
+    }
+    activeTurn.bubbleEl.classList.add("aborted");
+    updateTurnBody(activeTurn, false);
+    setTurnMeta(activeTurn, "已手动中止" + (activeTurn.runId ? " · " + activeTurn.runId : ""));
+    setRunStatus("warn", "已中止", activeTurn.runId || "", "");
+    setBusyState(false);
+    inputEl.focus();
+  }
+
+  async function submit() {
+    var text = inputEl.value.trim();
+    if (!text || busy) return;
+    var cfg = saveConfig();
+    if (cfg.mode === "bridge" && !hasBridgeV2()) {
+      addAgentBubble("App Bridge v2 未就绪：请通过工作浏览器节点打开，或在「连接配置」切换为 Webhook 端点模式。", "err");
+      return;
+    }
+
+    setBusyState(true);
+    inputEl.value = "";
+    addUserBubble(text);
+    var startedAt = Date.now();
+    var turn = addAgentBubble("", "");
+    turn.aborted = false;
+    turn.receivedStreamDelta = false;
+    turn.runId = "";
+    turn.currentNode = "";
+    turn.controller = new AbortController();
+    activeTurn = turn;
+    updateTurnBody(turn, true);
+    setRunStatus("info", "运行中", "", "");
+
+    try {
+      var res;
+      if (cfg.mode === "webhook") {
+        res = await invokeWebhookEndpoint(cfg, text, turn);
+      } else {
+        ensureBridgeStream();
+        var payload = {
+          action: cfg.graphId || "chat",
+          input: { message: text },
+          mode: "sync",
+          timeoutMs: 120000
+        };
+        if (cfg.responseNodeUid) payload.responseNodeUid = cfg.responseNodeUid;
+        if (cfg.responseBlackboardKey) payload.responseBlackboardKey = cfg.responseBlackboardKey;
+        res = await window.calciteBridge.invoke(payload);
+      }
+      if (turn.aborted) return;
+      if (res && res.runId) turn.runId = String(res.runId);
+      recordArtifacts(turn, extractArtifactsFromPayload(res));
+      var finalReply = extractFinalText(res, cfg.responseNodeUid);
+      if (finalReply && (!turn.receivedStreamDelta || finalReply.length > turn.buffer.length)) {
+        turn.buffer = finalReply;
+      }
+      updateTurnBody(turn, false);
+      var elapsed = ((Date.now() - startedAt) / 1000).toFixed(2) + "s";
+      var statusLabel = (res && res.status) || "completed";
+      setTurnMeta(turn, "状态: " + statusLabel + (turn.runId ? " · " + turn.runId : "") + " · 耗时 " + elapsed);
+      setRunStatus(statusLabel === "failed" ? "err" : "ok", statusLabel === "failed" ? "失败" : "已完成", turn.runId || "", "");
+    } catch (err) {
+      if (turn.aborted) return;
+      turn.bubbleEl.classList.add("err");
+      turn.buffer = "调用失败: " + (err && err.message ? err.message : String(err));
+      updateTurnBody(turn, false);
+      setTurnMeta(turn, "错误 · 耗时 " + ((Date.now() - startedAt) / 1000).toFixed(2) + "s");
+      setRunStatus("err", "错误", turn.runId || "", "");
+    } finally {
+      if (activeTurn === turn) activeTurn = null;
+      setBusyState(false);
+      inputEl.focus();
+    }
+  }
+
+  // ── 8. 事件绑定与初始化 ────────────────────────────────────────
+  initTheme();
+  loadConfig();
+  toggleConfigBtn.addEventListener("click", function () { configPanel.classList.toggle("collapsed"); });
+  toggleGalleryBtn.addEventListener("click", function () { drawerEl.classList.toggle("hidden"); });
+  toggleThemeBtn.addEventListener("click", function () {
+    var cur = document.documentElement.getAttribute("data-theme");
+    applyTheme(cur === "light" ? "dark" : "light");
+  });
+  [cfgModeEl, cfgGraphEl, cfgNodeEl, cfgBbEl, cfgEndpointEl].forEach(function (el) {
+    el.addEventListener("change", saveConfig);
+  });
+  sendBtn.addEventListener("click", submit);
+  abortBtn.addEventListener("click", abortCurrentRun);
+  inputEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      submit();
+    }
+  });
+
+  if (hasBridgeV2()) {
+    ensureBridgeStream();
+    setRunStatus("ok", "Bridge v2 就绪", "", "");
+    addAgentBubble("已连接 **Calcite App Bridge v2**（支持 SSE 逐字流、动态图配置与多媒体产物画廊）。请输入指令开始。");
+  } else {
+    setRunStatus("warn", "独立模式（可配 Webhook）", "", "");
+    configPanel.classList.remove("collapsed");
+    addAgentBubble("当前未检测到工作浏览器 App Bridge：可在上方「连接配置」中填入 Webhook SSE/JSON 端点直接交互，或通过工作浏览器节点打开本页。");
+  }
+})();
+</script>
+</body>
+</html>

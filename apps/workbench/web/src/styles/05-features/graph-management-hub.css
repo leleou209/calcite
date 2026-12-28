@@ -1,0 +1,94 @@
+/* Wave UX-1 Part D: GraphManagementHub breadcrumb, scope divider & modal context metadata */
+
+.graph-hub-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.graph-hub-crumb-project {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 260px;
+  color: var(--text-2);
+}
+
+.graph-hub-crumb-btn,
+.graph-hub-crumb-label {
+  display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.graph-hub-crumb-btn {
+  border: none;
+  background: transparent;
+  padding: 1px 4px;
+  margin: -1px -4px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.graph-hub-crumb-btn:hover {
+  background: var(--surface-2);
+  color: var(--text-1);
+}
+
+.graph-hub-crumb-sep {
+  color: var(--text-3);
+  font-size: 12px;
+  user-select: none;
+  flex: none;
+}
+
+.graph-hub-crumb-current {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+.graph-hub-crumb-select {
+  min-width: 120px;
+  max-width: 240px;
+}
+
+.graph-hub-tab-sep {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  align-self: center;
+  margin: 0 3px;
+  background: var(--border-strong, var(--border));
+  flex: none;
+}
+
+.project-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}

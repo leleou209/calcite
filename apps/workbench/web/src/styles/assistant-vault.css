@@ -1,0 +1,366 @@
+/* ── 助手内置「全局密钥库 & 助手记忆库」面板与消息自动标注条 ────────────────── */
+.assistant-vault-panel {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-1);
+  display: flex;
+  flex-direction: column;
+  max-height: 58vh;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.assistant-vault-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.assistant-vault-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.assistant-vault-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.assistant-vault-tab:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+
+.assistant-vault-tab.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-border);
+}
+
+.assistant-vault-count {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--text-2);
+}
+
+.assistant-vault-tab.active .assistant-vault-count {
+  background: var(--surface-1);
+  color: var(--accent-ink);
+}
+
+.assistant-vault-err {
+  margin: 8px 12px 0;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--red) 45%, var(--border));
+  background: color-mix(in srgb, var(--red) 12%, var(--surface-1));
+  color: var(--red);
+  font-size: 11px;
+}
+
+.assistant-vault-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.assistant-vault-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.assistant-vault-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.assistant-vault-toggle input[type="checkbox"] {
+  accent-color: var(--accent-solid);
+  margin: 0;
+}
+
+.assistant-vault-search {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: 12px;
+  outline: none;
+}
+
+.assistant-vault-search:focus {
+  border-color: var(--accent-solid);
+}
+
+.assistant-vault-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.assistant-vault-form input[type="text"],
+.assistant-vault-form input[type="password"],
+.assistant-vault-form textarea {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+}
+
+.assistant-vault-form input:focus,
+.assistant-vault-form textarea:focus {
+  border-color: var(--accent-solid);
+}
+
+.assistant-vault-form-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.assistant-vault-form-row > input {
+  flex: 1;
+  min-width: 0;
+}
+
+.assistant-vault-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.assistant-vault-cat-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.assistant-vault-cat-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.assistant-vault-cat-pill:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+
+.assistant-vault-cat-pill.active {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-border);
+}
+
+.assistant-vault-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assistant-vault-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.assistant-vault-card.is-disabled {
+  opacity: 0.62;
+}
+
+.assistant-vault-card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.assistant-vault-card-title {
+  font-size: 12.5px;
+  color: var(--text-1);
+  word-break: break-word;
+}
+
+.assistant-vault-pill {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-1);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+
+.assistant-vault-pill.accent {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-color: var(--accent-border);
+}
+
+.assistant-vault-pill.muted {
+  opacity: 0.85;
+}
+
+.assistant-vault-secret-val {
+  font-size: 11.5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  color: var(--text-1);
+  word-break: break-all;
+}
+
+.assistant-vault-mem-body {
+  font-size: 12px;
+  line-height: 1.48;
+  color: var(--text-1);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.assistant-vault-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.assistant-vault-tag {
+  font-size: 10.5px;
+  color: var(--text-2);
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.assistant-vault-note {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.assistant-vault-inline-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 2px;
+}
+
+.assistant-vault-inline-edit input {
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: 11.5px;
+  outline: none;
+}
+
+.assistant-vault-inline-edit input:focus {
+  border-color: var(--accent-solid);
+}
+
+.assistant-vault-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.assistant-vault-card-actions .icon-btn.active {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+/* ── 用户消息下方的「已自动标注并加密收存密钥」条 ── */
+.assistant-captured-secrets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+}
+
+.assistant-captured-secret-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 120ms ease;
+}
+
+.assistant-captured-secret-chip:hover {
+  opacity: 0.9;
+}
+
+.assistant-captured-secret-mask {
+  font-size: 10.5px;
+  opacity: 0.85;
+}
+
+.assistant-captured-secret-tags {
+  font-size: 10px;
+  opacity: 0.82;
+}

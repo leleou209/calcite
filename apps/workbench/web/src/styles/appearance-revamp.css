@@ -1,0 +1,783 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   外观设置三分区视觉体系（总览 / 定制 / 风格仓库与成型 UI 风格）
+   遵循：OKLAB color-mix、正方形色格与品牌方格、零布局抖动切换、高对比暗黑模式
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.settings-appearance-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* ─── 顶部零抖动三分区导航条（与右侧 SettingsSubnavLayout 严格同步） ─── */
+.appearance-subtabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.appearance-subtabs-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.appearance-subtab-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+
+.appearance-subtab-btn:hover {
+  color: var(--text-1);
+}
+
+.appearance-subtab-btn[aria-selected="true"] {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.appearance-subtab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  border-block-end: 2px solid var(--theme-accent, var(--accent));
+}
+
+.appearance-subtab-btn:focus-visible {
+  outline: 2px solid var(--theme-accent, var(--accent));
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.appearance-subtab-count {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-3);
+}
+
+.appearance-subtab-btn[aria-selected="true"] .appearance-subtab-count {
+  background: color-mix(in oklab, var(--theme-accent, var(--accent)) 14%, var(--surface-2));
+  border-color: color-mix(in oklab, var(--theme-accent, var(--accent)) 40%, var(--border));
+  color: var(--text-1);
+}
+
+.appearance-subtabs-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-3);
+  padding-bottom: 6px;
+}
+
+.appearance-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  flex: none;
+}
+
+/* ─── 总览区：身份头卡 + 昼夜直切 + 快速跳转 ─── */
+.appearance-identity-card {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.appearance-identity-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.appearance-identity-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 240px;
+}
+
+.appearance-identity-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.appearance-identity-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.appearance-identity-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.25;
+}
+
+.appearance-identity-desc {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--text-3);
+  line-height: 1.45;
+}
+
+.appearance-identity-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.appearance-identity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.appearance-scheme-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--ui-radius-control, 8px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.appearance-scheme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-chip, 6px);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.appearance-scheme-btn:hover {
+  color: var(--text-1);
+  background: color-mix(in oklab, var(--surface-1) 70%, transparent);
+}
+
+.appearance-scheme-btn.active {
+  background: var(--surface-1);
+  border-color: color-mix(in oklab, var(--theme-accent, var(--accent)) 45%, var(--border-strong));
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.appearance-quick-jumps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .appearance-quick-jumps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.appearance-jump-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: var(--ui-radius-card, 10px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-1);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.appearance-jump-card:hover {
+  border-color: color-mix(in oklab, var(--theme-accent, var(--accent)) 55%, var(--border-strong));
+  background: var(--surface-1);
+}
+
+.appearance-jump-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.appearance-jump-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--ui-radius-control, 8px);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--theme-accent, var(--accent));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.appearance-jump-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.appearance-jump-text strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.appearance-jump-text span {
+  font-size: 10.5px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─── 中列上下文色板摘要卡 ─── */
+.appearance-token-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.appearance-token-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: var(--ui-radius-chip, 6px);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  min-width: 0;
+}
+
+.appearance-token-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  flex: none;
+  forced-color-adjust: none;
+}
+
+.appearance-token-meta {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.appearance-token-meta span {
+  font-size: 9.5px;
+  color: var(--text-3);
+}
+
+.appearance-token-meta code {
+  font-size: 10px;
+  color: var(--text-1);
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+.appearance-semantic-lock-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.appearance-semantic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 10.5px;
+  color: var(--text-2);
+}
+
+.appearance-semantic-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+  forced-color-adjust: none;
+}
+
+/* ─── 定制区 (a)：8 套双模 UI 色调正方形色格网格（禁止长条卡） ─── */
+.tone-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 10px;
+}
+
+.tone-swatch-tile {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: var(--ui-radius-card, 10px);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 130ms ease, border-color 130ms ease;
+}
+
+.tone-swatch-tile:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.tone-swatch-tile.active {
+  border-color: var(--theme-accent, var(--accent));
+  outline: 2px solid var(--theme-accent, var(--accent));
+  outline-offset: 2px;
+}
+
+.tone-swatch-tile:focus-visible {
+  outline: 2px solid var(--theme-accent, var(--accent));
+  outline-offset: 2px;
+}
+
+.tone-swatch-split {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  background: linear-gradient(135deg, var(--swatch-light-bg) 50%, var(--swatch-dark-bg) 50%);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  forced-color-adjust: none;
+}
+
+.tone-swatch-accent {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid var(--swatch-ring);
+  box-shadow: 0 2px 6px color-mix(in oklab, var(--swatch-dark-bg) 35%, transparent);
+}
+
+.tone-swatch-check {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: var(--theme-accent, var(--accent));
+  color: var(--accent-on-solid, var(--primary-fg));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tone-swatch-label {
+  padding: 6px 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-1);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--surface-1);
+}
+
+/* ─── 定制区 (c)：5 套组件风格几何预览卡 ─── */
+.ui-style-grid-revamp {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 9px;
+}
+
+.ui-style-preview.style-editorial {
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  box-shadow: none;
+}
+
+.ui-style-preview.style-editorial .ui-style-preview-accent {
+  border-radius: 4px;
+  opacity: 0.72;
+}
+
+.ui-style-preview.style-editorial .ui-style-preview-pill {
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--text-3) 26%, transparent);
+}
+
+.ui-style-preview.style-brutalist {
+  border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-0);
+  box-shadow: none;
+}
+
+.ui-style-preview.style-brutalist .ui-style-preview-accent {
+  border-radius: 2px;
+}
+
+.ui-style-preview.style-brutalist .ui-style-preview-pill {
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+}
+
+/* ─── 风格仓库区 Part A：8 套成型 Agent UI 风格正方形方格（Logo + Square Tile） ─── */
+.curated-style-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.curated-style-tile {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: var(--ui-radius-card, 12px);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+
+.curated-style-tile:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.curated-style-tile.active {
+  border-color: var(--theme-accent, var(--accent));
+  outline: 2px solid var(--theme-accent, var(--accent));
+  outline-offset: 2px;
+}
+
+.curated-style-tile:focus-visible {
+  outline: 2px solid var(--theme-accent, var(--accent));
+  outline-offset: 2px;
+}
+
+.curated-style-stage {
+  position: relative;
+  flex: 1 1 62%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  forced-color-adjust: none;
+}
+
+.curated-style-emblem {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  border: 1px solid;
+}
+
+.curated-dual-dots {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 5px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--curated-stage-surface) 78%, transparent);
+  border: 1px solid var(--curated-stage-border);
+}
+
+.curated-dual-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  border: 1px solid var(--curated-stage-border);
+  forced-color-adjust: none;
+}
+
+.curated-active-badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 3;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.curated-style-footer {
+  flex: 0 0 38%;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  background: var(--surface-1);
+  min-width: 0;
+}
+
+.curated-style-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+
+.curated-style-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.curated-style-tag {
+  font-size: 9px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  flex: none;
+  text-transform: uppercase;
+}
+
+.curated-style-tagline {
+  font-size: 10.5px;
+  color: var(--text-3);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── 风格仓库区 Part B：已保存方案卡片网格 ─── */
+.style-vault-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 10px;
+}
+
+.style-vault-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--ui-radius-card, 10px);
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.style-vault-swatch-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 30px;
+  padding: 0 9px;
+  border-bottom: 1px solid var(--border);
+  forced-color-adjust: none;
+}
+
+.style-vault-swatch-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.style-vault-swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.style-vault-body {
+  padding: 9px 10px;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.style-vault-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.style-vault-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--text-3);
+}
+
+.style-vault-rename-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.style-vault-rename-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: var(--ui-radius-chip, 5px);
+  border: 1px solid var(--theme-accent, var(--accent));
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 11.5px;
+}
+
+.style-vault-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 8px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.style-vault-icon-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.style-vault-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px 16px;
+  border-radius: var(--ui-radius-card, 10px);
+  border: 1px dashed var(--border-strong);
+  background: var(--surface-2);
+  text-align: center;
+  color: var(--text-2);
+}
+
+.style-vault-empty p {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--text-3);
+  max-width: 280px;
+  line-height: 1.45;
+}
+
+/* ─── 右侧栏摘要页脚与紧凑预览适配 ─── */
+.appearance-sidebar-summary {
+  display: grid;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--text-3);
+}
+
+.appearance-sidebar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.appearance-sidebar-row strong {
+  color: var(--text-1);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.appearance-live-compact .appearance-preview-stage {
+  height: 124px;
+}
+
+.appearance-live-compact .appearance-preview-nodes {
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+.appearance-live-compact .appearance-preview-node {
+  width: 96px;
+}
+
+.appearance-live-compact .appearance-preview-node-body {
+  padding: 5px 7px;
+  font-size: 10px;
+}

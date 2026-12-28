@@ -1,0 +1,39 @@
+{
+  "id": "fanout-demo",
+  "name": "动态产线展开：planner 清单 → N 个工人并行 → 汇聚",
+  "version": "1",
+  "maxLoopCount": 2,
+  "nodes": {
+    "source": {
+      "id": "source",
+      "kind": "white",
+      "persona": "输入源",
+      "white": { "defaultContent": "为一个「命令行待办工具」规划 3 个可独立实现的功能方向。" }
+    },
+    "planner": {
+      "id": "planner",
+      "kind": "planner",
+      "persona": "你是规划器。把目标拆成恰好 3 个可独立实现的功能子任务，必须调用 submit_plan 提交清单（每项一句话，指向一个功能方向）。",
+      "tools": ["read", "submit_plan"],
+      "fanout": {
+        "worker": {
+          "kind": "engineer",
+          "persona": "你是工程师。就分到的功能方向，写一份简短提案：功能名 + 一句用户价值 + 一个实现要点（总共 ≤80 字）。",
+          "tools": ["read"]
+        },
+        "parallel": true,
+        "join": "newline"
+      }
+    },
+    "sink": {
+      "id": "sink",
+      "kind": "black",
+      "persona": "输出",
+      "black": { "outputPath": "outputs/proposals.md" }
+    }
+  },
+  "edges": {
+    "e1": { "id": "e1", "from": "source", "to": "planner", "required": true },
+    "e2": { "id": "e2", "from": "planner", "to": "sink", "required": true }
+  }
+}

@@ -1,0 +1,18 @@
+/**
+ * @calcite/prefab —— 内置只读预制件聚合入口（兼容重导出）。
+ *
+ * 实际实现已按 9 个功能大类拆分为 `./builtins/*.ts`，本文件仅保留透明重导出以兼容历史导入路径。
+ */
+export {
+  BUILTIN_PREFABS,
+  PRIMITIVE_FALLBACK_DEFAULTS,
+  AGENT_PREFABS,
+  KNOWLEDGE_AND_DATA_PREFABS,
+  MEDIA_AND_CREATIVE_PREFABS,
+  REVIEW_AND_GATE_PREFABS,
+  SCRIPT_AND_TOOL_PREFABS,
+  SOURCE_AND_SINK_PREFABS,
+  SPECIALIST_AND_ENV_PREFABS,
+  TRIGGER_AND_CONTROL_PREFABS,
+  WIRING_AND_CHAMBER_PREFABS,
+} from "./builtins/index.ts";

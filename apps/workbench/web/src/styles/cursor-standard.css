@@ -1,0 +1,136 @@
+/*
+ * 鼠标指针统一标准（Cursor Standard）——全站指针语义的唯一事实源。
+ * 规范正文见 apps/workbench/UI_GUIDELINES.md §12，门禁见 tests/cursor-standard.test.ts。
+ *
+ * 三层结构（优先级由低到高）：
+ *   L1 基线（:where，特异性 0）  ：给“没写 cursor 的可交互元素”补上正确指针，任何组件 class 都能覆盖。
+ *   L2 状态（:where + !important）：禁用 / 忙碌是“状态”，必须压过组件里 168 处各自声明的 pointer，全站一致。
+ *   L3 按压锁定（html[data-cursor-lock]）：拖拽 / 缩放 / 连线 / 平移期间指针锁定为起手时的语义，
+ *        即使鼠标快速移出 6px 的分割条或离开节点，也不会闪回箭头；松手立即释放。由 lib/cursor-standard.ts 驱动。
+ *
+ * 新组件只需遵守：可点击→pointer；文本→text；可拖→grab（按下 grabbing）；连线→crosshair；
+ * 拉伸→col-resize / row-resize；禁用→not-allowed；忙碌→progress；其余一律 default。不要再自造指针值。
+ */
+
+:root {
+  --cursor-action: pointer;
+  --cursor-text: text;
+  --cursor-disabled: not-allowed;
+  --cursor-busy: progress;
+  --cursor-drag: grab;
+  --cursor-dragging: grabbing;
+  --cursor-connect: crosshair;
+  --cursor-resize-x: col-resize;
+  --cursor-resize-y: row-resize;
+  --cursor-zoom-in: zoom-in;
+  --cursor-zoom-out: zoom-out;
+  --cursor-help: help;
+}
+
+/* ── L1 基线 ─────────────────────────────────────────────── */
+
+/* 可点击 / 可激活：按钮、链接、页签、菜单项、开关、下拉、勾选类 */
+:where(
+  button,
+  summary,
+  select,
+  a[href],
+  label[for],
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="menuitemradio"],
+  [role="option"],
+  [role="switch"],
+  [role="link"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  input[type="file"],
+  input[type="color"]
+) {
+  cursor: var(--cursor-action);
+}
+
+/* 文本输入 / 可编辑区：I 形光标 */
+:where(
+  input:not([type]),
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  input[type="password"],
+  input[type="email"],
+  input[type="url"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  textarea,
+  [contenteditable="true"],
+  [contenteditable=""]
+) {
+  cursor: var(--cursor-text);
+}
+
+/* 原生可拖拽元素：悬停 grab，按下 grabbing */
+:where([draggable="true"]) {
+  cursor: var(--cursor-drag);
+}
+:where([draggable="true"]:active) {
+  cursor: var(--cursor-dragging);
+}
+
+/* ARIA 分割条：竖条左右拉伸，横条上下拉伸 */
+:where([role="separator"][aria-orientation="vertical"]) {
+  cursor: var(--cursor-resize-x);
+}
+:where([role="separator"][aria-orientation="horizontal"]) {
+  cursor: var(--cursor-resize-y);
+}
+
+/* 覆盖层（模态遮罩 / 对话框）：指针永远是普通箭头，不继承或泄漏下层画布的 grab / crosshair */
+:where(.modal-layer, .modal-backdrop, [aria-modal="true"]) {
+  cursor: default;
+}
+
+/* ── L2 状态：禁用与忙碌（压过组件自带的 pointer） ─────────── */
+
+:where(
+  :disabled,
+  [disabled],
+  [aria-disabled="true"],
+  [data-disabled],
+  .is-disabled,
+  fieldset:disabled *
+) {
+  cursor: var(--cursor-disabled) !important;
+}
+
+/* 忙碌写在禁用之后：又忙又禁用时显示 progress，让用户知道“在处理”而不是“不可用” */
+:where([aria-busy="true"], .is-busy, .is-loading) {
+  cursor: var(--cursor-busy) !important;
+}
+
+/* ── L3 按压锁定：拖拽 / 拉伸 / 连线 / 平移全程保持起手指针 ─── */
+
+html[data-cursor-lock],
+html[data-cursor-lock] * {
+  cursor: var(--cursor-lock, default) !important;
+}
+html[data-cursor-lock],
+html[data-pane-resizing] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* 拖拽分割条 / 锁定指针期间屏蔽嵌入式 iframe / webview 吞没 mouseup/pointerup 导致指针与拖拽锁死 */
+html[data-cursor-lock] iframe,
+html[data-cursor-lock] webview,
+html[data-cursor-lock] object,
+html[data-cursor-lock] embed,
+html[data-pane-resizing] iframe,
+html[data-pane-resizing] webview,
+html[data-pane-resizing] object,
+html[data-pane-resizing] embed {
+  pointer-events: none !important;
+}

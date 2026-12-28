@@ -1,0 +1,172 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Calcite Brand Logo — Theme-Adaptive Vector Crystal Tokens & Layout
+   Dynamically derives crystal facets, double-refraction core, and squircle
+   tile gradients from active background, surface, ink, and accent CSS vars.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* Light mode: deep mineral squircle + sunlit accent-reactive calcite crystal */
+  --calcite-logo-tile-1: color-mix(
+    in oklab,
+    var(--text-1, #17171A) 88%,
+    var(--accent, var(--theme-accent, #2563EB)) 12%
+  );
+  --calcite-logo-tile-2: color-mix(
+    in oklab,
+    var(--text-1, #17171A) 94%,
+    var(--calcite-canvas-bg, var(--bg, var(--surface-0, #EAF2FB))) 6%
+  );
+  --calcite-logo-rim: color-mix(
+    in oklab,
+    var(--accent, var(--theme-accent, #2563EB)) 52%,
+    #F5D98E 48%
+  );
+  --calcite-logo-stop-1: color-mix(
+    in oklab,
+    var(--surface-1, #FAFBFD) 44%,
+    color-mix(in oklab, #FFF6DC 74%, var(--accent, var(--theme-accent, #2563EB)) 26%) 56%
+  );
+  --calcite-logo-stop-2: color-mix(
+    in oklab,
+    #F3D487 56%,
+    var(--accent, var(--theme-accent, #2563EB)) 44%
+  );
+  --calcite-logo-stop-3: color-mix(
+    in oklab,
+    var(--accent, var(--theme-accent, #2563EB)) 62%,
+    #9A7228 38%
+  );
+  --calcite-logo-core-1: color-mix(
+    in oklab,
+    var(--accent, var(--theme-accent, #2563EB)) 34%,
+    #2B2418 66%
+  );
+  --calcite-logo-core-2: color-mix(
+    in oklab,
+    var(--calcite-canvas-bg, var(--bg, var(--surface-0, #EAF2FB))) 14%,
+    #12100E 86%
+  );
+  --calcite-logo-ridge: color-mix(
+    in oklab,
+    var(--surface-1, #FAFBFD) 78%,
+    var(--accent, var(--theme-accent, #2563EB)) 22%
+  );
+}
+
+[data-color-scheme="dark"] {
+  /* Dark mode: elevated obsidian/navy tile with crisp rim contrast on #000000 OLED */
+  --calcite-logo-tile-1: color-mix(
+    in oklab,
+    var(--surface-2, #1E293B) 84%,
+    var(--accent, var(--theme-accent, #38BDF8)) 16%
+  );
+  --calcite-logo-tile-2: color-mix(
+    in oklab,
+    var(--calcite-canvas-bg, var(--bg, var(--surface-0, #0F172A))) 74%,
+    var(--surface-1, #182338) 26%
+  );
+  --calcite-logo-rim: color-mix(
+    in oklab,
+    var(--accent, var(--theme-accent, #38BDF8)) 68%,
+    #FFE7A8 32%
+  );
+  --calcite-logo-stop-1: color-mix(
+    in oklab,
+    #F1F5F9 72%,
+    var(--accent, var(--theme-accent, #38BDF8)) 28%
+  );
+  --calcite-logo-stop-2: color-mix(
+    in oklab,
+    var(--accent, var(--theme-accent, #38BDF8)) 54%,
+    #F7DF9E 46%
+  );
+  --calcite-logo-stop-3: color-mix(
+    in oklab,
+    var(--accent, var(--theme-accent, #38BDF8)) 70%,
+    var(--surface-2, #1E293B) 30%
+  );
+  --calcite-logo-core-1: color-mix(
+    in oklab,
+    var(--accent, var(--theme-accent, #38BDF8)) 26%,
+    var(--surface-1, #182338) 74%
+  );
+  --calcite-logo-core-2: color-mix(
+    in oklab,
+    var(--calcite-canvas-bg, var(--bg, var(--surface-0, #0F172A))) 82%,
+    var(--accent, var(--theme-accent, #38BDF8)) 18%
+  );
+  --calcite-logo-ridge: color-mix(
+    in oklab,
+    #F1F5F9 82%,
+    var(--accent, var(--theme-accent, #38BDF8)) 18%
+  );
+}
+
+/* Scoped palette preview overrides for style cards / thumbnails (light default) */
+.calcite-mark-svg[data-logo-custom="true"] {
+  --_logo-bg: var(--calcite-logo-in-bg, var(--calcite-canvas-bg, var(--bg, var(--surface-0, #EAF2FB))));
+  --_logo-surface: var(--calcite-logo-in-surface, var(--surface-1, #FAFBFD));
+  --_logo-accent: var(--calcite-logo-in-accent, var(--accent, var(--theme-accent, #2563EB)));
+
+  --calcite-logo-tile-1: color-mix(in oklab, var(--text-1, #17171A) 86%, var(--_logo-accent) 14%);
+  --calcite-logo-tile-2: color-mix(in oklab, var(--text-1, #17171A) 92%, var(--_logo-bg) 8%);
+  --calcite-logo-rim: color-mix(in oklab, var(--_logo-accent) 52%, #F5D98E 48%);
+  --calcite-logo-stop-1: color-mix(in oklab, var(--_logo-surface) 44%, color-mix(in oklab, #FFF6DC 74%, var(--_logo-accent) 26%) 56%);
+  --calcite-logo-stop-2: color-mix(in oklab, #F3D487 56%, var(--_logo-accent) 44%);
+  --calcite-logo-stop-3: color-mix(in oklab, var(--_logo-accent) 62%, #9A7228 38%);
+  --calcite-logo-core-1: color-mix(in oklab, var(--_logo-accent) 34%, #2B2418 66%);
+  --calcite-logo-core-2: color-mix(in oklab, var(--_logo-bg) 16%, #12100E 84%);
+  --calcite-logo-ridge: color-mix(in oklab, var(--_logo-surface) 78%, var(--_logo-accent) 22%);
+}
+
+/* Scoped palette preview overrides when dark mode is explicitly requested or inherited */
+.calcite-mark-svg[data-logo-custom="true"][data-logo-scheme="dark"],
+[data-color-scheme="dark"] .calcite-mark-svg[data-logo-custom="true"]:not([data-logo-scheme="light"]) {
+  --_logo-bg: var(--calcite-logo-in-bg, var(--calcite-canvas-bg, var(--bg, var(--surface-0, #0F172A))));
+  --_logo-surface: var(--calcite-logo-in-surface, var(--surface-1, #182338));
+  --_logo-accent: var(--calcite-logo-in-accent, var(--accent, var(--theme-accent, #38BDF8)));
+
+  --calcite-logo-tile-1: color-mix(in oklab, var(--_logo-surface) 82%, var(--_logo-accent) 18%);
+  --calcite-logo-tile-2: color-mix(in oklab, var(--_logo-bg) 74%, var(--_logo-surface) 26%);
+  --calcite-logo-rim: color-mix(in oklab, var(--_logo-accent) 68%, #FFE7A8 32%);
+  --calcite-logo-stop-1: color-mix(in oklab, #F1F5F9 72%, var(--_logo-accent) 28%);
+  --calcite-logo-stop-2: color-mix(in oklab, var(--_logo-accent) 54%, #F7DF9E 46%);
+  --calcite-logo-stop-3: color-mix(in oklab, var(--_logo-accent) 70%, var(--_logo-surface) 30%);
+  --calcite-logo-core-1: color-mix(in oklab, var(--_logo-accent) 26%, var(--_logo-surface) 74%);
+  --calcite-logo-core-2: color-mix(in oklab, var(--_logo-bg) 82%, var(--_logo-accent) 18%);
+  --calcite-logo-ridge: color-mix(in oklab, #F1F5F9 82%, var(--_logo-accent) 18%);
+}
+
+/* ─── Layout Primitives ─── */
+.calcite-mark-svg {
+  display: block;
+  flex: none;
+  user-select: none;
+  overflow: visible;
+}
+
+.calcite-logo-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.calcite-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.calcite-wordmark-zh {
+  letter-spacing: 0.02em;
+  font-weight: 800;
+}
+
+.calcite-wordmark-en {
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  color: var(--text-3, #8A8374);
+}

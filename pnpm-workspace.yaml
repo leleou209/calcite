@@ -1,0 +1,29 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+  - "!apps/desktop"
+catalog:
+  # Tier 1 重依赖上游单一版本入口（升级 Pi / TypeBox 仅改此处 + minimumReleaseAgeExclude）
+  "@earendil-works/pi-ai": 1.12.0
+  "@earendil-works/pi-coding-agent": 1.12.0
+  typebox: 1.3.27
+allowBuilds:
+  core-js: false
+  es5-ext: false
+  esbuild: true
+  ffmpeg-static: true
+  protobufjs: false
+verifyDepsBeforeRun: false
+overrides:
+  # Windows + esbuild 0.21.3 在删除临时产物时偶发 Access denied（Vite 构建阻断）；
+  # 0.21.5 为同一 minor 的补丁版，统一锁到该版本。
+  esbuild: 0.21.5
+minimumReleaseAgeExclude:
+  - '@earendil-works/pi-agent-core@1.12.0'
+  - '@earendil-works/pi-ai@1.12.0'
+  - '@earendil-works/pi-codemode@1.12.0'
+  - '@earendil-works/pi-coding-agent@1.12.0'
+  - '@earendil-works/pi-mcp@1.12.0'
+  - '@earendil-works/pi-schema@1.12.0'
+  - '@earendil-works/pi-telemetry@1.12.0'
+  - '@earendil-works/pi-tui@1.12.0'

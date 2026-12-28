@@ -1,0 +1,1407 @@
+/* Wave 27 · Calcite OpenUI 统一视图层样式（Atelier / Linear 极简分层风格 · 亮暗双模零刺眼白块） */
+
+.openui-root {
+  container-type: inline-size;
+  container-name: openui;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--text-1);
+  font-family: var(--sans, system-ui, -apple-system, sans-serif);
+  font-size: 12.5px;
+  line-height: 1.5;
+  min-width: 0;
+}
+
+.openui-root *,
+.openui-root *::before,
+.openui-root *::after {
+  box-sizing: border-box;
+}
+
+/* 独立现代输入控件样式：彻底隔离浏览器默认黑边与内阴影 */
+.openui-root .openui-input,
+.openui-root .openui-textarea {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--surface-1);
+  color: var(--text-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+  outline: none;
+  box-shadow: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.openui-root .openui-textarea {
+  resize: vertical;
+  min-height: 58px;
+}
+
+.openui-root .openui-input::placeholder,
+.openui-root .openui-textarea::placeholder {
+  color: var(--text-3);
+}
+
+.openui-root .openui-input:hover:not(:disabled),
+.openui-root .openui-textarea:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.openui-root .openui-input:focus:not(:disabled),
+.openui-root .openui-textarea:focus:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent, #3b82f6) 68%, var(--border-strong));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #3b82f6) 14%, transparent);
+}
+
+.openui-root .openui-input:disabled,
+.openui-root .openui-textarea:disabled {
+  opacity: 0.72;
+  cursor: default;
+  background: var(--surface-2);
+}
+
+.openui-root.is-replay {
+  border: 1px solid color-mix(in srgb, var(--accent, #3b82f6) 28%, var(--border));
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--surface-1);
+}
+
+.openui-replay-banner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent, #3b82f6) 10%, var(--surface-2));
+  border: 1px solid color-mix(in srgb, var(--accent, #3b82f6) 24%, var(--border));
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* ── 布局原语：严禁拉伸子项制造垂直空洞 ─────────────────────────── */
+
+.openui-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.openui-stack.dir-horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.openui-stack.gap-sm { gap: 8px; }
+.openui-stack.gap-md { gap: 12px; }
+.openui-stack.gap-lg { gap: 16px; }
+
+.openui-grid {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+  align-content: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.openui-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.openui-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.openui-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* 容器查询：窄侧边栏（< 560px）自动收拢多列 Grid 为整洁单列，避免卡片被挤变形 */
+@container openui (max-width: 560px) {
+  .openui-grid,
+  .openui-grid.cols-2,
+  .openui-grid.cols-3,
+  .openui-grid.cols-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── 表面与分区（消除多层套娃描边） ──────────────────────────────── */
+
+.openui-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+
+/* 卡片内部再出现子卡片时自动降级为轻分割表面，拒绝框套框 */
+.openui-card .openui-card {
+  background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--border) 72%, transparent);
+  border-radius: 9px;
+  padding: 10px 12px;
+  gap: 8px;
+}
+
+.openui-card.tone-info { border-color: color-mix(in srgb, #3b82f6 34%, var(--border)); }
+.openui-card.tone-success { border-color: color-mix(in srgb, #10b981 36%, var(--border)); }
+.openui-card.tone-warn { border-color: color-mix(in srgb, #f59e0b 40%, var(--border)); }
+.openui-card.tone-danger { border-color: color-mix(in srgb, #ef4444 40%, var(--border)); }
+
+.openui-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+}
+
+.openui-card-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+}
+
+.openui-card-sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+.openui-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.openui-section-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-1);
+}
+
+.openui-section-sub {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+/* ── 徽章 ────────────────────────────────────────────────────────── */
+
+.openui-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  color: var(--text-2);
+}
+
+.openui-badge.tone-info {
+  background: color-mix(in srgb, #3b82f6 12%, var(--surface-2));
+  border-color: color-mix(in srgb, #3b82f6 30%, var(--border));
+  color: color-mix(in srgb, #2563eb 78%, var(--text-1));
+}
+
+.openui-badge.tone-success {
+  background: color-mix(in srgb, #10b981 13%, var(--surface-2));
+  border-color: color-mix(in srgb, #10b981 32%, var(--border));
+  color: color-mix(in srgb, #059669 78%, var(--text-1));
+}
+
+.openui-badge.tone-warn {
+  background: color-mix(in srgb, #f59e0b 14%, var(--surface-2));
+  border-color: color-mix(in srgb, #f59e0b 36%, var(--border));
+  color: color-mix(in srgb, #d97706 78%, var(--text-1));
+}
+
+.openui-badge.tone-danger {
+  background: color-mix(in srgb, #ef4444 13%, var(--surface-2));
+  border-color: color-mix(in srgb, #ef4444 34%, var(--border));
+  color: color-mix(in srgb, #dc2626 78%, var(--text-1));
+}
+
+/* ── KPI 指标条：等高紧凑 + 清晰大字阶 ────────────────────────────── */
+
+.openui-metric-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+
+.openui-metric {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.openui-metric::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+}
+
+.openui-metric.tone-success::before { background: color-mix(in srgb, #10b981 72%, transparent); }
+.openui-metric.tone-warn::before { background: color-mix(in srgb, #f59e0b 75%, transparent); }
+.openui-metric.tone-danger::before { background: color-mix(in srgb, #ef4444 75%, transparent); }
+
+.openui-metric-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.openui-metric-value {
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.openui-metric-delta {
+  font-size: 11px;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.openui-metric.tone-success .openui-metric-value { color: color-mix(in srgb, #10b981 82%, var(--text-1)); }
+.openui-metric.tone-warn .openui-metric-value { color: color-mix(in srgb, #d97706 82%, var(--text-1)); }
+.openui-metric.tone-danger .openui-metric-value { color: color-mix(in srgb, #dc2626 82%, var(--text-1)); }
+
+/* ── 图表与进度条：紧凑数据可视化，无多余套框 ────────────────────── */
+
+.openui-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+}
+
+/* 当图表已经在 Card 内时，去除重复卡片描边与背景 */
+.openui-card > .openui-chart {
+  padding: 2px 0 0;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+}
+
+.openui-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.openui-chart-title {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text-1);
+}
+
+.openui-chart-meta {
+  font-size: 11px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.openui-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.openui-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.openui-bar-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.openui-bar-label {
+  color: var(--text-2);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.openui-bar-val {
+  color: var(--text-1);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.openui-bar-pct {
+  color: var(--text-3);
+  font-weight: 500;
+  margin-left: 5px;
+  font-size: 10.5px;
+}
+
+.openui-bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--border) 55%, var(--surface-1));
+  overflow: hidden;
+}
+
+.openui-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent, #3b82f6) 82%, var(--primary-bg));
+  transition: width 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.openui-bar-fill.tone-info { background: #3b82f6; }
+.openui-bar-fill.tone-success { background: #10b981; }
+.openui-bar-fill.tone-warn { background: #f59e0b; }
+.openui-bar-fill.tone-danger { background: #ef4444; }
+
+.openui-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.openui-card > .openui-progress {
+  padding: 4px 0 0;
+  border: none;
+  background: transparent;
+}
+
+.openui-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+/* ── 数据表格 ────────────────────────────────────────────────────── */
+
+.openui-table-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.openui-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-1);
+}
+
+.openui-card > .openui-table-wrap .openui-table-scroll {
+  border-radius: 8px;
+}
+
+.openui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.openui-table th,
+.openui-table td {
+  text-align: left;
+  padding: 8px 11px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  color: var(--text-1);
+}
+
+.openui-table th {
+  background: var(--surface-2);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.openui-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.openui-table th.sortable:hover {
+  color: var(--text-1);
+}
+
+.openui-table tbody tr:hover td {
+  background: var(--surface-hover);
+}
+
+.openui-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── 对比择优卡片 ────────────────────────────────────────────────── */
+
+.openui-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+@container openui (max-width: 480px) {
+  .openui-options-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.openui-option-card {
+  text-align: left;
+  background: var(--surface-1);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  cursor: pointer;
+  color: var(--text-1);
+  transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+}
+
+.openui-option-card:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.openui-option-card.is-selected {
+  border-color: color-mix(in srgb, var(--accent, #3b82f6) 75%, var(--border-strong));
+  background: color-mix(in srgb, var(--accent, #3b82f6) 8%, var(--surface-1));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #3b82f6) 14%, transparent);
+}
+
+.openui-option-card:disabled {
+  cursor: default;
+}
+
+.openui-option-content {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-2);
+  max-height: 110px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+/* ── 验收局部裁决清单：Linear 风格扁平行 + 分段胶囊，告别框套框 ───── */
+
+.openui-verdict-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-1);
+  overflow: hidden;
+}
+
+.openui-card > .openui-verdict-list {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.openui-verdict-head {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--text-2);
+  padding: 8px 12px 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+
+.openui-card > .openui-verdict-list > .openui-verdict-head {
+  padding: 0 0 6px;
+}
+
+.openui-verdict-item {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  transition: background 140ms ease;
+}
+
+.openui-card > .openui-verdict-list > .openui-verdict-item {
+  padding: 10px 2px;
+}
+
+.openui-verdict-item:last-child {
+  border-bottom: none;
+}
+
+.openui-verdict-item.is-reject {
+  background: color-mix(in srgb, #ef4444 6%, transparent);
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 8px;
+}
+
+.openui-verdict-item.is-waive {
+  background: color-mix(in srgb, #f59e0b 6%, transparent);
+  padding-left: 10px;
+  padding-right: 10px;
+  border-radius: 8px;
+}
+
+.openui-verdict-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.openui-verdict-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+.openui-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--text-3);
+}
+
+.openui-status-dot.kind-approve { background: #10b981; }
+.openui-status-dot.kind-waive { background: #f59e0b; }
+.openui-status-dot.kind-reject { background: #ef4444; }
+
+.openui-verdict-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  flex-shrink: 0;
+}
+
+.openui-verdict-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.openui-verdict-btn:hover:not(:disabled):not(.is-active) {
+  color: var(--text-1);
+  background: var(--surface-hover);
+}
+
+.openui-verdict-btn.is-active.kind-approve {
+  border-color: color-mix(in srgb, #10b981 42%, var(--border));
+  background: color-mix(in srgb, #10b981 15%, var(--surface-1));
+  color: color-mix(in srgb, #059669 80%, var(--text-1));
+}
+
+.openui-verdict-btn.is-active.kind-waive {
+  border-color: color-mix(in srgb, #f59e0b 45%, var(--border));
+  background: color-mix(in srgb, #f59e0b 16%, var(--surface-1));
+  color: color-mix(in srgb, #d97706 80%, var(--text-1));
+}
+
+.openui-verdict-btn.is-active.kind-reject {
+  border-color: color-mix(in srgb, #ef4444 45%, var(--border));
+  background: color-mix(in srgb, #ef4444 15%, var(--surface-1));
+  color: color-mix(in srgb, #dc2626 80%, var(--text-1));
+}
+
+.openui-verdict-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 14px;
+}
+
+.openui-evidence-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+
+.openui-evidence-inline svg {
+  flex-shrink: 0;
+  opacity: 0.72;
+}
+
+.openui-evidence-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+/* ── Diff 对比 ───────────────────────────────────────────────────── */
+
+.openui-diff {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@container openui (max-width: 480px) {
+  .openui-diff {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.openui-diff-col {
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 9px;
+  padding: 9px 10px;
+  overflow: auto;
+  max-height: 200px;
+}
+
+.openui-diff-col pre {
+  margin: 6px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-1);
+}
+
+/* ── 表单与操作栏 ────────────────────────────────────────────────── */
+
+.openui-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.openui-field-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.openui-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.openui-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent);
+}
+
+.openui-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.openui-callout svg {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.openui-callout.tone-info {
+  background: color-mix(in srgb, #3b82f6 8%, var(--surface-2));
+  border-color: color-mix(in srgb, #3b82f6 28%, var(--border));
+}
+
+.openui-callout.tone-success {
+  background: color-mix(in srgb, #10b981 8%, var(--surface-2));
+  border-color: color-mix(in srgb, #10b981 30%, var(--border));
+}
+
+.openui-callout.tone-warn {
+  background: color-mix(in srgb, #f59e0b 10%, var(--surface-2));
+  border-color: color-mix(in srgb, #f59e0b 34%, var(--border));
+}
+
+.openui-callout.tone-danger {
+  background: color-mix(in srgb, #ef4444 9%, var(--surface-2));
+  border-color: color-mix(in srgb, #ef4444 34%, var(--border));
+}
+
+.openui-tabs-bar {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.openui-tab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.openui-tab-btn.is-active {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-1);
+}
+
+.openui-pending {
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--surface-2), var(--surface-hover), var(--surface-2));
+  border: 1px dashed var(--border);
+  opacity: 0.75;
+}
+
+.openui-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.openui-media-card {
+  background: var(--surface-2);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  border-radius: 9px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ── Wave 27.2 · 10 个高频扩展组件样式 ──────────────────────────── */
+
+.openui-subhead {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--text-2);
+  margin-bottom: 5px;
+}
+
+.openui-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0;
+}
+
+.openui-divider-line {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--border) 82%, transparent);
+}
+
+.openui-divider-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.openui-accordion {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-1);
+  overflow: hidden;
+}
+
+.openui-card > .openui-accordion {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.openui-accordion-item {
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+
+.openui-accordion-item:last-child {
+  border-bottom: none;
+}
+
+.openui-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  border: none;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.openui-accordion-trigger:hover {
+  background: var(--surface-hover);
+}
+
+.openui-accordion-chevron {
+  display: inline-flex;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.openui-accordion-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.openui-accordion-body {
+  padding: 2px 12px 11px 30px;
+  color: var(--text-2);
+}
+
+.openui-kv-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.openui-kv {
+  margin: 0;
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-1);
+  overflow: hidden;
+}
+
+.openui-card > .openui-kv-wrap > .openui-kv {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.openui-kv.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@container openui (max-width: 480px) {
+  .openui-kv.cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.openui-kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 11px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
+  min-width: 0;
+}
+
+.openui-kv.cols-1 .openui-kv-row:last-child {
+  border-bottom: none;
+}
+
+.openui-kv-label {
+  font-size: 11.5px;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.openui-kv-value {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+  text-align: right;
+}
+
+.openui-kv-value.tone-success { color: color-mix(in srgb, #10b981 80%, var(--text-1)); }
+.openui-kv-value.tone-warn { color: color-mix(in srgb, #d97706 80%, var(--text-1)); }
+.openui-kv-value.tone-danger { color: color-mix(in srgb, #dc2626 80%, var(--text-1)); }
+.openui-kv-value.tone-info { color: color-mix(in srgb, #2563eb 80%, var(--text-1)); }
+
+.openui-kv-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.openui-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-3);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.openui-icon-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+  color: var(--text-1);
+}
+
+.openui-steps-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.openui-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.openui-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 10px;
+}
+
+.openui-step:last-child {
+  padding-bottom: 0;
+}
+
+.openui-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 20px;
+  bottom: 0;
+  width: 1.5px;
+  background: color-mix(in srgb, var(--border) 85%, transparent);
+}
+
+.openui-step.is-done:not(:last-child)::before {
+  background: color-mix(in srgb, #10b981 45%, var(--border));
+}
+
+.openui-step-marker {
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  color: var(--text-2);
+}
+
+.openui-step.is-done .openui-step-marker {
+  background: color-mix(in srgb, #10b981 18%, var(--surface-1));
+  border-color: color-mix(in srgb, #10b981 55%, var(--border));
+  color: color-mix(in srgb, #059669 80%, var(--text-1));
+}
+
+.openui-step.is-active .openui-step-marker {
+  background: color-mix(in srgb, var(--accent, #3b82f6) 18%, var(--surface-1));
+  border-color: color-mix(in srgb, var(--accent, #3b82f6) 65%, var(--border));
+  color: var(--text-1);
+}
+
+.openui-step.is-error .openui-step-marker {
+  background: color-mix(in srgb, #ef4444 16%, var(--surface-1));
+  border-color: color-mix(in srgb, #ef4444 55%, var(--border));
+  color: color-mix(in srgb, #dc2626 80%, var(--text-1));
+}
+
+.openui-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.openui-step-title {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--text-1);
+}
+
+.openui-step-detail {
+  font-size: 11.5px;
+  color: var(--text-2);
+}
+
+.openui-codeblock {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.openui-codeblock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+  background: var(--surface-1);
+}
+
+.openui-codeblock-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.openui-codeblock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.openui-codeblock-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+
+.openui-codeblock-pre {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-1);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.openui-taglist-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.openui-taglist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.openui-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 7px;
+}
+
+.openui-choice-card {
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-1);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  transition: border-color 130ms ease, background 130ms ease;
+}
+
+.openui-choice-card:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.openui-choice-card.is-selected {
+  border-color: color-mix(in srgb, var(--accent, #3b82f6) 72%, var(--border-strong));
+  background: color-mix(in srgb, var(--accent, #3b82f6) 9%, var(--surface-1));
+}
+
+.openui-choice-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.openui-choice-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.openui-choice-dot.is-selected {
+  border-color: color-mix(in srgb, var(--accent, #3b82f6) 78%, var(--border-strong));
+  background: color-mix(in srgb, var(--accent, #3b82f6) 18%, var(--surface-1));
+  color: var(--text-1);
+}
+
+.openui-choice-desc {
+  font-size: 11px;
+  color: var(--text-2);
+  padding-left: 22px;
+}
+
+.openui-checklist-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.openui-checklist {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-1);
+  overflow: hidden;
+}
+
+.openui-card > .openui-checklist-wrap > .openui-checklist {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.openui-check-row {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 11px;
+  border: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
+  background: transparent;
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+.openui-check-row:last-child {
+  border-bottom: none;
+}
+
+.openui-check-row:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.openui-check-box {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.openui-check-box.is-checked {
+  border-color: color-mix(in srgb, var(--accent, #3b82f6) 75%, var(--border-strong));
+  background: color-mix(in srgb, var(--accent, #3b82f6) 18%, var(--surface-1));
+  color: var(--text-1);
+}
+
+.openui-check-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.openui-check-label {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.openui-check-detail {
+  font-size: 11px;
+  color: var(--text-2);
+}
+
+.openui-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.openui-slider-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.openui-slider-val {
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-1);
+}
+
+.openui-slider {
+  width: 100%;
+  accent-color: var(--accent, #3b82f6);
+  cursor: pointer;
+}
+
+.openui-slider-bounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.openui-linechart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.openui-grid-line {
+  stroke: color-mix(in srgb, var(--border) 80%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.openui-linechart-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--text-3);
+  padding: 0 8px;
+}

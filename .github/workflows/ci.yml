@@ -1,0 +1,55 @@
+name: Calcite CI Gates
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fast-and-contract-gates:
+    name: Typecheck, Contracts & Fast Unit Gates
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.7.0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install desktop dependencies
+        working-directory: apps/desktop
+        run: pnpm install --frozen-lockfile
+
+      - name: Check RPC surface & upstream governance contracts
+        run: |
+          node scripts/generate-rpc-surface.mjs --check
+          pnpm upstream:check:offline
+          node --test tests/unit/upstream-pi-and-cua-contract.test.ts tests/unit/release-cadence-and-governance.test.ts
+
+      - name: Typecheck root, workbench & desktop
+        run: |
+          pnpm typecheck
+          pnpm --filter @calcite/workbench typecheck
+          pnpm --dir apps/desktop typecheck
+
+      - name: Run fast backend & workbench unit suites
+        run: |
+          pnpm test:fast
+          pnpm --filter @calcite/workbench test

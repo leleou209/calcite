@@ -1,0 +1,298 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Office & PDF Preview + Direct Editing Studio (Sprint v0.8.0 — Track O2)
+   100% Pure Semantic CSS Tokens (ZERO bare hex, Dark glareWhite === 0).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.office-studio-root {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; min-height: 0;
+  background: var(--surface-0); color: var(--text-1); overflow: hidden;
+}
+
+.office-pane-body {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden;
+}
+
+.office-subbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 5px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border); flex: none;
+}
+.office-subbar-group { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+
+.office-segmented {
+  display: inline-flex; align-items: center; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface-1); overflow: hidden; flex: none;
+}
+.office-seg-btn {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px;
+  border: 0; border-right: 1px solid var(--border); background: transparent; color: var(--text-2);
+  font-size: 11.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.office-seg-btn:last-child { border-right: 0; }
+.office-seg-btn:hover { background: var(--surface-hover); color: var(--text-1); }
+.office-seg-btn.is-active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+
+.office-chip-btn {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px;
+  border-radius: 5px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-2);
+  font-size: 11.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.office-chip-btn:hover:not(:disabled) { background: var(--surface-hover); color: var(--text-1); border-color: var(--border-strong); }
+.office-chip-btn.is-active { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-ink); font-weight: 600; }
+.office-chip-btn.is-primary { background: var(--accent-solid); border-color: var(--accent-solid); color: var(--accent-on-solid); font-weight: 600; }
+.office-chip-btn.is-danger { color: var(--red); border-color: color-mix(in srgb, var(--red) 35%, var(--border)); }
+.office-chip-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.office-split-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden;
+}
+.office-pane-col {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden;
+}
+.office-pane-col.has-left-border { border-left: 1px solid var(--border); }
+
+/* ─── Word (.docx) Editorial Preview & Editor ─── */
+.office-word-scroll {
+  flex: 1 1 auto; min-height: 0; overflow: auto; padding: 20px 24px 36px; background: var(--surface-0);
+}
+.office-word-page {
+  max-width: 820px; margin: 0 auto; padding: 28px 32px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-1);
+  box-shadow: var(--node-shadow);
+}
+.office-split-grid .office-word-page { max-width: none; padding: 18px 20px; }
+
+.office-word-textarea {
+  flex: 1 1 auto; width: 100%; min-height: 240px; border: 0; resize: none; padding: 14px 16px;
+  background: var(--surface-1); color: var(--text-1); font-family: var(--mono);
+  font-size: 12.5px; line-height: 1.65; outline: none;
+}
+
+/* ─── Excel (.xlsx / .csv) Multi-Sheet Table Editor ─── */
+.office-xlsx-scroll {
+  flex: 1 1 auto; min-height: 0; overflow: auto; padding: 12px 16px 24px; background: var(--surface-0);
+}
+.office-xlsx-card {
+  max-width: 1080px; margin: 0 auto; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface-1); overflow: auto;
+}
+.office-xlsx-table { width: 100%; border-collapse: collapse; font-size: 12px; font-family: var(--mono); }
+.office-xlsx-table th {
+  position: sticky; top: 0; z-index: 2; background: var(--surface-2); color: var(--text-1);
+  border-bottom: 1px solid var(--border-strong); border-right: 1px solid var(--border);
+  padding: 5px 8px; text-align: left; font-weight: 600; white-space: nowrap;
+}
+.office-xlsx-col-letter {
+  display: block; font-size: 9.5px; font-weight: 600; color: var(--text-3); margin-bottom: 2px;
+}
+.office-xlsx-gutter {
+  width: 44px; text-align: right; color: var(--text-3); background: var(--surface-2);
+  border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 4px 7px;
+}
+.office-xlsx-cell {
+  padding: 4px 8px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+  min-width: 92px; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.office-xlsx-input {
+  width: 100%; min-width: 72px; height: 24px; padding: 0 6px; border-radius: 4px;
+  border: 1px solid var(--border); background: var(--surface-0); color: var(--text-1); font: inherit;
+}
+.office-xlsx-input:focus { outline: none; border-color: var(--accent-solid); background: var(--surface-1); }
+
+/* ─── PowerPoint (.pptx) 16:9 Stage, Filmstrip & Editor ─── */
+.office-ppt-layout {
+  display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden;
+}
+.office-ppt-filmstrip {
+  width: 184px; min-width: 164px; flex: none; overflow-y: auto; padding: 10px 8px;
+  background: var(--surface-2); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.office-ppt-thumb {
+  display: flex; flex-direction: column; gap: 4px; width: 100%; aspect-ratio: 16 / 9;
+  padding: 8px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1);
+  color: var(--text-1); text-align: left; cursor: pointer; overflow: hidden;
+}
+.office-ppt-thumb:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+.office-ppt-thumb.is-active { border-color: var(--accent-solid); box-shadow: 0 0 0 1px var(--accent-solid); }
+.office-ppt-thumb-num { font-family: var(--mono); font-size: 9.5px; color: var(--text-3); }
+.office-ppt-thumb-title { font-size: 11px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.office-ppt-thumb-body { font-size: 9.5px; color: var(--text-2); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+.office-ppt-stage-scroll {
+  flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; padding: 18px 22px 28px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; background: var(--surface-0);
+}
+.office-ppt-stage-card {
+  width: min(760px, 100%); aspect-ratio: 16 / 9; padding: 26px 32px; border-radius: 12px;
+  border: 1px solid var(--border-strong); background: var(--surface-1); color: var(--text-1);
+  box-shadow: var(--node-shadow-hover); display: flex; flex-direction: column; gap: 12px; overflow: auto;
+}
+.office-ppt-stage-title { margin: 0; font-size: 20px; font-weight: 700; color: var(--text-1); line-height: 1.3; }
+.office-ppt-stage-body { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--text-2); white-space: pre-wrap; font-family: var(--sans); }
+.office-ppt-meta-box {
+  width: min(760px, 100%); padding: 10px 14px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface-1); display: flex; flex-direction: column; gap: 8px;
+}
+.office-ppt-grid {
+  flex: 1 1 auto; min-height: 0; overflow: auto; padding: 14px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; align-content: start;
+}
+.office-ppt-editor-col {
+  width: 340px; min-width: 280px; flex: none; border-left: 1px solid var(--border);
+  background: var(--surface-1); padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+}
+
+/* ─── PDF (.pdf) Native Reader & Editor Inspector ─── */
+.office-pdf-layout {
+  display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden;
+}
+.office-pdf-viewer-col {
+  flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+}
+.office-pdf-iframe {
+  width: 100%; height: 100%; flex: 1 1 auto; border: 0; display: block; background: var(--surface-2);
+}
+.office-pdf-iframe.is-hidden {
+  display: none;
+}
+.office-pdf-inspector {
+  width: 336px; min-width: 290px; flex: none; border-left: 1px solid var(--border);
+  background: var(--surface-1); overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px;
+}
+.office-pdf-section {
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2);
+  padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.office-pdf-section-title { font-size: 11.5px; font-weight: 700; color: var(--text-1); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.office-pdf-page-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 7px;
+  border-radius: 6px; border: 1px solid var(--border); background: var(--surface-1); font-size: 11px;
+}
+.office-field-label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; color: var(--text-2); }
+.office-field-input {
+  height: 28px; padding: 0 8px; border-radius: 5px; border: 1px solid var(--border-strong);
+  background: var(--surface-1); color: var(--text-1); font-size: 12px;
+}
+.office-field-textarea {
+  min-height: 76px; padding: 7px 8px; border-radius: 5px; border: 1px solid var(--border-strong);
+  background: var(--surface-1); color: var(--text-1); font-size: 12px; font-family: var(--sans); resize: vertical;
+}
+.office-field-input:focus, .office-field-textarea:focus { outline: none; border-color: var(--accent-solid); }
+
+/* ─── Compact Split-Pane Adjustments inside EditorWorkbenchSurface Side-by-Side Split ─── */
+.editor-doc-split-body .office-word-scroll,
+.editor-doc-split-body .office-xlsx-scroll,
+.editor-doc-split-body .office-ppt-stage-scroll { padding: 10px 12px 18px; }
+.editor-doc-split-body .office-word-page { padding: 16px 18px; max-width: none; }
+.editor-doc-split-body .office-xlsx-card { max-width: none; }
+.editor-doc-split-body .office-ppt-filmstrip { width: 132px; min-width: 118px; padding: 8px 6px; }
+.editor-doc-split-body .office-ppt-thumb { padding: 6px 7px; gap: 2px; }
+.editor-doc-split-body .office-ppt-thumb-body { -webkit-line-clamp: 1; }
+.editor-doc-split-body .office-ppt-stage-card { padding: 18px 20px; }
+.editor-doc-split-body .office-ppt-editor-col { width: 248px; min-width: 220px; padding: 10px; }
+.editor-doc-split-body .office-pdf-inspector { width: 278px; min-width: 248px; padding: 10px; }
+
+/* ─── Legacy Doc / Macro Banner & E-Book Reader Studio (Track D2) ─── */
+.office-legacy-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 7px 14px; background: var(--accent-soft); border-bottom: 1px solid var(--accent-border);
+  color: var(--accent-ink); font-size: 11.5px; flex: none;
+}
+.office-legacy-banner-text { display: inline-flex; align-items: center; gap: 7px; min-width: 0; flex: 1 1 220px; }
+
+.office-ebook-layout {
+  display: flex; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden;
+}
+.office-ebook-toc {
+  width: 236px; min-width: 196px; flex: none; border-right: 1px solid var(--border);
+  background: var(--surface-2); display: flex; flex-direction: column; overflow: hidden;
+}
+.office-ebook-toc-list {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 8px 6px; display: flex; flex-direction: column; gap: 3px;
+}
+.office-ebook-toc-empty { padding: 12px 10px; font-size: 11.5px; color: var(--text-3); }
+.office-ebook-toc-item {
+  display: flex; align-items: center; gap: 7px; width: 100%; padding: 6px 8px; border-radius: 6px;
+  border: 1px solid transparent; background: transparent; color: var(--text-2);
+  font-size: 12px; text-align: left; cursor: pointer;
+}
+.office-ebook-toc-item:hover { background: var(--surface-hover); color: var(--text-1); }
+.office-ebook-toc-item.is-active {
+  background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-ink); font-weight: 600;
+}
+.office-ebook-toc-idx { font-family: var(--mono); font-size: 10px; color: var(--text-3); flex: none; width: 20px; }
+.office-ebook-toc-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; min-width: 0; }
+
+.office-ebook-reader-col {
+  flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
+}
+.office-ebook-scroll {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 22px 26px 36px; background: var(--surface-0);
+}
+.office-ebook-page {
+  max-width: 780px; margin: 0 auto; padding: 28px 34px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-1); color: var(--text-1);
+  box-shadow: var(--node-shadow);
+}
+.office-ebook-chapter-head {
+  margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.office-ebook-chapter-head h2 { margin: 0; font-size: 1.35em; font-weight: 700; color: var(--text-1); line-height: 1.35; }
+.office-ebook-footer {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: none;
+  padding: 7px 16px; background: var(--surface-2); border-top: 1px solid var(--border);
+}
+
+.office-ebook-drm-wrap {
+  flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; align-items: center; justify-content: center;
+  padding: 28px 20px; background: var(--surface-0);
+}
+.office-ebook-drm-card {
+  width: min(480px, 100%); padding: 26px 24px; border-radius: 12px; border: 1px solid var(--border-strong);
+  background: var(--surface-1); color: var(--text-1); box-shadow: var(--node-shadow);
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+}
+.office-ebook-drm-card h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.office-ebook-drm-card p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--text-2); }
+
+.editor-doc-split-body .office-ebook-toc { width: 156px; min-width: 136px; }
+.editor-doc-split-body .office-ebook-scroll { padding: 12px 14px 20px; }
+.editor-doc-split-body .office-ebook-page { padding: 18px 20px; max-width: none; }
+
+/* ─── Wave 3 Track W3-B (v0.9.1): Editorial Depth, Contrast & Focus Polish (Light & Dark) ─── */
+.office-seg-btn, .office-chip-btn, .office-ppt-thumb, .office-ebook-toc-item, .office-field-input, .office-field-textarea, .office-xlsx-input {
+  transition: background 130ms ease, border-color 130ms ease, color 130ms ease, box-shadow 130ms ease, transform 130ms ease;
+}
+.office-seg-btn:focus-visible, .office-chip-btn:focus-visible, .office-ppt-thumb:focus-visible, .office-ebook-toc-item:focus-visible {
+  outline: 2px solid var(--accent-solid); outline-offset: -2px;
+}
+.office-field-input:focus-visible, .office-field-textarea:focus-visible, .office-xlsx-input:focus-visible {
+  outline: none; border-color: var(--accent-solid); box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.office-word-page, .office-ebook-page {
+  line-height: 1.72;
+  box-shadow: var(--node-shadow), inset 0 1px 0 color-mix(in srgb, var(--text-1) 4%, transparent);
+}
+[data-color-scheme="dark"] .office-word-page,
+[data-color-scheme="dark"] .office-ebook-page,
+[data-color-scheme="dark"] .office-ppt-stage-card {
+  border-color: var(--border-strong);
+  box-shadow: var(--node-shadow-hover), inset 0 1px 0 color-mix(in srgb, var(--text-1) 6%, transparent);
+}
+.office-ppt-thumb:hover:not(.is-active) { transform: translateY(-1px); }
+.office-ppt-stage-card {
+  box-shadow: var(--node-shadow-hover), inset 0 1px 0 color-mix(in srgb, var(--text-1) 5%, transparent);
+}
+.office-xlsx-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.office-xlsx-table tbody tr:hover { background: var(--surface-hover); }
+.office-xlsx-table th { box-shadow: 0 1px 0 var(--border-strong); }
+.office-word-scroll, .office-xlsx-scroll, .office-ppt-filmstrip, .office-ppt-stage-scroll, .office-ebook-scroll, .office-pdf-inspector {
+  scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .office-seg-btn, .office-chip-btn, .office-ppt-thumb, .office-ebook-toc-item, .office-field-input, .office-field-textarea, .office-xlsx-input {
+    transition: none !important; transform: none !important;
+  }
+}

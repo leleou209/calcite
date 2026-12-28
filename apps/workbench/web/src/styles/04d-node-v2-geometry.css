@@ -1,0 +1,1314 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Node v2 · 双层解耦白模/渲染几何壳、小方框 Logo 端口槽位、ComfyUI 数值条与工厂雕刻台
+   全部基于语义 Token（零硬编码纯白/纯黑，严格兼容明暗双色与减弱动效）。
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. 形状无关 SVG 双通道外壳（Clay 白模 × Shaded 最终材质） ── */
+.calcite-node.has-v2-geometry {
+  background: transparent !important;
+  border-color: transparent !important;
+  border-width: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+.calcite-node.has-v2-geometry.selected:not([data-run-state="running"]):not([data-run-state="waiting"]):not([data-run-state="failed"]) {
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.calcite-node.has-v2-geometry.selected[data-run-state="running"],
+.calcite-node.has-v2-geometry.selected[data-run-state="waiting"],
+.calcite-node.has-v2-geometry.selected[data-run-state="failed"] {
+  outline: none !important;
+}
+.react-flow__node.run-running .calcite-flow-node-card.has-v2-geometry,
+.react-flow__node.run-complete .calcite-flow-node-card.has-v2-geometry,
+.react-flow__node.run-waiting .calcite-flow-node-card.has-v2-geometry,
+.react-flow__node.run-failed .calcite-flow-node-card.has-v2-geometry {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.calcite-node-geo-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+.calcite-node-geo-svg.pass-shaded {
+  filter: drop-shadow(0 6px 16px rgba(15, 23, 42, 0.14));
+}
+[data-color-scheme="dark"] .calcite-node-geo-svg.pass-shaded {
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.48));
+}
+/* GPU 60fps 交互/低缩放/大图降级：平移缩放或超大图时卸除昂贵 SVG drop-shadow 滤镜 */
+.calcite-flow-canvas[data-interacting="true"] .calcite-node-geo-svg.pass-shaded,
+.calcite-flow-canvas[data-zoom-lod="low"] .calcite-node-geo-svg.pass-shaded,
+.calcite-flow-canvas[data-fx-large-degrade="true"] .calcite-node-geo-svg.pass-shaded,
+.calcite-flow-canvas[data-interacting="true"] .calcite-node-geo-svg.pass-shaded .calcite-geo-stroke,
+.calcite-flow-canvas[data-zoom-lod="low"] .calcite-node-geo-svg.pass-shaded .calcite-geo-stroke,
+.calcite-flow-canvas[data-fx-large-degrade="true"] .calcite-node-geo-svg.pass-shaded .calcite-geo-stroke,
+.calcite-flow-canvas[data-interacting="true"] .calcite-geo-shimmer,
+.calcite-flow-canvas[data-zoom-lod="low"] .calcite-geo-shimmer,
+.calcite-flow-canvas[data-fx-large-degrade="true"] .calcite-geo-shimmer {
+  filter: none !important;
+}
+.calcite-node-geo-svg.pass-shaded .calcite-geo-fill {
+  fill: var(--geo-surface, var(--node-bg));
+  transition: fill 150ms ease;
+}
+.calcite-node-geo-svg.pass-shaded.state-running .calcite-geo-fill {
+  fill: color-mix(in srgb, var(--yellow) 10%, var(--geo-surface, var(--node-bg)));
+}
+[data-color-scheme="dark"] .calcite-node-geo-svg.pass-shaded.state-running .calcite-geo-fill {
+  fill: color-mix(in srgb, var(--yellow) 14%, var(--geo-surface, var(--node-bg)));
+}
+.calcite-node[data-run-state="running"] .calcite-node-header {
+  background: color-mix(in srgb, var(--yellow) 18%, var(--node-bg)) !important;
+  border-bottom-color: color-mix(in srgb, var(--yellow) 48%, var(--border)) !important;
+}
+[data-color-scheme="dark"] .calcite-node[data-run-state="running"] .calcite-node-header {
+  background: color-mix(in srgb, var(--yellow) 20%, var(--node-bg)) !important;
+  border-bottom-color: color-mix(in srgb, var(--yellow) 52%, var(--border)) !important;
+}
+.calcite-node[data-run-state="running"] .calcite-node-accent-strip {
+  background: linear-gradient(90deg, var(--yellow) 0%, var(--warn-ink) 100%) !important;
+  opacity: 1 !important;
+}
+.calcite-geo-rail-channel {
+  fill: color-mix(in srgb, var(--text-1) 4.5%, var(--surface-2));
+  transition: fill 130ms ease;
+}
+[data-color-scheme="dark"] .calcite-geo-rail-channel {
+  fill: color-mix(in srgb, var(--surface-0) 68%, transparent);
+}
+.calcite-geo-rail-channel.is-stage-highlighted {
+  fill: color-mix(in srgb, var(--accent-solid) 14%, var(--surface-2));
+}
+.calcite-geo-rail-pod {
+  fill: color-mix(in srgb, var(--text-1) 4.5%, var(--surface-2));
+  stroke: color-mix(in srgb, var(--border-strong) 72%, transparent);
+  stroke-width: 1.25px;
+  vector-effect: non-scaling-stroke;
+  transition: fill 130ms ease, stroke 130ms ease;
+}
+[data-color-scheme="dark"] .calcite-geo-rail-pod {
+  fill: color-mix(in srgb, var(--surface-0) 72%, var(--surface-2));
+  stroke: color-mix(in srgb, var(--border-strong) 62%, transparent);
+}
+.calcite-node-geo-svg.pass-clay .calcite-geo-rail-pod {
+  fill: color-mix(in srgb, var(--surface-2) 86%, var(--surface-1));
+  stroke: var(--text-3);
+  stroke-width: 1.4px;
+}
+.calcite-geo-rail-pod.is-stage-highlighted,
+.calcite-node-geo-svg.is-selected .calcite-geo-rail-pod {
+  stroke: color-mix(in srgb, var(--accent-solid) 62%, var(--border-strong));
+}
+.calcite-node-geo-svg.pass-shaded.state-running .calcite-geo-rail-pod {
+  fill: color-mix(in srgb, var(--yellow) 12%, var(--surface-2));
+  stroke: color-mix(in srgb, var(--yellow) 84%, var(--warn-ink));
+}
+[data-color-scheme="dark"] .calcite-node-geo-svg.pass-shaded.state-running .calcite-geo-rail-pod {
+  fill: color-mix(in srgb, var(--yellow) 16%, var(--surface-2));
+  stroke: var(--yellow);
+}
+.calcite-node-geo-svg.pass-shaded.state-sustained .calcite-geo-rail-pod {
+  stroke: color-mix(in srgb, var(--green) 76%, var(--border-strong));
+}
+.calcite-geo-rail-pod.is-stage-highlighted {
+  fill: color-mix(in srgb, var(--accent-solid) 12%, var(--surface-2));
+}
+.calcite-geo-bridge-brace {
+  fill: color-mix(in srgb, var(--text-1) 5%, var(--surface-2));
+  opacity: 0.72;
+  transition: fill 130ms ease, opacity 130ms ease;
+}
+[data-color-scheme="dark"] .calcite-geo-bridge-brace {
+  fill: color-mix(in srgb, var(--surface-0) 66%, transparent);
+  opacity: 0.85;
+}
+.calcite-geo-bridge-hairline {
+  stroke: color-mix(in srgb, var(--border-strong) 72%, transparent);
+  stroke-width: 1px;
+}
+.calcite-geo-bridge-brace-group.is-highlighted .calcite-geo-bridge-hairline,
+.calcite-node-geo-svg.is-selected .calcite-geo-bridge-hairline {
+  stroke: color-mix(in srgb, var(--accent-solid) 58%, var(--border-strong));
+}
+.calcite-node-geo-svg.pass-shaded.state-running .calcite-geo-bridge-hairline {
+  stroke: color-mix(in srgb, var(--yellow) 80%, var(--warn-ink));
+}
+.calcite-geo-bridge-pin {
+  --pin-tint: var(--geo-accent, var(--accent-solid));
+}
+.calcite-geo-bridge-pin[data-port-type="text"] {
+  --pin-tint: var(--blue);
+}
+.calcite-geo-bridge-pin[data-port-type="image"] {
+  --pin-tint: var(--violet);
+}
+.calcite-geo-bridge-pin[data-port-type="video"] {
+  --pin-tint: var(--coral);
+}
+.calcite-geo-bridge-pin[data-port-type="audio"] {
+  --pin-tint: var(--yellow);
+}
+.calcite-geo-bridge-pin[data-port-type="json"],
+.calcite-geo-bridge-pin[data-port-type="bundle"] {
+  --pin-tint: var(--green);
+}
+.calcite-geo-bridge-pin[data-port-type="file"],
+.calcite-geo-bridge-pin[data-port-type="document"] {
+  --pin-tint: var(--text-2);
+}
+.calcite-geo-bridge-pin[data-port-type="param"] {
+  --pin-tint: var(--accent-solid);
+}
+.calcite-geo-bridge-pin-line {
+  stroke: color-mix(in srgb, var(--socket-color, var(--pin-tint)) 52%, var(--border-strong));
+  stroke-width: 2px;
+  stroke-linecap: butt;
+  transition: stroke 120ms ease, stroke-width 120ms ease;
+}
+.calcite-geo-bridge-pin-pad {
+  fill: color-mix(in srgb, var(--socket-color, var(--pin-tint)) 56%, var(--border-strong));
+  transition: fill 120ms ease;
+}
+.calcite-geo-bridge-pin.is-highlighted .calcite-geo-bridge-pin-line,
+.calcite-node-geo-svg.is-selected .calcite-geo-bridge-pin-line,
+.calcite-node-geo-svg.state-running .calcite-geo-bridge-pin-line {
+  stroke: color-mix(in srgb, var(--socket-color, var(--pin-tint)) 86%, var(--text-1));
+  stroke-width: 2.25px;
+}
+.calcite-geo-bridge-pin.is-highlighted .calcite-geo-bridge-pin-pad,
+.calcite-node-geo-svg.is-selected .calcite-geo-bridge-pin-pad,
+.calcite-node-geo-svg.state-running .calcite-geo-bridge-pin-pad {
+  fill: color-mix(in srgb, var(--socket-color, var(--pin-tint)) 90%, var(--text-1));
+}
+.calcite-geo-rail-seam {
+  stroke: color-mix(in srgb, var(--border-strong) 56%, transparent);
+  stroke-width: 1px;
+}
+.calcite-geo-rail-seam-shadow {
+  pointer-events: none;
+}
+.calcite-geo-rail-shadow-stop {
+  stop-color: var(--text-1);
+}
+[data-color-scheme="dark"] .calcite-geo-rail-shadow-stop {
+  stop-color: var(--surface-0);
+}
+.calcite-geo-empty-slot {
+  fill: color-mix(in srgb, var(--surface-1) 36%, transparent);
+  stroke: color-mix(in srgb, var(--border-strong) 42%, transparent);
+  stroke-width: 1px;
+}
+[data-color-scheme="dark"] .calcite-geo-empty-slot {
+  fill: color-mix(in srgb, var(--surface-0) 48%, transparent);
+  stroke: color-mix(in srgb, var(--border-strong) 46%, transparent);
+}
+.calcite-geo-empty-slot-dot {
+  fill: color-mix(in srgb, var(--text-3) 48%, transparent);
+}
+[data-color-scheme="dark"] .calcite-geo-empty-slot-dot {
+  fill: color-mix(in srgb, var(--text-3) 56%, transparent);
+}
+.calcite-geo-cad-line {
+  stroke: color-mix(in srgb, var(--text-3) 70%, transparent);
+  stroke-width: 0.9px;
+}
+.calcite-geo-stage-edge-highlight {
+  stroke: var(--accent-solid);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px var(--accent-glow));
+  pointer-events: none;
+}
+.calcite-geo-stage-vertex-highlight {
+  fill: var(--accent-soft);
+  stroke: var(--accent-solid);
+  stroke-width: 2px;
+  pointer-events: none;
+}
+.calcite-node-geo-svg.pass-shaded .calcite-geo-stroke {
+  fill: none;
+  stroke: color-mix(in srgb, var(--geo-accent, var(--node-border)) 42%, var(--node-border));
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 160ms ease, stroke-width 160ms ease;
+}
+.calcite-node-geo-svg.pass-shaded.is-bypassed .calcite-geo-stroke {
+  stroke-dasharray: 5 4;
+  stroke: var(--border-strong);
+}
+.calcite-node-geo-svg.pass-shaded.is-selected .calcite-geo-stroke,
+.calcite-node-geo-svg.pass-shaded.state-selected .calcite-geo-stroke {
+  stroke: var(--accent-solid);
+  stroke-width: 2.25px;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+.calcite-node-geo-svg.pass-shaded.state-editing .calcite-geo-stroke {
+  stroke: var(--accent-solid);
+  stroke-width: 2px;
+  stroke-dasharray: 6 4;
+}
+.calcite-node-geo-svg.pass-shaded.state-running .calcite-geo-stroke {
+  stroke: color-mix(in srgb, var(--yellow) 86%, var(--warn-ink));
+  stroke-width: 2.5px;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--yellow) 52%, transparent));
+}
+[data-color-scheme="dark"] .calcite-node-geo-svg.pass-shaded.state-running .calcite-geo-stroke {
+  stroke: var(--yellow);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--yellow) 58%, transparent));
+}
+.calcite-node-geo-svg.pass-shaded.state-sustained .calcite-geo-stroke {
+  stroke: var(--green);
+  stroke-width: 2.2px;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--green) 42%, transparent));
+}
+.calcite-node-geo-svg.pass-shaded.state-waiting .calcite-geo-stroke {
+  stroke: var(--coral);
+  stroke-width: 2.2px;
+}
+.calcite-node-geo-svg.pass-shaded.state-complete .calcite-geo-stroke {
+  stroke: var(--green);
+  stroke-width: 1.8px;
+}
+.calcite-node-geo-svg.pass-shaded.state-failed .calcite-geo-stroke {
+  stroke: var(--red);
+  stroke-width: 2.2px;
+}
+
+@keyframes calcite-geo-shimmer-run {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+.calcite-geo-shimmer {
+  fill: none;
+  stroke: var(--yellow);
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-dasharray: 28 72;
+  animation: calcite-geo-shimmer-run 1.5s linear infinite;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--yellow) 68%, transparent));
+}
+
+/* 白模（Clay / Blueprint）通道 */
+.calcite-node-geo-svg.pass-clay .calcite-geo-fill {
+  fill: color-mix(in srgb, var(--surface-2) 92%, var(--surface-1));
+}
+.calcite-node-geo-svg.pass-clay .calcite-geo-stroke {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.75px;
+}
+.calcite-geo-cell {
+  fill: color-mix(in srgb, var(--surface-1) 62%, transparent);
+  stroke: color-mix(in srgb, var(--border-strong) 72%, transparent);
+  stroke-width: 0.75px;
+}
+.calcite-geo-cell.role-wing {
+  fill: color-mix(in srgb, var(--accent-solid) 11%, transparent);
+  stroke: color-mix(in srgb, var(--accent-solid) 38%, var(--border));
+}
+.calcite-geo-cell.role-header {
+  fill: color-mix(in srgb, var(--text-2) 8%, transparent);
+}
+.calcite-geo-poly-grid-line {
+  stroke: color-mix(in srgb, var(--border-strong) 56%, transparent);
+  stroke-width: 0.75px;
+}
+.calcite-geo-elastic-line {
+  stroke: color-mix(in srgb, var(--accent-solid) 42%, transparent);
+  stroke-width: 1.1px;
+}
+.calcite-geo-elastic-band {
+  opacity: 0.65;
+}
+.calcite-geo-symmetry-axis {
+  stroke: var(--accent-solid);
+  stroke-width: 1px;
+  stroke-dasharray: 4 3;
+  opacity: 0.75;
+}
+.calcite-geo-safe-rect {
+  fill: none;
+  stroke: color-mix(in srgb, var(--green) 65%, var(--border-strong));
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+}
+.calcite-geo-ruler-text {
+  fill: var(--text-3);
+  font-family: var(--mono, monospace);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.calcite-node.has-v2-geometry > .calcite-node-clip {
+  position: relative;
+  z-index: 1;
+}
+.calcite-v2-body-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--border-strong) 65%, transparent) transparent;
+}
+.calcite-v2-body-scroll > * {
+  flex: 0 0 auto !important;
+}
+.calcite-node.has-v2-geometry.pass-clay > .calcite-node-clip {
+  opacity: 0.22;
+  filter: grayscale(0.95);
+  pointer-events: none;
+}
+/* Bypass / Mute 降权仅作用于内部底面与内容层，绝不在根 .calcite-node 创建 stacking context 压住端口或舞台叠层 */
+.calcite-node.is-exec-bypass > .calcite-node-geo-svg .calcite-geo-fill,
+.calcite-node.is-exec-bypass > .calcite-node-geo-svg .calcite-geo-rails-layer,
+.calcite-node.is-exec-bypass > .calcite-node-geo-svg .calcite-geo-bridges-layer,
+.calcite-node.is-exec-bypass:not(.pass-clay) > .calcite-node-clip {
+  opacity: 0.58;
+}
+.calcite-node.is-exec-muted > .calcite-node-geo-svg .calcite-geo-fill,
+.calcite-node.is-exec-muted > .calcite-node-geo-svg .calcite-geo-rails-layer,
+.calcite-node.is-exec-muted > .calcite-node-geo-svg .calcite-geo-bridges-layer,
+.calcite-node.is-exec-muted:not(.pass-clay) > .calcite-node-clip {
+  opacity: 0.52;
+}
+
+/* ── 2. 嵌入式小方框 + 框内 Logo 端口槽位（Square Socket Slot） ── */
+/* 全局提升 .calcite-port-hit 绝对居中定位，确保预制件工厂（无 .calcite-flow-canvas）内端口图标 100% 居中 */
+.calcite-port-handle .calcite-port-hit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: transparent;
+  pointer-events: none;
+  z-index: 40;
+}
+.react-flow__handle.calcite-socket-box {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 5px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--surface-1) !important;
+  border: 1.5px solid color-mix(in srgb, var(--socket-color, var(--border-strong)) 72%, var(--border-strong)) !important;
+  color: color-mix(in srgb, var(--socket-color, var(--text-2)) 82%, var(--text-1));
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(15, 23, 42, 0.16);
+  transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease, color 120ms ease;
+  z-index: 8;
+}
+.react-flow__handle.calcite-socket-box.has-geo-coord {
+  transform: translate(-50%, -50%) !important;
+}
+/* 轨槽内嵌方形键帽槽位（26×26px 严丝合缝坐落在 34px 轨槽内，带语义色微洗与顶边物理高光） */
+.react-flow__handle.calcite-socket-box.is-rail-slot {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 6px !important;
+  z-index: 12;
+  background: color-mix(in srgb, var(--socket-color, var(--border-strong)) 8%, var(--surface-1)) !important;
+  border: 1.5px solid color-mix(in srgb, var(--socket-color, var(--border-strong)) 70%, var(--border-strong)) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--surface-1) 70%, transparent), 0 1px 2px color-mix(in srgb, var(--text-1) 10%, transparent);
+}
+[data-color-scheme="dark"] .react-flow__handle.calcite-socket-box.is-rail-slot {
+  background: color-mix(in srgb, var(--socket-color, var(--border-strong)) 13%, var(--surface-2)) !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--surface-1) 70%, transparent), 0 1px 3px rgba(0, 0, 0, 0.36);
+}
+.calcite-node.is-collapsed .react-flow__handle.calcite-socket-box.is-rail-slot {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 5px !important;
+}
+.react-flow__handle.calcite-socket-box.is-rail-slot .calcite-port-hit {
+  width: 28px !important;
+  height: 28px !important;
+}
+/* 主画布轨槽空槽位动态连线句柄：静默透明透出底槽圆点，悬停或拖线期显露 + 号与强调虚框 */
+.react-flow__handle.calcite-socket-box.is-rail-empty-slot {
+  background: transparent !important;
+  border: 1.5px dashed transparent !important;
+  box-shadow: none !important;
+  color: var(--accent-ink, var(--accent-solid));
+}
+[data-color-scheme="dark"] .react-flow__handle.calcite-socket-box.is-rail-empty-slot {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.calcite-rail-empty-slot-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+.react-flow__handle.calcite-socket-box.is-rail-empty-slot:hover,
+.calcite-flow-canvas.connecting-active .react-flow__handle.calcite-socket-box.is-rail-empty-slot.calcite-port-target {
+  background: color-mix(in srgb, var(--accent-solid) 16%, var(--surface-1)) !important;
+  border-color: var(--accent-solid) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-solid) 24%, transparent) !important;
+}
+[data-color-scheme="dark"] .react-flow__handle.calcite-socket-box.is-rail-empty-slot:hover,
+[data-color-scheme="dark"] .calcite-flow-canvas.connecting-active .react-flow__handle.calcite-socket-box.is-rail-empty-slot.calcite-port-target {
+  background: color-mix(in srgb, var(--accent-solid) 20%, var(--surface-2)) !important;
+}
+.react-flow__handle.calcite-socket-box.is-rail-empty-slot:hover .calcite-rail-empty-slot-plus,
+.calcite-flow-canvas.connecting-active .react-flow__handle.calcite-socket-box.is-rail-empty-slot.calcite-port-target .calcite-rail-empty-slot-plus {
+  opacity: 1;
+  transform: scale(1);
+}
+/* 滚出视野或被分类折叠的端口：ReactFlow Handle 精准停靠在省略 / 类簇槽位中心保持连线不失真 */
+.react-flow__handle.calcite-socket-box.is-docked-hidden {
+  width: 10px !important;
+  height: 10px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+}
+
+/* 轨槽滚轮交互层 + 滚条微指示器 + 空槽位悬浮新增 + 拖拽插入线 + 省略汇流/分类折叠方块槽 */
+.calcite-rail-wheel-zone {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: 6px;
+}
+.calcite-rail-wheel-zone.is-scrollable {
+  pointer-events: auto;
+  cursor: ns-resize;
+}
+.calcite-rail-wheel-zone.is-scrollable[data-rail-side="top"],
+.calcite-rail-wheel-zone.is-scrollable[data-rail-side="bottom"] {
+  cursor: ew-resize;
+}
+.calcite-rail-indicator-host {
+  position: absolute;
+  z-index: 16;
+  pointer-events: none;
+}
+.calcite-rail-scroll-indicator {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 1.5px;
+  width: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--border-strong) 38%, transparent);
+  pointer-events: none;
+  opacity: 0.78;
+}
+.calcite-rail-scroll-indicator[data-rail-side="right"] {
+  left: auto;
+  right: 1.5px;
+}
+.calcite-rail-scroll-indicator[data-rail-side="top"] {
+  top: 1.5px;
+  bottom: auto;
+  left: 6px;
+  right: 6px;
+  width: auto;
+  height: 2px;
+}
+.calcite-rail-scroll-indicator[data-rail-side="bottom"] {
+  top: auto;
+  bottom: 1.5px;
+  left: 6px;
+  right: 6px;
+  width: auto;
+  height: 2px;
+}
+.calcite-rail-scroll-thumb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-radius: 999px;
+  background: var(--accent-solid);
+  transition: top 120ms ease, height 120ms ease, left 120ms ease, width 120ms ease;
+}
+.calcite-rail-scroll-indicator[data-rail-side="top"] .calcite-rail-scroll-thumb,
+.calcite-rail-scroll-indicator[data-rail-side="bottom"] .calcite-rail-scroll-thumb {
+  top: 0;
+  bottom: 0;
+  left: auto;
+  right: auto;
+}
+.calcite-rail-empty-slot-btn {
+  position: absolute;
+  z-index: 14;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px dashed transparent;
+  background: transparent;
+  color: var(--accent-ink);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 110ms ease, background-color 110ms ease, border-color 110ms ease;
+}
+.calcite-rail-empty-slot-btn:hover,
+.calcite-rail-empty-slot-btn:focus-visible {
+  opacity: 1;
+  border-color: var(--accent-solid);
+  background: var(--accent-soft);
+  outline: none;
+}
+.calcite-rail-insert-bar {
+  position: absolute;
+  z-index: 38;
+  border-radius: 999px;
+  background: var(--accent-solid);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+  pointer-events: none;
+}
+.calcite-rail-dock-tile {
+  position: absolute;
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 6px;
+  border: 1.5px dashed var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: border-color 110ms ease, background-color 110ms ease, color 110ms ease, box-shadow 110ms ease;
+}
+.calcite-rail-dock-tile:hover {
+  border-color: var(--accent-solid);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+.calcite-rail-dock-tile.is-category {
+  border-style: solid;
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.calcite-rail-dock-tile.is-category.is-expanded {
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+.calcite-dock-dots-svg {
+  display: block;
+  pointer-events: none;
+}
+.calcite-dock-count-badge {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  top: auto;
+  min-width: 12px;
+  height: 11px;
+  padding: 0 2.5px;
+  border-radius: 4px;
+  background: var(--accent-solid);
+  color: var(--accent-on-solid, var(--primary-fg));
+  font-family: var(--mono, monospace);
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 11px;
+  text-align: center;
+  pointer-events: none;
+}
+.calcite-port-handle.calcite-socket-box:not(.has-geo-coord).react-flow__handle-left {
+  transform: translate(-4px, -50%);
+}
+.calcite-port-handle.calcite-socket-box:not(.has-geo-coord).react-flow__handle-right {
+  transform: translate(4px, -50%);
+}
+.calcite-port-handle.calcite-socket-box:not(.has-geo-coord).react-flow__handle-top {
+  transform: translate(-50%, -4px);
+}
+.calcite-port-handle.calcite-socket-box:not(.has-geo-coord).react-flow__handle-bottom {
+  transform: translate(-50%, 4px);
+}
+.calcite-node.is-collapsed .react-flow__handle.calcite-socket-box {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 4px !important;
+}
+[data-density="compact"] .react-flow__handle.calcite-socket-box {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 4px !important;
+}
+[data-color-scheme="dark"] .react-flow__handle.calcite-socket-box {
+  background: var(--surface-2) !important;
+  color: color-mix(in srgb, var(--socket-color, var(--text-1)) 68%, var(--text-1));
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.42);
+}
+.react-flow__handle.calcite-socket-box.is-semantic-fill {
+  background: color-mix(in srgb, var(--socket-color, var(--accent-solid)) 20%, var(--surface-1)) !important;
+}
+.react-flow__handle.calcite-socket-box.is-param-socket {
+  border-style: dashed !important;
+  border-color: var(--accent-solid) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent-ink);
+}
+.react-flow__handle.calcite-socket-box:hover,
+.react-flow__handle.calcite-socket-box.is-hovered,
+.react-flow__handle.calcite-socket-box.is-stage-highlighted {
+  border-color: var(--socket-color, var(--accent-solid)) !important;
+  background: color-mix(in srgb, var(--socket-color, var(--accent-solid)) 18%, var(--surface-1)) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--socket-color, var(--accent-solid)) 28%, transparent);
+}
+.react-flow__handle.calcite-socket-box.is-selected {
+  border-color: var(--accent-solid) !important;
+  box-shadow: 0 0 0 3px var(--accent-glow), 0 0 0 1px var(--accent-solid);
+}
+.calcite-socket-logo {
+  display: block;
+  pointer-events: none;
+  flex: none;
+}
+
+/* ── 3. ComfyUI / Blender 整行拖拽数值条（Scrub Bar）与滚轮微参区 ── */
+.calcite-inline-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 7px;
+  border-radius: 8px;
+  background: var(--node-preview-bg, var(--surface-2));
+  border: 1px solid var(--node-divider, var(--border));
+  min-width: 0;
+  max-height: 176px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.calcite-sr-range {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.calcite-ctrl-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding-left: 4px;
+}
+.calcite-ctrl-row.is-modified::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--accent-solid);
+}
+
+.calcite-scrub-bar {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 4px;
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+.calcite-scrub-bar:hover:not(.is-disabled) {
+  border-color: var(--border-strong);
+}
+.calcite-scrub-bar.is-dragging,
+.calcite-scrub-bar:focus-within {
+  border-color: var(--accent-solid);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+.calcite-scrub-bar.is-disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.calcite-scrub-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--accent-solid) 20%, transparent);
+  pointer-events: none;
+  transition: width 40ms linear;
+}
+.calcite-scrub-bar.is-dragging .calcite-scrub-fill {
+  background: color-mix(in srgb, var(--accent-solid) 32%, transparent);
+  transition: none;
+}
+.calcite-scrub-step {
+  position: relative;
+  z-index: 2;
+  width: 15px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+}
+.calcite-scrub-step:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.calcite-scrub-label {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.calcite-scrub-val {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-1);
+  padding: 0 2px;
+}
+.calcite-scrub-input {
+  position: relative;
+  z-index: 3;
+  width: 68px;
+  height: 18px;
+  padding: 0 4px;
+  border: 1px solid var(--accent-solid);
+  border-radius: 4px;
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: right;
+  outline: none;
+}
+
+.calcite-ctrl-icon-btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  flex: none;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+.calcite-ctrl-icon-btn:hover:not(:disabled) {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.calcite-ctrl-icon-btn.is-active {
+  border-color: var(--accent-solid);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.calcite-socketized-pill {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px dashed var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* ── 4. 属性栏 L1/L2 分层与 Unity 覆写竖条 ── */
+.insp-tier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+}
+.insp-expert-drawer {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.insp-expert-summary {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.insp-expert-summary::-webkit-details-marker {
+  display: none;
+}
+.insp-expert-drawer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.insp-expert-drawer-meta {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-2);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+.insp-expert-summary:hover {
+  background: var(--surface-hover);
+}
+.insp-expert-body {
+  padding: 0 11px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── 5. 预制件工厂：白模坐标系雕刻台 + 6 态实时实验室 ── */
+.pf-lab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-1);
+  flex: none;
+}
+.pf-lab-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.pf-lab-btn {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.pf-lab-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.pf-lab-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+.pf-lab-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pf-split-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 116px;
+  flex-wrap: wrap;
+}
+.pf-split-stage.is-pen-active {
+  gap: 152px;
+}
+.pf-stage-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 38px;
+}
+.pf-stage-caption {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-2);
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+}
+
+.pf-sculpt-grid {
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  user-select: none;
+}
+.pf-sculpt-axis-btn {
+  height: 20px;
+  min-width: 20px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-3);
+  font-family: var(--mono, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pf-sculpt-axis-btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text-1);
+}
+.pf-sculpt-axis-btn.is-elastic {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+.pf-sculpt-cell {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 4px;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--text-3);
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 100ms ease, border-color 100ms ease;
+}
+.pf-sculpt-cell:hover:not(:disabled) {
+  border-color: var(--accent-solid);
+}
+.pf-sculpt-cell.is-on {
+  border-style: solid;
+  border-color: var(--border-strong);
+  background: var(--surface-1);
+  color: var(--text-1);
+}
+.pf-sculpt-cell.is-on.role-wing {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+}
+.pf-sculpt-cell.is-on.role-header {
+  background: color-mix(in srgb, var(--text-2) 14%, var(--surface-1));
+}
+.pf-sculpt-cell.has-chamfer {
+  border-color: var(--accent-solid);
+}
+
+.pf-sim-wire-svg {
+  position: absolute;
+  inset: -48px -96px;
+  width: calc(100% + 192px);
+  height: calc(100% + 96px);
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.pf-sim-wire-path {
+  fill: none;
+  stroke: var(--accent-solid);
+  stroke-width: 2px;
+  opacity: 0.72;
+}
+.pf-sim-wire-path.is-docked {
+  stroke-dasharray: 4 3;
+  opacity: 0.88;
+}
+.pf-sim-wire-path.is-flowing {
+  stroke-dasharray: 8 6;
+  animation: calcite-edge-march 0.6s linear infinite;
+}
+
+/* ── 6. 中央舞台直操几何雕刻层（整边推拉、肩部拖动、顶点拖动、边中点加点与全舞台拿点连线） ── */
+.pf-preview-card.is-live-canvas-host .react-flow__handle.calcite-socket-box {
+  z-index: 32;
+}
+.pf-preview-card.is-live-canvas-host .calcite-rail-dock-tile {
+  z-index: 34;
+}
+.pf-preview-card.is-live-canvas-host .calcite-rail-empty-slot-btn {
+  z-index: 30;
+}
+.pf-preview-card.is-live-canvas-host .calcite-rail-wheel-zone.is-scrollable {
+  z-index: 29;
+}
+.pf-preview-card.is-live-canvas-host .react-flow__handle.calcite-socket-box:active {
+  cursor: grabbing !important;
+}
+
+.pf-stage-editor-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 26;
+}
+.pf-edge-drag-group {
+  pointer-events: none;
+}
+.pf-edge-drag-hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+}
+.pf-edge-drag-glow {
+  stroke: transparent;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  pointer-events: none;
+  transition: stroke 110ms ease;
+}
+.pf-edge-drag-group:hover .pf-edge-drag-glow,
+.pf-edge-drag-group.is-dragging .pf-edge-drag-glow {
+  stroke: var(--accent-solid);
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+.pf-edge-drag-group.is-shoulder:hover .pf-edge-drag-glow,
+.pf-edge-drag-group.is-shoulder.is-dragging .pf-edge-drag-glow {
+  stroke: var(--green);
+}
+.pf-handle-hit-ring {
+  fill: transparent;
+  pointer-events: all;
+}
+.pf-vertex-handle {
+  cursor: move;
+  pointer-events: all;
+}
+.pf-vertex-dot {
+  fill: var(--surface-1);
+  stroke: var(--accent-solid);
+  stroke-width: 1.8px;
+  transition: transform 110ms ease, fill 110ms ease, stroke-width 110ms ease;
+}
+.pf-vertex-handle:hover .pf-vertex-dot,
+.pf-vertex-handle.is-dragging .pf-vertex-dot {
+  fill: var(--accent-solid);
+  stroke: var(--surface-1);
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+.pf-edge-mid-handle {
+  cursor: copy;
+  pointer-events: all;
+  opacity: 0.72;
+  transition: opacity 110ms ease;
+}
+.pf-edge-mid-handle:hover {
+  opacity: 1;
+}
+.pf-edge-mid-dot {
+  fill: var(--surface-2);
+  stroke: var(--border-strong);
+  stroke-width: 1.2px;
+}
+.pf-edge-mid-handle:hover .pf-edge-mid-dot {
+  fill: var(--accent-soft);
+  stroke: var(--accent-solid);
+}
+.pf-edge-mid-plus {
+  stroke: var(--text-2);
+  stroke-width: 1.3px;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.pf-edge-mid-handle:hover .pf-edge-mid-plus {
+  stroke: var(--accent-ink);
+}
+
+.pf-pen-stage-overlay {
+  position: absolute;
+  z-index: 50;
+  border-radius: 12px;
+  border: 1.5px dashed var(--accent-border);
+  background: color-mix(in srgb, var(--surface-1) 76%, transparent);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+}
+.pf-pen-fullstage-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--surface-1) 82%, transparent);
+  backdrop-filter: blur(2px);
+}
+.pf-pen-hud.is-fullstage {
+  bottom: 18px;
+}
+.pf-pen-board-svg {
+  display: block;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+}
+.pf-pen-grid-dot {
+  fill: color-mix(in srgb, var(--text-3) 65%, transparent);
+  pointer-events: none;
+}
+.pf-pen-ruler-text {
+  fill: var(--text-3);
+  font-family: var(--mono, monospace);
+  font-size: 8.5px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.pf-pen-fill-preview {
+  fill: color-mix(in srgb, var(--accent-solid) 16%, transparent);
+  pointer-events: none;
+}
+.pf-pen-stroke-path {
+  fill: none;
+  stroke: var(--accent-solid);
+  stroke-width: 2.2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.pf-pen-rubber-line {
+  stroke: var(--accent-solid);
+  stroke-width: 1.6px;
+  stroke-dasharray: 5 4;
+  pointer-events: none;
+}
+.pf-pen-rubber-line.is-closing {
+  stroke: var(--green);
+  stroke-dasharray: none;
+  stroke-width: 2.2px;
+}
+.pf-pen-cursor-ring {
+  fill: color-mix(in srgb, var(--accent-solid) 25%, transparent);
+  stroke: var(--accent-solid);
+  stroke-width: 1.5px;
+}
+.pf-pen-cursor-ring.is-closing {
+  fill: color-mix(in srgb, var(--green) 26%, transparent);
+  stroke: var(--green);
+  stroke-width: 2px;
+}
+.pf-pen-vertex-dot {
+  fill: var(--surface-1);
+  stroke: var(--accent-solid);
+  stroke-width: 2px;
+  pointer-events: none;
+}
+.pf-pen-vertex-dot.is-start-close {
+  fill: var(--green);
+  stroke: var(--surface-1);
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--green) 60%, transparent));
+}
+.pf-pen-hud {
+  position: absolute;
+  left: 50%;
+  bottom: -40px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  z-index: 55;
+}
+.pf-pen-hud-status {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-right: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calcite-geo-shimmer,
+  .pf-sim-wire-path.is-flowing {
+    animation: none !important;
+  }
+}
+[data-fx-motion="reduced"] .calcite-geo-shimmer,
+[data-fx-motion="reduced"] .pf-sim-wire-path.is-flowing {
+  animation: none !important;
+}

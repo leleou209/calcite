@@ -1,0 +1,39 @@
+{
+  "id": "engineer-inspector-demo",
+  "name": "工程师 → 验收员 → 输出",
+  "version": "1",
+  "maxLoopCount": 3,
+  "nodes": {
+    "source": {
+      "id": "source",
+      "kind": "white",
+      "persona": "你是输入源。",
+      "white": { "active": true, "defaultContent": "写一段关于「清晨的菜市场」的中文短文，80 字以内，要有烟火气。" }
+    },
+    "writer": {
+      "id": "writer",
+      "kind": "engineer",
+      "persona": "你是一名工程师。根据要求写短文，只输出正文，不要提问。",
+      "tools": ["read", "env_status", "todo_read", "todo_update"]
+    },
+    "checker": {
+      "id": "checker",
+      "kind": "inspector",
+      "persona": "你是一名验收员。判断产出是否满足要求，必须调用 inspector_verdict 工具给出 PASS 或 REJECT，并用中文说明理由。",
+      "tools": ["inspector_verdict"]
+    },
+    "sink": {
+      "id": "sink",
+      "kind": "black",
+      "persona": "你是输出节点。",
+      "black": { "outputPath": "outputs/article.txt" }
+    }
+  },
+  "edges": {
+    "e1": { "id": "e1", "from": "source", "to": "writer", "required": true },
+    "e2": { "id": "e2", "from": "writer", "to": "checker", "required": true },
+    "e3": { "id": "e3", "from": "checker", "to": "writer", "required": true, "annotation": "reject" },
+    "e4": { "id": "e4", "from": "checker", "to": "sink", "required": true },
+    "e5": { "id": "e5", "from": "source", "to": "checker", "required": false }
+  }
+}

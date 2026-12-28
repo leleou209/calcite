@@ -1,0 +1,547 @@
+/* Wave E · AI 助手 `/` 斜杠目录、`/goal` 自治进度条与文件回滚点样式（零硬编码 hex，100% 语义令牌） */
+
+.assistant-slash-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.assistant-slash-new-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.assistant-slash-new-btn:hover {
+  border-color: var(--accent, var(--primary-bg));
+  color: var(--accent, var(--primary-bg));
+}
+
+.assistant-slash-row {
+  gap: 6px;
+}
+
+.assistant-slash-hint {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.assistant-slash-tag {
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.assistant-slash-tag.is-workspace,
+.assistant-slash-tag.is-user {
+  border-color: color-mix(in srgb, var(--accent, var(--primary-bg)) 45%, var(--border));
+  color: var(--accent, var(--primary-bg));
+}
+
+.assistant-slash-empty {
+  padding: 10px 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.assistant-goal-strip {
+  flex-shrink: 0;
+  margin: 6px 10px 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent, var(--primary-bg)) 34%, var(--border));
+  background: color-mix(in srgb, var(--surface-2) 88%, var(--accent, var(--primary-bg)) 6%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.assistant-goal-strip.is-completed {
+  border-color: color-mix(in srgb, var(--green) 42%, var(--border));
+}
+
+.assistant-goal-strip.is-plan {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent, var(--primary-bg)) 42%, var(--border));
+}
+
+.assistant-goal-kind-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  flex: none;
+  letter-spacing: 0.02em;
+}
+
+.assistant-goal-kind-tag.is-plan {
+  color: var(--accent-ink, var(--accent-solid));
+  border-color: color-mix(in srgb, var(--accent-solid) 45%, var(--border));
+}
+
+.assistant-goal-kind-tag.is-goal {
+  color: var(--text-1);
+  border-color: color-mix(in srgb, var(--accent-solid) 35%, var(--border));
+}
+
+.assistant-goal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.assistant-goal-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 180px;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font-size: 11.5px;
+}
+
+.assistant-goal-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+}
+
+.assistant-goal-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  flex: none;
+}
+
+.assistant-goal-badge.is-running {
+  color: var(--accent, var(--primary-bg));
+  border-color: color-mix(in srgb, var(--accent, var(--primary-bg)) 50%, var(--border));
+}
+
+.assistant-goal-badge.is-completed {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 50%, var(--border));
+}
+
+.assistant-goal-badge.is-waiting {
+  color: var(--amber);
+  border-color: color-mix(in srgb, var(--amber) 50%, var(--border));
+}
+
+.assistant-goal-waiting-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px dashed color-mix(in srgb, var(--amber) 50%, var(--border));
+  background: color-mix(in srgb, var(--amber) 8%, var(--surface-1));
+}
+
+.assistant-goal-waiting-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--text-1);
+}
+
+.assistant-goal-waiting-reason {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assistant-goal-waiting-meta {
+  font-size: 9.5px;
+  color: var(--muted);
+  flex: none;
+}
+
+.assistant-goal-hook-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.assistant-goal-hook-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  color: var(--text-2);
+  font-size: 9.5px;
+}
+
+.assistant-goal-hook-chip.is-triggered {
+  border-color: color-mix(in srgb, var(--green) 50%, var(--border));
+  color: var(--text-1);
+}
+
+.assistant-goal-plandoc {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+}
+
+.assistant-goal-plandoc-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.assistant-goal-plandoc-pre {
+  margin: 0;
+  max-height: 140px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-1);
+}
+
+.assistant-goal-round,
+.assistant-goal-count {
+  font-size: 10px;
+  color: var(--muted);
+  flex: none;
+}
+
+.assistant-goal-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.assistant-goal-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--border) 80%, transparent);
+  overflow: hidden;
+}
+
+.assistant-goal-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent, var(--primary-bg));
+  transition: width 180ms ease;
+}
+
+.assistant-goal-strip.is-completed .assistant-goal-progress-fill {
+  background: var(--green);
+}
+
+.assistant-goal-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.assistant-goal-plans {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 190px;
+  overflow-y: auto;
+}
+
+.assistant-goal-plan-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.assistant-goal-plan-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 3px 5px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--surface-1) 70%, transparent);
+  color: var(--text-1);
+  cursor: pointer;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.assistant-goal-plan-head:hover {
+  border-color: var(--border);
+  background: var(--surface-1);
+}
+
+.assistant-goal-plan-tag {
+  font-size: 9.5px;
+  color: var(--accent-ink, var(--accent-solid));
+  flex: none;
+}
+
+.assistant-goal-plan-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assistant-goal-plan-count {
+  font-size: 9.5px;
+  color: var(--muted);
+  flex: none;
+}
+
+.assistant-goal-plan-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-left: 11px;
+  padding-left: 9px;
+  border-left: 1.5px solid color-mix(in srgb, var(--accent-solid) 32%, var(--border));
+}
+
+.assistant-goal-step {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-1);
+}
+
+.assistant-goal-step.is-done {
+  color: var(--muted);
+}
+
+.assistant-goal-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--muted);
+  flex: none;
+}
+
+.assistant-goal-dot.is-in_progress {
+  background: var(--accent, var(--primary-bg));
+}
+
+.assistant-goal-dot.is-done {
+  background: var(--green);
+}
+
+.assistant-goal-dot.is-failed {
+  background: var(--red);
+}
+
+.assistant-goal-step-note,
+.assistant-goal-summary {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.assistant-checkpoint-bar {
+  flex-shrink: 0;
+  margin: 6px 10px 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.assistant-checkpoint-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.assistant-checkpoint-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.assistant-checkpoint-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.assistant-checkpoint-empty {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.assistant-checkpoint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.assistant-checkpoint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+}
+
+.assistant-checkpoint-row.is-reverted {
+  opacity: 0.65;
+}
+
+.assistant-checkpoint-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.assistant-checkpoint-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.assistant-checkpoint-task {
+  font-size: 10.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assistant-checkpoint-files {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.subagent-revert-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--red) 40%, var(--border));
+  background: transparent;
+  color: var(--red);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.subagent-revert-chip:hover {
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+}
+
+/* ── AssistantFormModal 表单网格与控件对齐（自定义技能 / Mock Pin 共用） ── */
+.afm-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+@media (max-width: 520px) {
+  .afm-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.afm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.afm-field > span {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-2, var(--ink-muted));
+  line-height: 1.3;
+}
+
+.afm-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-1, var(--surface));
+  color: var(--text-1, var(--ink));
+  font-size: 12px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.afm-input:focus {
+  border-color: var(--accent-solid, var(--accent));
+}
+
+.afm-field .calcite-select-trigger {
+  width: 100%;
+  min-height: 32px;
+  height: 32px;
+  box-sizing: border-box;
+}
+
+.afm-error-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--red);
+  line-height: 1.4;
+}

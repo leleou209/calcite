@@ -1,0 +1,790 @@
+/* Wave F2 / Round 2 · 画布检索、视觉分组/便签、连线数据透视、断点控制、轨迹抽屉与面板级 ErrorBoundary（零裸 hex） */
+
+.pillar-error-card {
+  margin: 20px auto;
+  max-width: 560px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--red) 45%, var(--border));
+  background: var(--surface-1);
+  color: var(--text-1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pillar-error-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--red);
+  font-size: 13px;
+}
+
+.pillar-error-msg {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 11.5px;
+  word-break: break-word;
+}
+
+.pillar-error-details pre {
+  margin: 6px 0 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 10.5px;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.pillar-error-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── 视觉分组框 & 便签注释（Bug #3 / #4：显式手柄拖拽、缩放归一化、右下角拉伸、组内节点可点） ── */
+.canvas-annotations-viewport {
+  position: relative;
+  pointer-events: none;
+}
+
+.canvas-annot-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  border-radius: 12px;
+  border: 1.5px dashed var(--border);
+  background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.canvas-annot-card.is-group {
+  z-index: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--surface-2) 18%, transparent);
+}
+
+.canvas-annot-card.is-group .canvas-annot-head {
+  pointer-events: auto;
+  position: relative;
+  z-index: 6;
+  background: color-mix(in srgb, var(--surface-1) 86%, transparent);
+}
+
+.canvas-annot-card.is-sticky {
+  z-index: 1005;
+  pointer-events: auto;
+  border-style: solid;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text-1) 12%, transparent);
+}
+
+.canvas-annot-card.tone-amber {
+  border-color: color-mix(in srgb, var(--yellow) 55%, var(--border));
+  background: color-mix(in srgb, var(--yellow) 11%, var(--surface-1));
+}
+
+.canvas-annot-card.tone-blue {
+  border-color: color-mix(in srgb, var(--blue) 55%, var(--border));
+  background: color-mix(in srgb, var(--blue) 9%, var(--surface-1));
+}
+
+.canvas-annot-card.tone-teal {
+  border-color: color-mix(in srgb, var(--green) 55%, var(--border));
+  background: color-mix(in srgb, var(--green) 9%, var(--surface-1));
+}
+
+.canvas-annot-card.tone-rose {
+  border-color: color-mix(in srgb, var(--red) 50%, var(--border));
+  background: color-mix(in srgb, var(--red) 9%, var(--surface-1));
+}
+
+.canvas-annot-card.is-group.tone-amber {
+  background: color-mix(in srgb, var(--yellow) 8%, transparent);
+}
+
+.canvas-annot-card.is-group.tone-blue {
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
+}
+
+.canvas-annot-card.is-group.tone-teal {
+  background: color-mix(in srgb, var(--green) 8%, transparent);
+}
+
+.canvas-annot-card.is-group.tone-rose {
+  background: color-mix(in srgb, var(--red) 8%, transparent);
+}
+
+.canvas-annot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 5px 7px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  cursor: grab;
+  user-select: none;
+}
+
+.canvas-annot-head:active {
+  cursor: grabbing;
+}
+
+.canvas-annot-grip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  color: var(--text-3, var(--muted));
+  cursor: grab;
+  flex: none;
+  pointer-events: auto;
+  z-index: 6;
+}
+
+.canvas-annot-grip:hover {
+  background: color-mix(in srgb, var(--text-1) 8%, transparent);
+  color: var(--text-1);
+}
+
+.canvas-annot-grip:active {
+  cursor: grabbing;
+}
+
+.canvas-annot-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+  user-select: text;
+}
+
+.canvas-annot-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.canvas-annot-body {
+  flex: 1 1 auto;
+  width: 100%;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 11.5px;
+  line-height: 1.5;
+  padding: 7px 9px 18px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.canvas-annot-resize {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  pointer-events: auto;
+  z-index: 6;
+  border-radius: 3px;
+  background: linear-gradient(
+    135deg,
+    transparent 45%,
+    color-mix(in srgb, var(--text-3, var(--muted)) 55%, transparent) 45%,
+    color-mix(in srgb, var(--text-3, var(--muted)) 55%, transparent) 55%,
+    transparent 55%,
+    transparent 70%,
+    color-mix(in srgb, var(--text-3, var(--muted)) 70%, transparent) 70%,
+    color-mix(in srgb, var(--text-3, var(--muted)) 70%, transparent) 82%,
+    transparent 82%
+  );
+  opacity: 0.72;
+  transition: opacity 0.14s ease;
+}
+
+.canvas-annot-resize:hover {
+  opacity: 1;
+}
+
+/* ── 底部画布调试与编排工具条（支持窄分屏自动折行与抽屉避让，永不被遮挡） ── */
+.workspace-body {
+  container-type: inline-size;
+  container-name: canvas-pane;
+}
+
+.canvas-power-toolbar {
+  position: absolute;
+  left: 14px;
+  bottom: 54px;
+  z-index: 27;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 6px;
+  max-width: calc(100% - 28px);
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--text-1) 14%, transparent);
+  transition: max-width 180ms ease;
+}
+
+.flow-canvas-root:has([data-testid="canvas-filter-lens-bar"]) .canvas-power-toolbar {
+  bottom: 102px;
+}
+
+.flow-canvas-root:has([data-testid="canvas-pipeline-progress"]) .canvas-power-toolbar {
+  bottom: 94px;
+}
+
+.flow-canvas-root:has([data-testid="canvas-filter-lens-bar"]):has([data-testid="canvas-pipeline-progress"]) .canvas-power-toolbar {
+  bottom: 140px;
+}
+
+.flow-canvas-root[data-pane-drawer-open="true"] .canvas-power-toolbar {
+  max-width: calc(100% - var(--canvas-pane-drawer-w, 268px) - 26px);
+}
+
+.canvas-power-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.canvas-power-btn:hover {
+  background: var(--surface-2);
+}
+
+.canvas-power-btn.is-active {
+  border-color: var(--accent, var(--primary-bg));
+  color: var(--accent, var(--primary-bg));
+}
+
+.canvas-power-btn.is-danger {
+  border-color: color-mix(in srgb, var(--red) 45%, var(--border));
+  color: var(--red);
+}
+
+/* ── Ctrl+F 搜索条（避让顶部运行条/时间轴与右侧抽屉） ── */
+.canvas-search-bar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 28;
+  width: min(460px, calc(100% - 32px));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--text-1) 20%, transparent);
+  transition: top 160ms ease, left 200ms ease;
+}
+
+.canvas-column:has([data-testid="flow-run-bar"]) .canvas-search-bar {
+  top: 48px;
+}
+
+.canvas-column:has([data-testid="timeline-scrubber"]) .canvas-search-bar {
+  top: 72px;
+}
+
+.canvas-column:has([data-testid="flow-run-bar"]):has([data-testid="timeline-scrubber"]) .canvas-search-bar {
+  top: 114px;
+}
+
+.canvas-search-bar.is-shifted-for-drawer {
+  left: calc((100% - var(--right-drawer-w, 360px)) / 2);
+  width: min(440px, calc(100% - var(--right-drawer-w, 360px) - 28px));
+}
+
+.canvas-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 12px;
+  outline: none;
+}
+
+/* ── 断点暂停控制条（右下停靠，彻底避开顶部多条运行横幅与画布节点标题） ── */
+.canvas-breakpoint-banner {
+  position: absolute;
+  bottom: 58px;
+  right: 14px;
+  top: auto;
+  left: auto;
+  transform: none;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: min(520px, calc(100% - 28px));
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--red) 45%, var(--border));
+  background: var(--surface-1);
+  color: var(--text-1);
+  font-size: 11.5px;
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--text-1) 18%, transparent);
+  transition: right 200ms ease, bottom 160ms ease;
+}
+
+.canvas-breakpoint-banner.is-shifted-for-drawer {
+  right: calc(var(--right-drawer-w, 360px) + 18px);
+  max-width: min(460px, calc(100% - var(--right-drawer-w, 360px) - 28px));
+}
+
+/* ── 连线实时数据气泡（Bug #1：右侧抽屉展开时自动左移，100% 无遮挡） ── */
+.canvas-edge-peek-card {
+  position: absolute;
+  right: 14px;
+  bottom: 54px;
+  z-index: 26;
+  width: min(360px, calc(100% - 28px));
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-1) 96%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--text-1) 18%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  transition: right 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.canvas-edge-peek-card.is-shifted-for-drawer {
+  right: calc(var(--right-drawer-w, 360px) + 18px);
+  width: min(340px, calc(100% - var(--right-drawer-w, 360px) - 36px));
+}
+
+.canvas-edge-peek-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.canvas-edge-peek-cond {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.canvas-edge-peek-body {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  max-height: 110px;
+  overflow: auto;
+  font-size: 10.5px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.canvas-edge-peek-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Feature A · 画布节点卡内嵌断点指示徽章 ── */
+@keyframes calcite-bp-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 48%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--red) 0%, transparent);
+  }
+}
+
+.calcite-node-bp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+  padding: 0.5px 5px;
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--red) 52%, var(--border));
+}
+
+.calcite-node-bp-badge.is-paused {
+  background: color-mix(in srgb, var(--red) 22%, var(--surface-1));
+  border-color: var(--red);
+  animation: calcite-bp-pulse calc(1.4s * var(--fx-motion-scale, 1)) ease-in-out infinite;
+}
+
+.calcite-node-bp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--red);
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calcite-node-bp-badge.is-paused {
+    animation: none;
+  }
+}
+
+[data-fx-motion="reduced"] .calcite-node-bp-badge.is-paused {
+  animation: none;
+}
+
+/* ── Feature B · 流水线数据流轨迹抽屉（Dataflow X-Ray，top: 88px 与节点库/体检抽屉对齐，永不被左上角胶囊遮挡） ── */
+.canvas-trace-drawer {
+  position: absolute;
+  top: 88px;
+  right: 14px;
+  bottom: 54px;
+  z-index: 25;
+  width: min(376px, calc(100% - 28px));
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, var(--border));
+  background: color-mix(in srgb, var(--surface-1) 96%, transparent);
+  backdrop-filter: blur(12px);
+  color: var(--text-1);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--text-1) 18%, transparent);
+  overflow: hidden;
+  transition: right 200ms cubic-bezier(0.22, 1, 0.36, 1), bottom 160ms ease;
+}
+
+.canvas-trace-drawer.is-shifted-for-drawer {
+  right: calc(var(--right-drawer-w, 360px) + 18px);
+  width: min(352px, calc(100% - var(--right-drawer-w, 360px) - 36px));
+}
+
+/* ── 窄分屏容器自适应（[Canvas | 编辑器] 等 <= 780px 画布窗格）：收窄 Inspector 并杜绝浮层互遮与越界 ── */
+@container canvas-pane (max-width: 780px) {
+  .inspector-slide-drawer {
+    max-width: min(360px, 46%);
+  }
+  .canvas-power-toolbar {
+    left: 10px;
+    bottom: 52px;
+    padding: 3px 5px;
+    gap: 3px;
+  }
+  .flow-canvas-root[data-pane-drawer-open="true"] .canvas-power-toolbar {
+    max-width: calc(100% - var(--canvas-pane-drawer-w, 268px) - 20px);
+  }
+  .canvas-edge-peek-card {
+    right: 10px;
+    bottom: 112px;
+    width: min(320px, calc(100% - 20px));
+  }
+  .canvas-edge-peek-card.is-shifted-for-drawer {
+    right: calc(var(--right-drawer-w, 268px) + 10px);
+    bottom: 120px;
+    width: min(320px, calc(100% - var(--right-drawer-w, 268px) - 20px));
+  }
+  .canvas-trace-drawer {
+    right: 10px;
+    bottom: 112px;
+    width: min(320px, calc(100% - 20px));
+  }
+  .canvas-trace-drawer.is-shifted-for-drawer {
+    right: calc(var(--right-drawer-w, 268px) + 10px);
+    bottom: 120px;
+    width: min(320px, calc(100% - var(--right-drawer-w, 268px) - 20px));
+  }
+  .canvas-trace-drawer.has-edge-peek {
+    bottom: 268px;
+  }
+  .canvas-search-bar.is-shifted-for-drawer {
+    left: calc((100% - var(--right-drawer-w, 268px)) / 2);
+    width: min(380px, calc(100% - var(--right-drawer-w, 268px) - 20px));
+  }
+  .canvas-breakpoint-banner.is-shifted-for-drawer {
+    right: calc(var(--right-drawer-w, 268px) + 10px);
+    bottom: 120px;
+    max-width: calc(100% - var(--right-drawer-w, 268px) - 20px);
+  }
+}
+
+.canvas-trace-drawer.has-edge-peek {
+  bottom: 242px;
+}
+
+.canvas-trace-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+
+.canvas-trace-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  min-width: 0;
+}
+
+.canvas-trace-pin-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--yellow);
+  background: color-mix(in srgb, var(--yellow) 14%, var(--surface-1));
+  border: 1px solid color-mix(in srgb, var(--yellow) 45%, var(--border));
+}
+
+.canvas-trace-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+.canvas-trace-filters {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-1);
+  flex-wrap: wrap;
+  flex: none;
+}
+
+.canvas-trace-filter-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.canvas-trace-filter-chip:hover {
+  color: var(--text-1);
+  border-color: var(--border-strong, var(--border));
+}
+
+.canvas-trace-filter-chip.is-active {
+  background: var(--accent-soft, color-mix(in srgb, var(--blue) 14%, var(--surface-1)));
+  border-color: var(--accent-border, var(--blue));
+  color: var(--accent-ink, var(--text-1));
+}
+
+.canvas-trace-error {
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 12%, var(--surface-1));
+  border-bottom: 1px solid color-mix(in srgb, var(--red) 35%, var(--border));
+  flex: none;
+}
+
+.canvas-trace-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.canvas-trace-empty {
+  padding: 20px 10px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-3, var(--muted));
+}
+
+.canvas-trace-step {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-1);
+}
+
+.canvas-trace-step.is-bp-paused {
+  border-color: color-mix(in srgb, var(--red) 62%, var(--border));
+  background: color-mix(in srgb, var(--red) 6%, var(--surface-1));
+}
+
+.canvas-trace-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.canvas-trace-step-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.canvas-trace-step-title:hover .canvas-trace-step-label {
+  text-decoration: underline;
+}
+
+.canvas-trace-step-idx {
+  font-size: 10px;
+  color: var(--text-3, var(--muted));
+  flex: none;
+}
+
+.canvas-trace-step-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.canvas-trace-step-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.canvas-trace-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.canvas-trace-pill.is-complete {
+  color: var(--green);
+  border-color: color-mix(in srgb, var(--green) 45%, var(--border));
+  background: color-mix(in srgb, var(--green) 12%, var(--surface-1));
+}
+
+.canvas-trace-pill.is-running {
+  color: var(--blue);
+  border-color: color-mix(in srgb, var(--blue) 45%, var(--border));
+  background: color-mix(in srgb, var(--blue) 12%, var(--surface-1));
+}
+
+.canvas-trace-pill.is-waiting {
+  color: var(--yellow);
+  border-color: color-mix(in srgb, var(--yellow) 45%, var(--border));
+  background: color-mix(in srgb, var(--yellow) 14%, var(--surface-1));
+}
+
+.canvas-trace-pill.is-failed {
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 48%, var(--border));
+  background: color-mix(in srgb, var(--red) 13%, var(--surface-1));
+}
+
+.canvas-trace-pill.is-pinned {
+  color: var(--yellow);
+  border-color: color-mix(in srgb, var(--yellow) 52%, var(--border));
+  background: color-mix(in srgb, var(--yellow) 16%, var(--surface-1));
+}
+
+.canvas-trace-pill.is-bp {
+  color: var(--red);
+  border-color: color-mix(in srgb, var(--red) 50%, var(--border));
+  background: color-mix(in srgb, var(--red) 13%, var(--surface-1));
+}
+
+.canvas-trace-step-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--text-3, var(--muted));
+}
+
+.canvas-trace-preview {
+  margin: 0;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: 10px;
+  line-height: 1.45;
+  max-height: 112px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.canvas-trace-step-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
